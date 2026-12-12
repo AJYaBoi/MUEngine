@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporting your game - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="export.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Sharing your game › Exporting your game</div><h1>Exporting your game</h1>
+
+<p><b>File → Export Game as .exe…</b> builds a folder with <code>YourGame.exe</code> that runs on any Windows PC, without MUEngine.</p>
+<h2 id="options">Options</h2>
+<ul>
+  <li>The game's <b>name</b>, <b>version</b>, <b>company</b> and <b>.ico icon</b>, stamped into the exe.</li>
+  <li>Window size, full screen and resizable, in Project Settings.</li>
+  <li><b>Pack into MUE pack files</b> (on by default).</li>
+</ul>
+<h2 id="packs">MUE pack files</h2>
+<table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>game.MUEpak</code></td><td>Project data and scripts (compressed)</td></tr><tr><td><code>sprites.MUEsprites</code></td><td>Images: sprites, sheets, portraits, tiles</td></tr><tr><td><code>sound.MUEsound</code></td><td>Sound effects and music</td></tr></tbody></table>
+<p>Programs and documents used by External Call or Open File stay as normal files next to the packs, because Windows can only run or open real files. Packing keeps the files tidy and out of casual view; it is not encryption. Untick it to copy every file as it is.</p>
+<h2 id="player">In the exported game</h2>
+<p>The game opens straight into the start scene, in the window frame chosen in the <a href="game-ui.html#window">UI Editor</a>. <kbd>Esc</kbd> shows the pause menu (Resume, Save, Load, Full Screen, Quit and any buttons you added) and <kbd>F11</kbd> toggles full screen. The folder is about 280 MB because it carries its own runtime; copy the whole folder.</p>
+<div class="note tip"><b>Tip</b> Run Compile and Check before exporting: a player can't see the Output pane.</div>
+<footer class="pager"><a href="play-testing.html">← Play testing and the Output pane</a><a href="typecode-basics.html">TypeCode basics →</a></footer></main></div>
+</body></html>

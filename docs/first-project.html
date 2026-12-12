@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first project - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="first-project.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Getting started › Your first project</div><h1>Your first project</h1>
+
+<h2 id="create">1. Create a project</h2>
+<ol>
+  <li>On the start page click <b>New Project</b>.</li>
+  <li>Give it a name and choose <b>2D</b> or <b>3D</b>.</li>
+  <li>Choose a coding scheme: <b>TypeCode</b> (typing), <b>FlowPrint</b> (wiring nodes) or <b>BlockChart</b> (snapping blocks). Not sure? See <a href="schemes.html">Choosing a coding scheme</a>.</li>
+  <li>Choose <b>RPG starter</b> to begin with a player, a talking Elder, coins and walls that already work. Choose <b>Empty scene</b> to start from nothing.</li>
+</ol>
+<h2 id="play">2. Play it</h2>
+<p>Press <kbd>F5</kbd> (or the green <b>Play</b> button). Walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys, and press <kbd>E</kbd> next to the Elder to talk. Press <kbd>Shift</kbd>+<kbd>F5</kbd> or <kbd>Shift</kbd>+<kbd>Esc</kbd> to stop.</p>
+<p>While you play, the top of the window shows an orange and black <b>PLAY TEST</b> stripe.</p>
+<h2 id="change">3. Change something</h2>
+<ol>
+  <li>Double-click <b>Elder</b> in the Project Explorer. Its script opens in a tab.</li>
+  <li>Change what the Elder says. In TypeCode, edit the text in quotes after <code>say</code>. In FlowPrint, type in the Say node's <i>text</i> box. In BlockChart, type in the <i>say</i> block.</li>
+  <li>Press <kbd>F7</kbd> to <b>Compile and Check</b>. If anything is wrong, it is outlined in red with the reason.</li>
+  <li>Press <kbd>F5</kbd> and talk to the Elder again.</li>
+</ol>
+<h2 id="add">4. Add an NPC of your own</h2>
+<ol>
+  <li><b>Insert → Talking NPC</b> adds a character that already says hello.</li>
+  <li>Drag it where you want it in the scene.</li>
+  <li>In the Properties pane give it a <b>Name</b>, a <b>Label</b> (the name shown on its dialog card) and, if you have one, a <b>Portrait</b> image.</li>
+  <li>Give it a script, for example:</li>
+</ol>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {
+  <span class="f">say</span> <span class="s">&quot;Nice weather today.&quot;</span>, <span class="k">self</span>
+  <span class="f">respond</span> <span class="s">&quot;It really is!&quot;</span>
+  <span class="f">give</span> <span class="s">&quot;Apple&quot;</span>
+  <span class="f">toast</span> <span class="s">&quot;Got an Apple!&quot;</span>
+}</pre>
+<h2 id="next">Where next</h2>
+<ul>
+  <li><a href="tiles.html">Paint a map with tiles</a></li>
+  <li><a href="sprites-animation.html">Use your own sprites and animations</a></li>
+  <li><a href="dialog.html">Write conversations</a></li>
+  <li><a href="export.html">Turn it into a .exe</a></li>
+</ul>
+<footer class="pager"><a href="index.html">← Welcome to MUEngine</a><a href="editor-window.html">The editor window →</a></footer></main></div>
+</body></html>

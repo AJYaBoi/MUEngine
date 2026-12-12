@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiles and the tileset - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="tiles.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Building your world › Tiles and the tileset</div><h1>Tiles and the tileset</h1>
+
+<p>Tiles are the squares of the map: grass, paths, water, walls. They are quick to paint and fast to draw, so use them for the ground and walls and save objects for things that move or talk.</p>
+<h2 id="painting">Painting tiles</h2>
+<p>Press <kbd>T</kbd> or click <b>Tile painter</b>. Pick a tile from the strip and a mode:</p>
+<table><thead><tr><th>Mode</th><th>Does</th></tr></thead><tbody><tr><td>Select</td><td>Back to moving objects.</td></tr><tr><td>Paint</td><td>Click or drag to place tiles.</td></tr><tr><td>Fill</td><td>Fills an area of the same tile.</td></tr><tr><td>Erase</td><td>Removes tiles.</td></tr></tbody></table>
+<h2 id="tileset">The tileset</h2>
+<p><b>Tools → Tileset Editor</b> lists every tile. Each has a <b>name</b> (scripts use it), a <b>colour</b>, an optional <b>image</b>, a <b>solid</b> tick (blocks walking) and, in 3D, a <b>height</b>.</p>
+<h2 id="scripts">Tiles in scripts</h2>
+<p>Tiles are addressed by cell: column and row, counted in tiles.</p>
+<pre class="code"><span class="k">on</span> <span class="e">tile</span> <span class="s">&quot;Lava&quot;</span> {              <span class="c">// stepped onto a Lava tile</span>
+  hp -= <span class="n">1</span>
+}
+<span class="k">on</span> <span class="e">action</span> <span class="s">&quot;build bridge&quot;</span> {
+  <span class="f">setTile</span> <span class="n">12</span>, <span class="n">7</span>, <span class="s">&quot;Wood Floor&quot;</span>
+  <span class="f">setTile</span> <span class="n">13</span>, <span class="n">7</span>, <span class="s">&quot;Wood Floor&quot;</span>
+}
+<span class="k">on</span> <span class="e">interact</span> {
+  <span class="k">if</span> <span class="f">getTile</span>(<span class="f">cellX</span>(<span class="k">self</span>), <span class="f">cellY</span>(<span class="k">self</span>) + <span class="n">1</span>) == <span class="s">&quot;Water&quot;</span> { <span class="f">say</span> <span class="s">&quot;Fishing time!&quot;</span> }
+}</pre>
+<p>See the <a href="typecode-commands.html#cat-tiles">tile commands</a>.</p>
+<footer class="pager"><a href="scenes-objects.html">← Scenes and objects</a><a href="sprites-animation.html">Sprites and animation →</a></footer></main></div>
+</body></html>

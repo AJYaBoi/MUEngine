@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a coding scheme - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="schemes.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Scripting › Choosing a coding scheme</div><h1>Choosing a coding scheme</h1>
+
+<p>Every project uses one of three coding schemes. They all run on the same engine, so they can do the same things (except that BlockChart has no external programs). Choose the one you like working in.</p>
+<table><thead><tr><th></th><th>TypeCode</th><th>FlowPrint</th><th>BlockChart</th></tr></thead><tbody><tr><td>Style</td><td>Typing text commands</td><td>Wiring nodes on a canvas</td><td>Snapping blocks together</td></tr><tr><td>Feels like</td><td>A small programming language</td><td>Unreal Engine Blueprints</td><td>Scratch</td></tr><tr><td>Good for</td><td>Fast writing, long scripts</td><td>Seeing how things connect</td><td>Beginners, quick ideas</td></tr><tr><td>External programs</td><td>Yes</td><td>Yes</td><td>No</td></tr></tbody></table>
+<h2 id="same">The same script three ways</h2>
+<p>An NPC that greets the player, asks a question and gives a reward:</p>
+<h3 id="same-typecode">TypeCode</h3>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {
+  <span class="f">say</span> <span class="s">&quot;Can you help me?&quot;</span>, <span class="k">self</span>
+  <span class="k">var</span> c = <span class="f">ask</span>(<span class="s">&quot;Help the Elder?&quot;</span>, <span class="s">&quot;Yes&quot;</span>, <span class="s">&quot;No&quot;</span>)
+  <span class="k">if</span> c == <span class="n">1</span> {
+    <span class="f">give</span> <span class="s">&quot;Gold Coin&quot;</span>, <span class="n">5</span>
+    <span class="f">toast</span> <span class="s">&quot;+5 gold&quot;</span>
+  }
+}</pre>
+<h3 id="same-flowprint">FlowPrint</h3>
+<p class="flow">◆ On Interact → Say (“Can you help me?”, show name ☑) → Ask (“Help the Elder?”, choices Yes, No) → Branch (condition ← Compare(choice == 1)) <b>true</b> → Give Item (“Gold Coin”, 5) → Toast (“+5 gold”)</p>
+<h3 id="same-blockchart">BlockChart</h3>
+<div class="stack"><div class="bcb hat" style="--c:#c88a12"><div class="row">when player talks to me</div></div><div class="bcb stack" style="--c:#cf5b8f"><div class="row">say <span class="slot">Welcome, traveller.</span> as <span class="slot">Elder</span></div></div><div class="bcb stack" style="--c:#cf5b8f"><div class="row">ask <span class="slot">Will you help?</span> choices <span class="slot">Yes</span> or <span class="slot">No</span></div></div><div class="bcb c" style="--c:#d99a26"><div class="row">if <span class="slot bool"></span> then</div><div class="mouth"></div><div class="foot"></div></div></div>
+<p>…with <i>(answer) = (1)</i> in the <i>if</i> and <i>give player 5 Gold Coin</i> inside it.</p>
+<footer class="pager"><a href="external.html">← External programs</a><a href="scripts.html">Scripts, tabs and script files →</a></footer></main></div>
+</body></html>

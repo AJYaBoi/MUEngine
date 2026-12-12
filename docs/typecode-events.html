@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeCode events - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="typecode-events.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">TypeCode › TypeCode events</div><h1>TypeCode events</h1>
+
+<p>Write <code>on &lt;event&gt; { … }</code>. Some events take a value to listen for only one thing, like a key or a tag; leave it out to hear all of them.</p>
+<h2 id="ev-start">on start</h2>
+<p>Runs when the scene starts (or when the object is spawned).</p>
+<pre class="code"><span class="k">on</span> <span class="e">start</span> {
+  <span class="f">say</span> <span class="s">&quot;Welcome!&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onstart">On Start</a> · BlockChart: <a href="blockchart-blocks.html#block-whenstart">when game starts</a></p>
+<h2 id="ev-update">on update</h2>
+<p>Runs every frame. dt is the seconds since the last frame.</p><p class="muted">Names you can read inside: <code>dt</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">update</span> {
+  rot += <span class="n">90</span> * dt
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onupdate">On Update</a> · BlockChart: <a href="blockchart-blocks.html#block-whenupdate">every frame</a></p>
+<h2 id="ev-key">on key <span class="sig">"key"</span></h2>
+<p>Runs when a key is pressed. Leave out the key name to hear every key.</p><p class="muted">Names you can read inside: <code>key</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">key</span> <span class="s">&quot;Space&quot;</span> {
+  <span class="f">action</span> <span class="s">&quot;jump&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onkey">On Key Pressed</a> · BlockChart: <a href="blockchart-blocks.html#block-whenkey">when … key pressed</a></p>
+<h2 id="ev-keyup">on keyup <span class="sig">"key"</span></h2>
+<p>Runs when a key is released.</p><p class="muted">Names you can read inside: <code>key</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">keyup</span> <span class="s">&quot;Shift&quot;</span> {
+  speed = <span class="n">160</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onkeyup">On Key Released</a></p>
+<h2 id="ev-collide">on collide <span class="sig">"name or tag"</span></h2>
+<p>Runs when this object touches another object. Give a name or tag to only hear those. other is the object touched.</p><p class="muted">Names you can read inside: <code>other</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">collide</span> <span class="s">&quot;Coin&quot;</span> {
+  <span class="f">destroy</span> <span class="k">other</span>
+  gold += <span class="n">1</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-oncollide">On Collide</a> · BlockChart: <a href="blockchart-blocks.html#block-whencollide">when I touch …</a></p>
+<h2 id="ev-interact">on interact</h2>
+<p>Runs when the player presses E (or Space) next to this object and faces it. other is the player.</p><p class="muted">Names you can read inside: <code>other</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {
+  <span class="f">say</span> <span class="s">&quot;Nice day!&quot;</span>, <span class="k">self</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-oninteract">On Interact</a> · BlockChart: <a href="blockchart-blocks.html#block-wheninteract">when player talks to me</a></p>
+<h2 id="ev-action">on action <span class="sig">"action"</span></h2>
+<p>Runs when an action with this name is sent. other is the sender, arg the first value sent with it.</p><p class="muted">Names you can read inside: <code>other</code>, <code>arg</code>, <code>args</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">action</span> <span class="s">&quot;open&quot;</span> {
+  <span class="f">hide</span> <span class="k">self</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onaction">On Action</a> · BlockChart: <a href="blockchart-blocks.html#block-whenaction">when I receive action …</a></p>
+<h2 id="ev-click">on click</h2>
+<p>Runs when this object is clicked with the mouse.</p>
+<pre class="code"><span class="k">on</span> <span class="e">click</span> {
+  <span class="f">toast</span> <span class="s">&quot;Clicked!&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onclick">On Clicked</a> · BlockChart: <a href="blockchart-blocks.html#block-whenclicked">when this object clicked</a></p>
+<h2 id="ev-every">on every <span class="sig">seconds</span></h2>
+<p>Runs again and again, every number of seconds.</p>
+<pre class="code"><span class="k">on</span> <span class="e">every</span> <span class="n">2</span> {
+  <span class="f">walk</span> <span class="k">self</span>, <span class="s">&quot;random&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onevery">Every N Seconds</a> · BlockChart: <a href="blockchart-blocks.html#block-whenevery">every … seconds</a></p>
+<h2 id="ev-scenestart">on sceneStart <span class="sig">"scene"</span></h2>
+<p>Game (global) script only: runs when a scene is loaded. Give a scene name to only hear that scene.</p>
+<pre class="code"><span class="k">on</span> <span class="e">sceneStart</span> <span class="s">&quot;Town&quot;</span> {
+  <span class="f">playMusic</span> <span class="s">&quot;assets/town.mp3&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onscene">On Scene Start</a></p>
+<h2 id="ev-destroy">on destroy</h2>
+<p>Runs just before this object is destroyed.</p>
+<pre class="code"><span class="k">on</span> <span class="e">destroy</span> {
+  <span class="f">give</span> <span class="s">&quot;Gem&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-ondestroy">On Destroyed</a></p>
+<h2 id="ev-load">on load</h2>
+<p>Runs after a saved game was loaded, instead of start.</p>
+<pre class="code"><span class="k">on</span> <span class="e">load</span> {
+  <span class="f">toast</span> <span class="s">&quot;Welcome back!&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onload">On Game Loaded</a> · BlockChart: <a href="blockchart-blocks.html#block-whenloaded">when game is loaded</a></p>
+<h2 id="ev-tile">on tile <span class="sig">"tile"</span></h2>
+<p>Runs when this object (or, in the global script, anything) steps onto a tile. tile is the tile's name.</p><p class="muted">Names you can read inside: <code>tile</code>, <code>other</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">tile</span> <span class="s">&quot;Lava&quot;</span> {
+  hp -= <span class="n">1</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-ontile">On Step On Tile</a> · BlockChart: <a href="blockchart-blocks.html#block-whentile">when I step on tile …</a></p>
+<h2 id="ev-animend">on animEnd <span class="sig">"anim"</span></h2>
+<p>Runs when a non-looping animation finishes.</p>
+<pre class="code"><span class="k">on</span> <span class="e">animEnd</span> <span class="s">&quot;attack&quot;</span> {
+  <span class="f">play</span> <span class="k">self</span>, <span class="s">&quot;idle_down&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onanimend">On Animation End</a> · BlockChart: <a href="blockchart-blocks.html#block-whenanimend">when animation … ends</a></p>
+<h2 id="ev-mouse">on mouse</h2>
+<p>Global script: runs on every mouse click. mouseObject is the object clicked (or null).</p><p class="muted">Names you can read inside: <code>mouseObject</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">mouse</span> {
+  <span class="f">log</span> mouseObject
+}</pre>
+
+<h2 id="ev-external">on external</h2>
+<p>Runs when an external program sends a line (needs External Calls → Instructions).</p><p class="muted">Names you can read inside: <code>line</code>, <code>source</code>, <code>handle</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">external</span> {
+  <span class="f">log</span> <span class="s">&quot;got&quot;</span>, line
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onexternal">On External Message</a></p>
+<h2 id="ev-externalexit">on externalExit</h2>
+<p>Runs when a program started with listen ends.</p><p class="muted">Names you can read inside: <code>handle</code>, <code>code</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">externalExit</span> {
+  <span class="f">toast</span> <span class="s">&quot;Program closed&quot;</span>
+}</pre>
+
+<footer class="pager"><a href="typecode-basics.html">← TypeCode basics</a><a href="typecode-commands.html">TypeCode commands →</a></footer></main></div>
+</body></html>

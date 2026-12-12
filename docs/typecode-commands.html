@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeCode commands - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="typecode-commands.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">TypeCode › TypeCode commands</div><h1>TypeCode commands</h1>
+
+<p>Every TypeCode command, by category. Values marked <i>optional</i> can be left out. Commands that give a value back are used with brackets: <code>var d = distance(self, player)</code>.</p>
+<h2 id="cat-motion">Motion</h2>
+<div class="entry"><h3 id="cmd-move">move</h3>
+<pre class="sig"><span class="f">move</span> target, dx, [dy], [dz]</pre>
+<p>Moves an object by an amount. Solid objects and solid tiles stop it.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>dx</code></td><td>a number</td></tr><tr><td><code>dy</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>dz</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">move</span> <span class="k">self</span>, <span class="n">4</span>, <span class="n">0</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-move">Move By</a> · BlockChart: <a href="blockchart-blocks.html#block-moveby">move by x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-moveto">moveTo</h3>
+<pre class="sig"><span class="f">moveTo</span> target, x, y, [z]</pre>
+<p>Puts an object at a position straight away (no walking, walls are ignored).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>x</code></td><td>a number</td></tr><tr><td><code>y</code></td><td>a number</td></tr><tr><td><code>z</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">moveTo</span> player, <span class="n">160</span>, <span class="n">96</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-moveto">Move To</a> · BlockChart: <a href="blockchart-blocks.html#block-goto">go to x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-glide">glide</h3>
+<pre class="sig"><span class="f">glide</span> target, seconds, x, y, [z]</pre>
+<p>Slides an object to a position over a number of seconds. The script waits until it arrives.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>seconds</code></td><td>a number</td></tr><tr><td><code>x</code></td><td>a number</td></tr><tr><td><code>y</code></td><td>a number</td></tr><tr><td><code>z</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">glide</span> <span class="k">self</span>, <span class="n">1.5</span>, <span class="n">200</span>, <span class="n">64</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-glide">Glide To</a> · BlockChart: <a href="blockchart-blocks.html#block-glide">glide … secs to x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-rotate">rotate</h3>
+<pre class="sig"><span class="f">rotate</span> target, degrees</pre>
+<p>Turns an object by a number of degrees.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>degrees</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">rotate</span> <span class="k">self</span>, <span class="n">15</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-rotate">Rotate By</a> · BlockChart: <a href="blockchart-blocks.html#block-turn">turn … degrees</a></p>
+</div>
+<div class="entry"><h3 id="cmd-turnto">turnTo</h3>
+<pre class="sig"><span class="f">turnTo</span> target, degrees</pre>
+<p>Sets an object's rotation to an exact angle in degrees.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>degrees</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">turnTo</span> <span class="k">self</span>, <span class="n">90</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-pointto">point in direction …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-face">face</h3>
+<pre class="sig"><span class="f">face</span> target, toward</pre>
+<p>Rotates an object so it points at another object.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>toward</code></td><td>an object</td></tr></tbody></table>
+
+<pre class="code"><span class="f">face</span> <span class="k">self</span>, player</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-face">Face Toward</a> · BlockChart: <a href="blockchart-blocks.html#block-faceobj">face toward …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-scale">scale</h3>
+<pre class="sig"><span class="f">scale</span> target, factor, [factorY], [factorZ]</pre>
+<p>Grows or shrinks an object. 2 doubles its size, 0.5 halves it.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>factor</code></td><td>a number</td></tr><tr><td><code>factorY</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>factorZ</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">scale</span> <span class="k">self</span>, <span class="n">1.5</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-setsize">grow by … ×</a></p>
+</div>
+<div class="entry"><h3 id="cmd-setvelocity">setVelocity</h3>
+<pre class="sig"><span class="f">setVelocity</span> target, vx, vy, [vz]</pre>
+<p>Sets an object's speed in each direction (used by platformer physics).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>vx</code></td><td>a number</td></tr><tr><td><code>vy</code></td><td>a number</td></tr><tr><td><code>vz</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">setVelocity</span> <span class="k">self</span>, <span class="n">0</span>, -<span class="n">400</span></pre>
+
+</div>
+<h2 id="cat-grid-steps-2d">Grid steps (2D)</h2>
+<div class="entry"><h3 id="cmd-walk">walk</h3>
+<pre class="sig"><span class="f">walk</span> target, direction, [steps]</pre>
+<p>Walks a number of tiles in a direction: up, down, left, right, random, toward or away (from the player). The script waits until the walk is done. 0 steps only turns.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>direction</code></td><td>up, down, left, right, random, toward or away</td></tr><tr><td><code>steps</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">walk</span> <span class="k">self</span>, <span class="s">&quot;left&quot;</span>, <span class="n">3</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-walk">Walk Steps (2D grid)</a> · BlockChart: <a href="blockchart-blocks.html#block-walksteps">walk … steps …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-turn">turn</h3>
+<pre class="sig"><span class="f">turn</span> target, direction</pre>
+<p>Turns a character to face a direction (or toward/away from the player) without moving.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>direction</code></td><td>up, down, left, right, random, toward or away</td></tr></tbody></table>
+
+<pre class="code"><span class="f">turn</span> <span class="k">self</span>, <span class="s">&quot;toward&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-turn">Turn (2D grid)</a> · BlockChart: <a href="blockchart-blocks.html#block-turndir">turn to face …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-iswalking">isWalking</h3>
+<pre class="sig"><span class="f">isWalking</span> [target]</pre>
+<p>True while an object is still walking, following or path finding.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="k">not</span> <span class="f">isWalking</span>(<span class="k">self</span>) { <span class="f">walk</span> <span class="k">self</span>, <span class="s">&quot;random&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-ismoving">Is Moving</a></p>
+</div>
+<h2 id="cat-npc-movement-2d">NPC movement (2D)</h2>
+<div class="entry"><h3 id="cmd-pathto">pathTo</h3>
+<pre class="sig"><span class="f">pathTo</span> mover, target, [y]</pre>
+<p>Walks next to an object, or to an x, y point, finding a way around walls and solid objects. Waits until it arrives.</p>
+<table class="args"><tbody><tr><td><code>mover</code></td><td>an object</td></tr><tr><td><code>target</code></td><td>any value</td></tr><tr><td><code>y</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true if it got there, false if the way is blocked</p>
+<pre class="code"><span class="f">pathTo</span> <span class="k">self</span>, player</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-pathto">Path Find To</a>, <a href="flowprint-nodes.html#node-pathtopoint">Path Find To Point</a> · BlockChart: <a href="blockchart-blocks.html#block-pathtoobj">path find to …</a>, <a href="blockchart-blocks.html#block-pathtoxy">path find to x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-follow">follow</h3>
+<pre class="sig"><span class="f">follow</span> follower, [target], [<span class="f">distance</span>]</pre>
+<p>Keeps following an object (the player by default), walking the tiles it walked, a number of tiles behind. Runs in the background until stopMoving.</p>
+<table class="args"><tbody><tr><td><code>follower</code></td><td>an object</td></tr><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr><tr><td><code>distance</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">follow</span> <span class="k">self</span>, player, <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-follow">Follow</a> · BlockChart: <a href="blockchart-blocks.html#block-followobj">follow … keeping … tiles away</a></p>
+</div>
+<div class="entry"><h3 id="cmd-wander">wander</h3>
+<pre class="sig"><span class="f">wander</span> [target], [range]</pre>
+<p>Makes an object walk around on its own, staying within a number of tiles of where it is now.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr><tr><td><code>range</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">wander</span> <span class="k">self</span>, <span class="n">3</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-wander">Wander</a> · BlockChart: <a href="blockchart-blocks.html#block-wanderaround">wander within … tiles</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stopmoving">stopMoving</h3>
+<pre class="sig"><span class="f">stopMoving</span> [target]</pre>
+<p>Stops follow, wander, pathTo and queued walk steps. The current step finishes first.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">stopMoving</span> <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stopmoving">Stop Moving</a> · BlockChart: <a href="blockchart-blocks.html#block-stopmoving">stop moving</a></p>
+</div>
+<div class="entry"><h3 id="cmd-canreach">canReach</h3>
+<pre class="sig"><span class="f">canReach</span> mover, target, [y]</pre>
+<p>Checks whether there is a way from an object to another object (or to an x, y point).</p>
+<table class="args"><tbody><tr><td><code>mover</code></td><td>an object</td></tr><tr><td><code>target</code></td><td>any value</td></tr><tr><td><code>y</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">canReach</span>(<span class="k">self</span>, player) { <span class="f">pathTo</span> <span class="k">self</span>, player }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-canreach">Can Reach</a> · BlockChart: <a href="blockchart-blocks.html#block-canreach">can reach …?</a></p>
+</div>
+<div class="entry"><h3 id="cmd-isfollowing">isFollowing</h3>
+<pre class="sig"><span class="f">isFollowing</span> [target]</pre>
+<p>True while an object is following something.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">isFollowing</span>(<span class="k">self</span>) { <span class="f">stopMoving</span> <span class="k">self</span> }</pre>
+
+</div>
+<h2 id="cat-parameters">Parameters</h2>
+<div class="entry"><h3 id="cmd-setparam">setParam</h3>
+<pre class="sig"><span class="f">setParam</span> target, parameter, value</pre>
+<p>Changes a parameter of an object (speed, jump, gravity, controller…) or, with target game, a game setting (movement, stepSize, background).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object, or game</td></tr><tr><td><code>parameter</code></td><td>a parameter name</td></tr><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setParam</span> player, <span class="s">&quot;speed&quot;</span>, <span class="n">300</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-setparam">Set Parameter</a> · BlockChart: <a href="blockchart-blocks.html#block-setparam">set … of … to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-getparam">getParam</h3>
+<pre class="sig"><span class="f">getParam</span> target, parameter</pre>
+<p>Reads a parameter of an object or, with target game, a game setting. Unset tuning values give their defaults.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object, or game</td></tr><tr><td><code>parameter</code></td><td>a parameter name</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the value</p>
+<pre class="code"><span class="k">var</span> s = <span class="f">getParam</span>(player, <span class="s">&quot;speed&quot;</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-getparam">Get Parameter</a> · BlockChart: <a href="blockchart-blocks.html#block-getparam">parameter … of …</a></p>
+</div>
+<h2 id="cat-objects">Objects</h2>
+<div class="entry"><h3 id="cmd-action">action</h3>
+<pre class="sig"><span class="f">action</span> name, [target], …args</pre>
+<p>Sends an action. Objects with on action &quot;name&quot; run it. With a target only that object hears it.</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>an action name</td></tr><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr><tr><td><code>args</code></td><td>any value, as many as you like</td></tr></tbody></table>
+
+<pre class="code"><span class="f">action</span> <span class="s">&quot;open&quot;</span>, Door</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-action">Trigger Action</a> · BlockChart: <a href="blockchart-blocks.html#block-broadcast">send action …</a>, <a href="blockchart-blocks.html#block-broadcastto">send action … to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-objectcall">objectCall</h3>
+<pre class="sig"><span class="f">objectCall</span> target, function, …args</pre>
+<p>Runs a func defined in another object's script and gives back what it returns. Door.open(1) is the short form.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>function</code></td><td>a func name</td></tr><tr><td><code>args</code></td><td>any value, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> what the func returns</p>
+<pre class="code"><span class="f">objectCall</span> Door, <span class="s">&quot;unlock&quot;</span>, <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-objectcall">Object Call</a> · BlockChart: <a href="blockchart-blocks.html#block-callon">run … on …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-spawn">spawn</h3>
+<pre class="sig"><span class="f">spawn</span> of, [x], [y], [z]</pre>
+<p>Makes a copy of an object from this scene, optionally at a position. Its script starts as if the scene had just started.</p>
+<table class="args"><tbody><tr><td><code>of</code></td><td>an object name in this scene</td></tr><tr><td><code>x</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>y</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>z</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the new object</p>
+<pre class="code"><span class="k">var</span> c = <span class="f">spawn</span>(<span class="s">&quot;Coin&quot;</span>, <span class="n">64</span>, <span class="n">32</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-spawn">Spawn Copy</a> · BlockChart: <a href="blockchart-blocks.html#block-cloneof">create copy of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-destroy">destroy</h3>
+<pre class="sig"><span class="f">destroy</span> [target]</pre>
+<p>Removes an object from the game (on destroy runs first). Destroying self ends the script.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">destroy</span> <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-destroy">Destroy</a> · BlockChart: <a href="blockchart-blocks.html#block-deleteme">delete this object</a></p>
+</div>
+<div class="entry"><h3 id="cmd-show">show</h3>
+<pre class="sig"><span class="f">show</span> [target]</pre>
+<p>Makes an object visible.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">show</span> Door</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-show">Show</a> · BlockChart: <a href="blockchart-blocks.html#block-show">show</a></p>
+</div>
+<div class="entry"><h3 id="cmd-hide">hide</h3>
+<pre class="sig"><span class="f">hide</span> [target]</pre>
+<p>Hides an object. Hidden objects still run scripts and collide.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">hide</span> <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-hide">Hide</a> · BlockChart: <a href="blockchart-blocks.html#block-hide">hide</a></p>
+</div>
+<div class="entry"><h3 id="cmd-setcolor">setColor</h3>
+<pre class="sig"><span class="f">setColor</span> target, color</pre>
+<p>Changes an object's colour (or a sprite's tint in 3D).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>color</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setColor</span> <span class="k">self</span>, <span class="s">&quot;#ff4040&quot;</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-setcolor">set color to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-setsprite">setSprite</h3>
+<pre class="sig"><span class="f">setSprite</span> target, image</pre>
+<p>Changes the image an object shows.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>image</code></td><td>an image file</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setSprite</span> <span class="k">self</span>, <span class="s">&quot;assets/door_open.png&quot;</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-setsprite">switch sprite to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-tag">tag</h3>
+<pre class="sig"><span class="f">tag</span> target, <span class="f">tag</span></pre>
+<p>Adds a tag to an object. Collide events and findTag can match tags.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>tag</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">tag</span> <span class="k">self</span>, <span class="s">&quot;enemy&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-find">find</h3>
+<pre class="sig"><span class="f">find</span> name</pre>
+<p>Finds an object in the scene by its name.</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>an object name</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the object, or null</p>
+<pre class="code"><span class="k">var</span> d = <span class="f">find</span>(<span class="s">&quot;Door&quot;</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-findobj">Find Object</a> · BlockChart: <a href="blockchart-blocks.html#block-propof">… of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-findtag">findTag</h3>
+<pre class="sig"><span class="f">findTag</span> <span class="f">tag</span></pre>
+<p>Lists every object that has a tag.</p>
+<table class="args"><tbody><tr><td><code>tag</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a list of objects</p>
+<pre class="code"><span class="k">for</span> e <span class="k">in</span> <span class="f">findTag</span>(<span class="s">&quot;enemy&quot;</span>) { <span class="f">hide</span> e }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-exists">exists</h3>
+<pre class="sig"><span class="f">exists</span> value</pre>
+<p>True if the value is an object that has not been destroyed.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">exists</span>(<span class="f">find</span>(<span class="s">&quot;Boss&quot;</span>)) { <span class="f">say</span> <span class="s">&quot;Still here!&quot;</span> }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-hastag">hasTag</h3>
+<pre class="sig"><span class="f">hasTag</span> target, <span class="f">tag</span></pre>
+<p>True if an object has a tag.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>tag</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">hasTag</span>(<span class="k">other</span>, <span class="s">&quot;enemy&quot;</span>) { hp -= <span class="n">1</span> }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-distance">distance</h3>
+<pre class="sig"><span class="f">distance</span> a, b</pre>
+<p>Distance between two objects (pixels in 2D, metres in 3D).</p>
+<table class="args"><tbody><tr><td><code>a</code></td><td>an object</td></tr><tr><td><code>b</code></td><td>an object</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">if</span> <span class="f">distance</span>(<span class="k">self</span>, player) &lt; <span class="n">64</span> { <span class="f">say</span> <span class="s">&quot;Hello!&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-distance">Distance</a> · BlockChart: <a href="blockchart-blocks.html#block-distanceto">distance to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-touching">touching</h3>
+<pre class="sig"><span class="f">touching</span> a, b</pre>
+<p>True if an object overlaps another object, or any object with a tag.</p>
+<table class="args"><tbody><tr><td><code>a</code></td><td>an object</td></tr><tr><td><code>b</code></td><td>an object name or tag</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">touching</span>(<span class="k">self</span>, <span class="s">&quot;lava&quot;</span>) { <span class="f">destroy</span> <span class="k">self</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-touching">Is Touching</a> · BlockChart: <a href="blockchart-blocks.html#block-touchingb">touching … ?</a></p>
+</div>
+<h2 id="cat-dialog-ui">Dialog &amp; UI</h2>
+<div class="entry"><h3 id="cmd-say">say</h3>
+<pre class="sig"><span class="f">say</span> text, [speaker], [portrait]</pre>
+<p>Shows a dialog card and waits for a key. Use | in the text to pause for a key on the same card. An object as the speaker shows its name and portrait.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr><tr><td><code>speaker</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>portrait</code></td><td>an image file <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">say</span> <span class="s">&quot;Welcome, traveller.&quot;</span>, <span class="s">&quot;Elder&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-say">Say</a> · BlockChart: <a href="blockchart-blocks.html#block-say">say …</a>, <a href="blockchart-blocks.html#block-sayas">say … as …</a>, <a href="blockchart-blocks.html#block-sayportrait">say … as … with picture …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-respond">respond</h3>
+<pre class="sig"><span class="f">respond</span> text, [as], [portrait]</pre>
+<p>A reply in a conversation, spoken by the player (or by another character). Its portrait shows on the left.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr><tr><td><code>as</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>portrait</code></td><td>an image file <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">respond</span> <span class="s">&quot;I'll help!&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-respond">Respond</a> · BlockChart: <a href="blockchart-blocks.html#block-respond">player responds …</a>, <a href="blockchart-blocks.html#block-respondas">respond … as …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-ask">ask</h3>
+<pre class="sig"><span class="f">ask</span> question, …choices</pre>
+<p>Shows a question with choices and waits for the player to pick one.</p>
+<table class="args"><tbody><tr><td><code>question</code></td><td>text</td></tr><tr><td><code>choices</code></td><td>text, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the number of the choice (1, 2…)</p>
+<pre class="code"><span class="k">var</span> c = <span class="f">ask</span>(<span class="s">&quot;Help us?&quot;</span>, <span class="s">&quot;Yes&quot;</span>, <span class="s">&quot;No&quot;</span>)</pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-ask">ask … choices … or …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-askas">askAs</h3>
+<pre class="sig"><span class="f">askAs</span> question, speaker, [portrait], …choices</pre>
+<p>Like ask, with a speaker name (and portrait) on the card.</p>
+<table class="args"><tbody><tr><td><code>question</code></td><td>text</td></tr><tr><td><code>speaker</code></td><td>any value</td></tr><tr><td><code>portrait</code></td><td>an image file <span class="muted">(optional)</span></td></tr><tr><td><code>choices</code></td><td>text, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the number of the choice</p>
+<pre class="code"><span class="k">var</span> c = <span class="f">askAs</span>(<span class="s">&quot;Help us?&quot;</span>, <span class="s">&quot;Elder&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="s">&quot;Yes&quot;</span>, <span class="s">&quot;No&quot;</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-ask">Ask (Choice)</a></p>
+</div>
+<div class="entry"><h3 id="cmd-setportrait">setPortrait</h3>
+<pre class="sig"><span class="f">setPortrait</span> target, image</pre>
+<p>Changes the face image shown when a character speaks.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>image</code></td><td>an image file</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setPortrait</span> <span class="k">self</span>, <span class="s">&quot;assets/elder_happy.png&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-setportrait">Set Portrait</a> · BlockChart: <a href="blockchart-blocks.html#block-setportrait">set my portrait to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-hud">hud</h3>
+<pre class="sig"><span class="f">hud</span> text</pre>
+<p>Shows text in the corner of the screen until it is changed.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">hud</span> <span class="s">&quot;Gold: &quot;</span> + gold</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-hud">Set HUD Text</a> · BlockChart: <a href="blockchart-blocks.html#block-hud">show on screen …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-toast">toast</h3>
+<pre class="sig"><span class="f">toast</span> text</pre>
+<p>Pops up a short message that fades away.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">toast</span> <span class="s">&quot;Got a Potion!&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-toast">Toast</a> · BlockChart: <a href="blockchart-blocks.html#block-toast">pop up …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-showui">showUI</h3>
+<pre class="sig"><span class="f">showUI</span> name</pre>
+<p>Shows a screen element (a label, bar or picture made in Tools → UI Editor → Screen Elements).</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>uiName</td></tr></tbody></table>
+
+<pre class="code"><span class="f">showUI</span> <span class="s">&quot;Health&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-showui">Show UI</a> · BlockChart: <a href="blockchart-blocks.html#block-showui">show screen element …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-hideui">hideUI</h3>
+<pre class="sig"><span class="f">hideUI</span> name</pre>
+<p>Hides a screen element made in the UI Editor.</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>uiName</td></tr></tbody></table>
+
+<pre class="code"><span class="f">hideUI</span> <span class="s">&quot;Health&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-hideui">Hide UI</a> · BlockChart: <a href="blockchart-blocks.html#block-hideui">hide screen element …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-setuitext">setUIText</h3>
+<pre class="sig"><span class="f">setUIText</span> name, text</pre>
+<p>Changes a screen element's text (a picture's image file). {variable} and {item:Name} are filled in.</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>uiName</td></tr><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setUIText</span> <span class="s">&quot;Quest&quot;</span>, <span class="s">&quot;Find the 2 coins&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-setuitext">Set UI Text</a> · BlockChart: <a href="blockchart-blocks.html#block-setuitext">set screen element … text to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-log">log</h3>
+<pre class="sig"><span class="f">log</span> …values</pre>
+<p>Prints values to the Output pane (for testing).</p>
+<table class="args"><tbody><tr><td><code>values</code></td><td>any value, as many as you like</td></tr></tbody></table>
+
+<pre class="code"><span class="f">log</span> <span class="s">&quot;hp is&quot;</span>, hp</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-log">Print to Console</a></p>
+</div>
+<h2 id="cat-flow">Flow</h2>
+<div class="entry"><h3 id="cmd-wait">wait</h3>
+<pre class="sig"><span class="f">wait</span> seconds</pre>
+<p>Pauses this script for a number of seconds. The game keeps running.</p>
+<table class="args"><tbody><tr><td><code>seconds</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">wait</span> <span class="n">0.5</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-wait">Wait</a> · BlockChart: <a href="blockchart-blocks.html#block-wait">wait … seconds</a>, <a href="blockchart-blocks.html#block-repeatuntil">repeat until …</a>, <a href="blockchart-blocks.html#block-waituntil">wait until …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stop">stop</h3>
+<pre class="sig"><span class="f">stop</span></pre>
+<p>Ends this script.</p>
+
+
+<pre class="code"><span class="k">if</span> hp &gt; <span class="n">0</span> { <span class="f">stop</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stop">Stop Script</a> · BlockChart: <a href="blockchart-blocks.html#block-stopscript">stop this script</a></p>
+</div>
+<div class="entry"><h3 id="cmd-goto">goto</h3>
+<pre class="sig"><span class="f">goto</span> scene</pre>
+<p>Changes to another scene. The global script keeps running.</p>
+<table class="args"><tbody><tr><td><code>scene</code></td><td>a scene name</td></tr></tbody></table>
+
+<pre class="code"><span class="f">goto</span> <span class="s">&quot;Town&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-gotoscene">Go To Scene</a> · BlockChart: <a href="blockchart-blocks.html#block-gotoscene">go to scene …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-restart">restart</h3>
+<pre class="sig"><span class="f">restart</span></pre>
+<p>Restarts the current scene.</p>
+
+
+<pre class="code"><span class="f">restart</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-endgame">endGame</h3>
+<pre class="sig"><span class="f">endGame</span></pre>
+<p>Ends the game (stops play testing, or closes an exported game).</p>
+
+
+<pre class="code"><span class="f">endGame</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-quit">quit</h3>
+<pre class="sig"><span class="f">quit</span></pre>
+<p>Closes the game.</p>
+
+
+<pre class="code"><span class="f">quit</span></pre>
+
+</div>
+<h2 id="cat-animation">Animation</h2>
+<div class="entry"><h3 id="cmd-play">play</h3>
+<pre class="sig"><span class="f">play</span> target, animation</pre>
+<p>Plays one of an object's sprite-sheet animations.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>animation</code></td><td>an animation name</td></tr></tbody></table>
+
+<pre class="code"><span class="f">play</span> <span class="k">self</span>, <span class="s">&quot;attack&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-playanim">Play Animation</a> · BlockChart: <a href="blockchart-blocks.html#block-playanim">play animation …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stopanim">stopAnim</h3>
+<pre class="sig"><span class="f">stopAnim</span> [target]</pre>
+<p>Stops the animation on its current frame.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">stopAnim</span> <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stopanim">Stop Animation</a> · BlockChart: <a href="blockchart-blocks.html#block-stopanim">stop animation</a></p>
+</div>
+<div class="entry"><h3 id="cmd-animframe">animFrame</h3>
+<pre class="sig"><span class="f">animFrame</span> [target]</pre>
+<p>The frame number the animation is showing.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">if</span> <span class="f">animFrame</span>(<span class="k">self</span>) == <span class="n">3</span> { <span class="f">playSound</span> <span class="s">&quot;assets/swish.wav&quot;</span> }</pre>
+
+</div>
+<h2 id="cat-sound">Sound</h2>
+<div class="entry"><h3 id="cmd-playsound">playSound</h3>
+<pre class="sig"><span class="f">playSound</span> file, [volume]</pre>
+<p>Plays a sound once. Volume is 0 to 1.</p>
+<table class="args"><tbody><tr><td><code>file</code></td><td>a sound file</td></tr><tr><td><code>volume</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">playSound</span> <span class="s">&quot;assets/coin.wav&quot;</span>, <span class="n">0.8</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-playsound">Play Sound</a> · BlockChart: <a href="blockchart-blocks.html#block-playsound">play sound …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-playmusic">playMusic</h3>
+<pre class="sig"><span class="f">playMusic</span> file, [volume]</pre>
+<p>Plays a music track on a loop, replacing the current one.</p>
+<table class="args"><tbody><tr><td><code>file</code></td><td>a sound file</td></tr><tr><td><code>volume</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">playMusic</span> <span class="s">&quot;assets/town.mp3&quot;</span>, <span class="n">0.6</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-playmusic">Play Music</a> · BlockChart: <a href="blockchart-blocks.html#block-playmusic">play music … volume …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stopmusic">stopMusic</h3>
+<pre class="sig"><span class="f">stopMusic</span></pre>
+<p>Stops the music.</p>
+
+
+<pre class="code"><span class="f">stopMusic</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stopmusic">Stop Music</a> · BlockChart: <a href="blockchart-blocks.html#block-stopmusic">stop music</a></p>
+</div>
+<div class="entry"><h3 id="cmd-beep">beep</h3>
+<pre class="sig"><span class="f">beep</span> [frequency], [seconds]</pre>
+<p>Plays a simple beep (handy for testing).</p>
+<table class="args"><tbody><tr><td><code>frequency</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">beep</span> <span class="n">880</span>, <span class="n">0.1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-beep">Beep</a> · BlockChart: <a href="blockchart-blocks.html#block-beep">beep … Hz for … secs</a></p>
+</div>
+<h2 id="cat-tiles">Tiles</h2>
+<div class="entry"><h3 id="cmd-settile">setTile</h3>
+<pre class="sig"><span class="f">setTile</span> <span class="f">cellX</span>, <span class="f">cellY</span>, tile</pre>
+<p>Places a tile from the tileset at a cell. A blank tile name erases it.</p>
+<table class="args"><tbody><tr><td><code>cellX</code></td><td>a number</td></tr><tr><td><code>cellY</code></td><td>a number</td></tr><tr><td><code>tile</code></td><td>a tile name</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setTile</span> <span class="n">3</span>, <span class="n">4</span>, <span class="s">&quot;Stone Wall&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-settile">Set Tile</a> · BlockChart: <a href="blockchart-blocks.html#block-settile">set tile at x … y … to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-cleartile">clearTile</h3>
+<pre class="sig"><span class="f">clearTile</span> <span class="f">cellX</span>, <span class="f">cellY</span></pre>
+<p>Erases the tile at a cell.</p>
+<table class="args"><tbody><tr><td><code>cellX</code></td><td>a number</td></tr><tr><td><code>cellY</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">clearTile</span> <span class="n">3</span>, <span class="n">4</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-cleartile">erase tile at x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-gettile">getTile</h3>
+<pre class="sig"><span class="f">getTile</span> <span class="f">cellX</span>, <span class="f">cellY</span></pre>
+<p>The name of the tile at a cell.</p>
+<table class="args"><tbody><tr><td><code>cellX</code></td><td>a number</td></tr><tr><td><code>cellY</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a tile name, or null</p>
+<pre class="code"><span class="k">if</span> <span class="f">getTile</span>(<span class="n">3</span>, <span class="n">4</span>) == <span class="s">&quot;Lava&quot;</span> { <span class="f">say</span> <span class="s">&quot;Hot!&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-gettile">Get Tile</a>, <a href="flowprint-nodes.html#node-tileunder">Tile Under Object</a> · BlockChart: <a href="blockchart-blocks.html#block-tileunder">tile under me</a>, <a href="blockchart-blocks.html#block-tileatcell">tile at x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-tileat">tileAt</h3>
+<pre class="sig"><span class="f">tileAt</span> x, y</pre>
+<p>The name of the tile at a world position.</p>
+<table class="args"><tbody><tr><td><code>x</code></td><td>a number</td></tr><tr><td><code>y</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a tile name, or null</p>
+<pre class="code"><span class="k">var</span> t = <span class="f">tileAt</span>(x, y)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-cellx">cellX</h3>
+<pre class="sig"><span class="f">cellX</span> value</pre>
+<p>The tile column of an object (or of an x position).</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">var</span> cx = <span class="f">cellX</span>(<span class="k">self</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-tileunder">Tile Under Object</a> · BlockChart: <a href="blockchart-blocks.html#block-tileunder">tile under me</a>, <a href="blockchart-blocks.html#block-mycellx">my tile x</a></p>
+</div>
+<div class="entry"><h3 id="cmd-celly">cellY</h3>
+<pre class="sig"><span class="f">cellY</span> value</pre>
+<p>The tile row of an object (or of a y position).</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">var</span> cy = <span class="f">cellY</span>(<span class="k">self</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-tileunder">Tile Under Object</a> · BlockChart: <a href="blockchart-blocks.html#block-tileunder">tile under me</a>, <a href="blockchart-blocks.html#block-mycelly">my tile y</a></p>
+</div>
+<h2 id="cat-saving">Saving</h2>
+<div class="entry"><h3 id="cmd-savegame">saveGame</h3>
+<pre class="sig"><span class="f">saveGame</span> [slot]</pre>
+<p>Saves the whole game (objects, variables, inventory, scene) to a slot.</p>
+<table class="args"><tbody><tr><td><code>slot</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">saveGame</span> <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-savegame">Save Game</a> · BlockChart: <a href="blockchart-blocks.html#block-savegame">save game to slot …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-loadgame">loadGame</h3>
+<pre class="sig"><span class="f">loadGame</span> [slot]</pre>
+<p>Loads a saved game. Scripts start again from on load.</p>
+<table class="args"><tbody><tr><td><code>slot</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">loadGame</span> <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-loadgame">Load Game</a> · BlockChart: <a href="blockchart-blocks.html#block-loadgame">load game from slot …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-hassave">hasSave</h3>
+<pre class="sig"><span class="f">hasSave</span> [slot]</pre>
+<p>True if there is a save in a slot.</p>
+<table class="args"><tbody><tr><td><code>slot</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">hasSave</span>(<span class="n">1</span>) { <span class="f">loadGame</span> <span class="n">1</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-hassave">Has Save</a> · BlockChart: <a href="blockchart-blocks.html#block-hassave">save in slot … exists?</a></p>
+</div>
+<div class="entry"><h3 id="cmd-deletesave">deleteSave</h3>
+<pre class="sig"><span class="f">deleteSave</span> [slot]</pre>
+<p>Deletes the save in a slot.</p>
+<table class="args"><tbody><tr><td><code>slot</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">deleteSave</span> <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-deletesave">Delete Save</a> · BlockChart: <a href="blockchart-blocks.html#block-deletesave">delete save in slot …</a></p>
+</div>
+<h2 id="cat-inventory">Inventory</h2>
+<div class="entry"><h3 id="cmd-give">give</h3>
+<pre class="sig"><span class="f">give</span> item, [count]</pre>
+<p>Adds items to the inventory.</p>
+<table class="args"><tbody><tr><td><code>item</code></td><td>text</td></tr><tr><td><code>count</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">give</span> <span class="s">&quot;Potion&quot;</span>, <span class="n">2</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-give">Give Item</a> · BlockChart: <a href="blockchart-blocks.html#block-give">give player … …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-take">take</h3>
+<pre class="sig"><span class="f">take</span> item, [count]</pre>
+<p>Removes items from the inventory.</p>
+<table class="args"><tbody><tr><td><code>item</code></td><td>text</td></tr><tr><td><code>count</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">take</span> <span class="s">&quot;Key&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-take">Take Item</a> · BlockChart: <a href="blockchart-blocks.html#block-take">take … … from player</a></p>
+</div>
+<div class="entry"><h3 id="cmd-has">has</h3>
+<pre class="sig"><span class="f">has</span> item</pre>
+<p>How many of an item the inventory holds.</p>
+<table class="args"><tbody><tr><td><code>item</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">if</span> <span class="f">has</span>(<span class="s">&quot;Key&quot;</span>) &gt; <span class="n">0</span> { <span class="f">action</span> <span class="s">&quot;open&quot;</span>, Door }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-hasitem">Item Count</a> · BlockChart: <a href="blockchart-blocks.html#block-count">number of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-inventory">inventory</h3>
+<pre class="sig"><span class="f">inventory</span></pre>
+<p>Lists the names of every item held.</p>
+
+<p class="returns"><b>Gives back:</b> a list of names</p>
+<pre class="code"><span class="f">log</span> <span class="f">inventory</span>()</pre>
+
+</div>
+<h2 id="cat-input-camera">Input &amp; camera</h2>
+<div class="entry"><h3 id="cmd-key">key</h3>
+<pre class="sig"><span class="f">key</span> <span class="f">key</span></pre>
+<p>True while a key is held down.</p>
+<table class="args"><tbody><tr><td><code>key</code></td><td>a key name</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">key</span>(<span class="s">&quot;Shift&quot;</span>) { speed = <span class="n">300</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-keyheld">Is Key Held</a> · BlockChart: <a href="blockchart-blocks.html#block-keydown">key … pressed?</a></p>
+</div>
+<div class="entry"><h3 id="cmd-pressed">pressed</h3>
+<pre class="sig"><span class="f">pressed</span> <span class="f">key</span></pre>
+<p>True only in the frame a key was pressed.</p>
+<table class="args"><tbody><tr><td><code>key</code></td><td>a key name</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">pressed</span>(<span class="s">&quot;Q&quot;</span>) { <span class="f">toast</span> <span class="s">&quot;Quest log&quot;</span> }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-camera">camera</h3>
+<pre class="sig"><span class="f">camera</span> mode, [value], [y], [z]</pre>
+<p>Controls the camera: &quot;follow&quot;, object · &quot;zoom&quot;, amount · &quot;turn&quot;, degrees (3D) · or x, y, z to hold it still.</p>
+<table class="args"><tbody><tr><td><code>mode</code></td><td>any value</td></tr><tr><td><code>value</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>y</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>z</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">camera</span> <span class="s">&quot;zoom&quot;</span>, <span class="n">2</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-camerafollow">Camera Follow</a>, <a href="flowprint-nodes.html#node-camerazoom">Camera Zoom</a></p>
+</div>
+<h2 id="cat-math">Math</h2>
+<div class="entry"><h3 id="cmd-random">random</h3>
+<pre class="sig"><span class="f">random</span> [<span class="f">min</span>], [<span class="f">max</span>]</pre>
+<p>A random number from 0 to 1, or between min and max.</p>
+<table class="args"><tbody><tr><td><code>min</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>max</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">var</span> r = <span class="f">random</span>(<span class="n">0</span>, <span class="n">10</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-randomint">randomInt</h3>
+<pre class="sig"><span class="f">randomInt</span> <span class="f">min</span>, <span class="f">max</span></pre>
+<p>A random whole number from min to max (both included).</p>
+<table class="args"><tbody><tr><td><code>min</code></td><td>a number</td></tr><tr><td><code>max</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a whole number</p>
+<pre class="code"><span class="k">var</span> roll = <span class="f">randomInt</span>(<span class="n">1</span>, <span class="n">6</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-random">Random Integer</a> · BlockChart: <a href="blockchart-blocks.html#block-rand">pick random … to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-abs">abs</h3>
+<pre class="sig"><span class="f">abs</span> value</pre>
+<p>The value without its minus sign.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="f">abs</span>(-<span class="n">4</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-floor">floor</h3>
+<pre class="sig"><span class="f">floor</span> value</pre>
+<p>Rounds down.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a whole number</p>
+<pre class="code"><span class="f">floor</span>(<span class="n">2.7</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-ceil">ceil</h3>
+<pre class="sig"><span class="f">ceil</span> value</pre>
+<p>Rounds up.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a whole number</p>
+<pre class="code"><span class="f">ceil</span>(<span class="n">2.1</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-round">round</h3>
+<pre class="sig"><span class="f">round</span> value</pre>
+<p>Rounds to the nearest whole number.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a whole number</p>
+<pre class="code"><span class="f">round</span>(<span class="n">2.5</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-sqrt">sqrt</h3>
+<pre class="sig"><span class="f">sqrt</span> value</pre>
+<p>Square root.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="f">sqrt</span>(<span class="n">16</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-sin">sin</h3>
+<pre class="sig"><span class="f">sin</span> degrees</pre>
+<p>Sine of an angle in degrees.</p>
+<table class="args"><tbody><tr><td><code>degrees</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">y = <span class="n">100</span> + <span class="f">sin</span>(time * <span class="n">90</span>) * <span class="n">20</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-cos">cos</h3>
+<pre class="sig"><span class="f">cos</span> degrees</pre>
+<p>Cosine of an angle in degrees.</p>
+<table class="args"><tbody><tr><td><code>degrees</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">x = <span class="n">100</span> + <span class="f">cos</span>(time * <span class="n">90</span>) * <span class="n">20</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-atan2">atan2</h3>
+<pre class="sig"><span class="f">atan2</span> y, x</pre>
+<p>The angle in degrees of a direction.</p>
+<table class="args"><tbody><tr><td><code>y</code></td><td>a number</td></tr><tr><td><code>x</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> degrees</p>
+<pre class="code"><span class="k">var</span> a = <span class="f">atan2</span>(player.y - y, player.x - x)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-min">min</h3>
+<pre class="sig"><span class="f">min</span> …values</pre>
+<p>The smallest value.</p>
+<table class="args"><tbody><tr><td><code>values</code></td><td>a number, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">hp = <span class="f">min</span>(hp + <span class="n">5</span>, <span class="n">20</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-max">max</h3>
+<pre class="sig"><span class="f">max</span> …values</pre>
+<p>The largest value.</p>
+<table class="args"><tbody><tr><td><code>values</code></td><td>a number, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">hp = <span class="f">max</span>(hp - <span class="n">3</span>, <span class="n">0</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-clamp">clamp</h3>
+<pre class="sig"><span class="f">clamp</span> value, <span class="f">min</span>, <span class="f">max</span></pre>
+<p>Keeps a value between min and max.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>a number</td></tr><tr><td><code>min</code></td><td>a number</td></tr><tr><td><code>max</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">hp = <span class="f">clamp</span>(hp, <span class="n">0</span>, <span class="n">20</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-lerp">lerp</h3>
+<pre class="sig"><span class="f">lerp</span> from, <span class="k">to</span>, amount</pre>
+<p>A value part of the way from one number to another (amount 0 to 1).</p>
+<table class="args"><tbody><tr><td><code>from</code></td><td>a number</td></tr><tr><td><code>to</code></td><td>a number</td></tr><tr><td><code>amount</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code">x = <span class="f">lerp</span>(x, player.x, <span class="n">0.1</span>)</pre>
+
+</div>
+<h2 id="cat-text-lists">Text &amp; lists</h2>
+<div class="entry"><h3 id="cmd-len">len</h3>
+<pre class="sig"><span class="f">len</span> value</pre>
+<p>The length of a list or text.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="f">len</span>(<span class="f">findTag</span>(<span class="s">&quot;coin&quot;</span>))</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-str">str</h3>
+<pre class="sig"><span class="f">str</span> value</pre>
+<p>Turns a value into text.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="f">hud</span> <span class="s">&quot;HP &quot;</span> + <span class="f">str</span>(hp)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-num">num</h3>
+<pre class="sig"><span class="f">num</span> value</pre>
+<p>Turns text into a number (0 if it isn't one).</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">var</span> n = <span class="f">num</span>(<span class="s">&quot;42&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-upper">upper</h3>
+<pre class="sig"><span class="f">upper</span> text</pre>
+<p>Text in capitals.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="f">upper</span>(<span class="s">&quot;hi&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-lower">lower</h3>
+<pre class="sig"><span class="f">lower</span> text</pre>
+<p>Text in small letters.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="f">lower</span>(<span class="s">&quot;HI&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-split">split</h3>
+<pre class="sig"><span class="f">split</span> text, [separator]</pre>
+<p>Splits text into a list (at spaces, or a separator).</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr><tr><td><code>separator</code></td><td>text <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a list</p>
+<pre class="code"><span class="k">var</span> parts = <span class="f">split</span>(<span class="s">&quot;a,b,c&quot;</span>, <span class="s">&quot;,&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-join">join</h3>
+<pre class="sig"><span class="f">join</span> <span class="f">list</span>, [separator]</pre>
+<p>Joins a list into one text.</p>
+<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr><tr><td><code>separator</code></td><td>text <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="f">join</span>([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>], <span class="s">&quot;, &quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-contains">contains</h3>
+<pre class="sig"><span class="f">contains</span> where, what</pre>
+<p>True if a list holds a value, or a text contains another text.</p>
+<table class="args"><tbody><tr><td><code>where</code></td><td>any value</td></tr><tr><td><code>what</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">contains</span>(name, <span class="s">&quot;Guard&quot;</span>) { <span class="f">say</span> <span class="s">&quot;Halt!&quot;</span> }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-add">add</h3>
+<pre class="sig"><span class="f">add</span> <span class="f">list</span>, value</pre>
+<p>Adds a value to the end of a list.</p>
+<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the list</p>
+<pre class="code"><span class="f">add</span>(bag, <span class="s">&quot;Rope&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-remove">remove</h3>
+<pre class="sig"><span class="f">remove</span> <span class="f">list</span>, index</pre>
+<p>Removes the item at a position (1 is the first) and gives it back.</p>
+<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the removed item</p>
+<pre class="code"><span class="k">var</span> first = <span class="f">remove</span>(queue, <span class="n">1</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-pick">pick</h3>
+<pre class="sig"><span class="f">pick</span> <span class="f">list</span></pre>
+<p>A random item from a list.</p>
+<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> an item</p>
+<pre class="code"><span class="f">say</span> <span class="f">pick</span>([<span class="s">&quot;Hi!&quot;</span>, <span class="s">&quot;Hello!&quot;</span>, <span class="s">&quot;Hey!&quot;</span>])</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-list">list</h3>
+<pre class="sig"><span class="f">list</span> …items</pre>
+<p>Makes a list (same as [a, b, c]).</p>
+<table class="args"><tbody><tr><td><code>items</code></td><td>any value, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a list</p>
+<pre class="code"><span class="k">var</span> l = <span class="f">list</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-parsejson">parseJson</h3>
+<pre class="sig"><span class="f">parseJson</span> text</pre>
+<p>Reads JSON text (e.g. from an external program) into values.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the value, or null</p>
+<pre class="code"><span class="k">var</span> data = <span class="f">parseJson</span>(<span class="x">external</span>(<span class="s">&quot;weather&quot;</span>))</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-tojson">toJson</h3>
+<pre class="sig"><span class="f">toJson</span> value</pre>
+<p>Turns a value into JSON text.</p>
+<table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="x">sendExternal</span> h, <span class="f">toJson</span>([x, y])</pre>
+
+</div>
+<h2 id="cat-external-programs">External programs</h2>
+<div class="entry"><h3 id="cmd-external">external</h3>
+<pre class="sig"><span class="x">external</span> program, …args</pre>
+<p>Runs a program from Project Settings → External Calls (or a path, if allowed) and gives back what it printed.</p>
+<table class="args"><tbody><tr><td><code>program</code></td><td>a registered program ID</td></tr><tr><td><code>args</code></td><td>any value, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the program's output</p>
+<pre class="code"><span class="k">var</span> r = <span class="x">external</span>(<span class="s">&quot;myTool&quot;</span>, <span class="s">&quot;hello&quot;</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-external">External Call</a></p>
+<div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<div class="entry"><h3 id="cmd-openfile">openFile</h3>
+<pre class="sig"><span class="x">openFile</span> path</pre>
+<p>Opens a file with the program Windows uses for it.</p>
+<table class="args"><tbody><tr><td><code>path</code></td><td>a file</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true if it opened</p>
+<pre class="code"><span class="x">openFile</span> <span class="s">&quot;manual.pdf&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-openfile">Open File</a></p>
+<div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<div class="entry"><h3 id="cmd-listen">listen</h3>
+<pre class="sig"><span class="x">listen</span> program, …args</pre>
+<p>Starts a program and keeps it running. Each line it prints becomes an instruction (see External Calls).</p>
+<table class="args"><tbody><tr><td><code>program</code></td><td>a registered program ID</td></tr><tr><td><code>args</code></td><td>any value, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a handle number</p>
+<pre class="code"><span class="k">var</span> h = <span class="x">listen</span>(<span class="s">&quot;bot&quot;</span>)</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-listen">Listen To Program</a></p>
+<div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<div class="entry"><h3 id="cmd-sendexternal">sendExternal</h3>
+<pre class="sig"><span class="x">sendExternal</span> handle, text</pre>
+<p>Sends a line of text to a program started with listen.</p>
+<table class="args"><tbody><tr><td><code>handle</code></td><td>a number</td></tr><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="x">sendExternal</span> h, <span class="s">&quot;hello&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-sendexternal">Send To Program</a></p>
+<div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<div class="entry"><h3 id="cmd-stopexternal">stopExternal</h3>
+<pre class="sig"><span class="x">stopExternal</span> handle</pre>
+<p>Stops a program started with listen.</p>
+<table class="args"><tbody><tr><td><code>handle</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="x">stopExternal</span> h</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stopexternal">Stop Program</a></p>
+<div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<footer class="pager"><a href="typecode-events.html">← TypeCode events</a><a href="flowprint-basics.html">FlowPrint basics →</a></footer></main></div>
+</body></html>

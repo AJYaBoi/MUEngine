@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game UI and window - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="game-ui.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Game UI and window</div><h1>Game UI and window</h1>
+
+<p><b>Tools → UI Editor</b> (<kbd>Ctrl</kbd>+<kbd>U</kbd>, or the toolbar button next to the Animation Editor) sets how the game's own screens look: the dialog box, name tag, portrait frame, choices, HUD, toasts, pause menu, extra on-screen elements and the exported game's window. A live preview shows every change. Click <b>OK</b> to keep the changes, then play (<kbd>F5</kbd>) to see them in the game.</p>
+<h2 id="themes">Themes and fonts</h2>
+<p>Start from a ready-made look: <b>Classic RPG</b> (blue cards, the original), <b>Modern Dark</b>, <b>Parchment</b>, <b>Retro Pixel</b> or <b>Minimal Light</b>, then change anything. Pick a font, or a <code>.ttf</code> / <code>.otf</code> / <code>.woff</code> font file from the project, the text size and colour, and the text shadow. <b>Reset to Classic</b> goes back to the original look (screen elements are kept).</p>
+<h2 id="dialog-box">Dialog box</h2>
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Position</td><td>Bottom, middle or top of the screen.</td></tr><tr><td>Width / Height</td><td>Largest width in pixels and as % of the screen; the smallest height.</td></tr><tr><td>Colours, Opacity</td><td>A top and bottom colour (a gradient) and how see-through the box is.</td></tr><tr><td>Background image</td><td>A picture stretched over the whole box instead of the colours (for a hand-drawn frame).</td></tr><tr><td>Border, Outline, Corners</td><td>Border and outline width and colour, and how round the corners are.</td></tr><tr><td>Typing speed</td><td>Letters per second; 0 shows the whole line at once.</td></tr><tr><td>Opening animation</td><td>Rise up, fade in or none.</td></tr><tr><td>"More" marker</td><td>The symbol that blinks when the player can press a key to go on.</td></tr></tbody></table>
+<h2 id="name-tag">Name tag and portrait</h2>
+<p>The name tag can sit as a tab on the border, inside the box above the text, or be hidden. Replies (<code>respond</code>) have their own tag colour. The portrait has a size, an optional frame, a colour behind the picture and round corners.</p>
+<h2 id="choices">Choices, HUD and toasts</h2>
+<p>Choices have a highlight colour and a marker (▶) in front of the chosen answer. The HUD (<code>hud</code>) can go in any corner, with a size, colour and an optional panel behind it. Toasts (<code>toast</code>) have their own corner, colours and how many seconds they stay.</p>
+<h2 id="pause">Pause menu</h2>
+<p><kbd>Esc</kbd> opens the pause menu in play test and in the exported game. Choose a style (<b>window</b> with a title bar, <b>centred panel</b>, <b>side bar</b> or <b>big text</b> over the game), the title (<code>{game}</code> is the game's name), how much the game is darkened, and every colour. In <b>Buttons</b> tick which buttons show, rename them and reorder them with ▲ ▼. <b>Add action button</b> adds a button that closes the menu and sends an action to every script:</p>
+<pre class="code"><span class="k">on</span> <span class="e">action</span> <span class="s">&quot;openInventory&quot;</span> {
+  <span class="f">say</span> <span class="s">&quot;You have &quot;</span> + <span class="f">has</span>(<span class="s">&quot;Potion&quot;</span>) + <span class="s">&quot; potions.&quot;</span>
+}</pre>
+<p>Turn the pause menu off in Project Settings to handle <kbd>Esc</kbd> in your own scripts.</p>
+<h2 id="elements">Screen elements</h2>
+<p>Labels, bars and pictures drawn over the game, for health, mana, quest text, a mini portrait and so on. Each has a name, a corner, a position and its own settings. They update by themselves as variables change.</p>
+<table><thead><tr><th>Element</th><th>Settings</th></tr></thead><tbody><tr><td>Label</td><td>Text with <code>{variable}</code> for a global variable and <code>{item:Potion}</code> for how many of an item the player has, e.g. <code>Gold: {gold}</code>. Size, colour, background.</td></tr><tr><td>Bar</td><td>A value variable (e.g. <code>hp</code>) and a maximum (a number or a variable like <code>maxHp</code>), a label, width, height and colours.</td></tr><tr><td>Picture</td><td>An image from the project, its width and height.</td></tr></tbody></table>
+<p>Show, hide or change them from scripts:</p>
+<pre class="code"><span class="f">showUI</span> <span class="s">&quot;Health&quot;</span>
+<span class="f">hideUI</span> <span class="s">&quot;Health&quot;</span>
+<span class="f">setUIText</span> <span class="s">&quot;Quest&quot;</span>, <span class="s">&quot;Find the 2 coins&quot;</span>       <span class="c">// a label's text (a picture's image file)</span></pre>
+<p>FlowPrint: <b>Show UI</b>, <b>Hide UI</b> and <b>Set UI Text</b> (Dialog category). BlockChart: <i>show screen element</i>, <i>hide screen element</i> and <i>set screen element … text to …</i>. Whether an element is shown is kept in saved games.</p>
+<h2 id="window">Game window</h2>
+<p>The frame of the exported game's window (play test runs inside the editor):</p>
+<table><thead><tr><th>Frame</th><th>What you get</th></tr></thead><tbody><tr><td>Standard Windows frame</td><td>The normal Windows title bar with minimise, maximise and close.</td></tr><tr><td>Coloured title bar</td><td>Windows' own buttons, on a title bar in your colours, with your title text and icon.</td></tr><tr><td>Custom title bar</td><td>No Windows frame: the game draws the whole title bar and its buttons (Windows style, narrow, or round coloured dots). Drag it to move the window.</td></tr><tr><td>Borderless</td><td>No title bar at all. Players use the pause menu to quit and <kbd>F11</kbd> for full screen.</td></tr></tbody></table>
+<p>For the coloured and custom bars you can set the title (blank uses the game's name), the colours, the height, the icon (from Project Settings) and whether the title is on the left or centred. Full screen hides the title bar. The window's size is set in Project Settings.</p>
+<footer class="pager"><a href="dialog.html">← Dialog</a><a href="sound.html">Sound, music and SoundFX →</a></footer></main></div>
+</body></html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockChart blocks - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="blockchart-blocks.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">BlockChart › BlockChart blocks</div><h1>BlockChart blocks</h1>
+
+<p>Every BlockChart block, by category. Some only appear in 2D or 3D projects.</p>
+<h2 id="cat-events"><span class="dot" style="background:#c88a12"></span>Events</h2>
+<div class="entry block"><h3 id="block-whenstart">when game starts</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when game starts</div></div><div><p>Runs the blocks under it when the scene starts.</p>
+<p class="ex"><b>Example:</b> when game starts → say [Welcome!]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-start">on start</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenupdate">every frame</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">every frame</div></div><div><p>Runs the blocks under it every frame.</p>
+<p class="ex"><b>Example:</b> every frame → turn (2) degrees</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-update">on update</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenkey">when … key pressed</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when <span class="slot sel">Space ▾</span> key pressed</div></div><div><p>Runs when a key is pressed.</p>
+<p class="ex"><b>Example:</b> when [Space] key pressed → send action [jump]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-key">on key</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whencollide">when I touch …</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when I touch <span class="slot">Enemy</span></div></div><div><p>Runs when this object touches an object with this name or tag.</p>
+<p class="ex"><b>Example:</b> when I touch [Coin] → change [gold] by (1)</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-collide">on collide</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenaction">when I receive action …</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when I receive action <span class="slot">jump</span></div></div><div><p>Runs when someone sends this action.</p>
+<p class="ex"><b>Example:</b> when I receive action [open] → hide</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-action">on action</a></p></div></div></div>
+<div class="entry block"><h3 id="block-wheninteract">when player talks to me</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when player talks to me</div></div><div><p>Runs when the player presses E next to this object.</p>
+<p class="ex"><b>Example:</b> when player talks to me → say [Nice day!]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-interact">on interact</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenclicked">when this object clicked</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when this object clicked</div></div><div><p>Runs when this object is clicked with the mouse.</p>
+<p class="ex"><b>Example:</b> when this object clicked → pop up [Hi!]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-click">on click</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenevery">every … seconds</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">every <span class="slot num">1</span> seconds</div></div><div><p>Runs again and again, every number of seconds.</p>
+<p class="ex"><b>Example:</b> every (2) seconds → walk (1) steps [random]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-every">on every</a></p></div></div></div>
+<div class="entry block"><h3 id="block-broadcast">send action …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c88a12"><div class="row">send action <span class="slot">jump</span></div></div><div><p>Sends an action to every object.</p>
+<p class="ex"><b>Example:</b> when player talks to me → send action [open]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-action">action</a></p></div></div></div>
+<div class="entry block"><h3 id="block-broadcastto">send action … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c88a12"><div class="row">send action <span class="slot">jump</span> to <span class="slot">Player</span></div></div><div><p>Sends an action to one object.</p>
+<p class="ex"><b>Example:</b> send action [open] to [Door]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-action">action</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenanimend">when animation … ends</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when animation <span class="slot">attack</span> ends</div></div><div><p>Runs when a non-looping animation finishes.</p>
+<p class="ex"><b>Example:</b> when animation [attack] ends → play animation [idle_down]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-animend">on animEnd</a></p></div></div></div>
+<h2 id="cat-motion"><span class="dot" style="background:#3d7be0"></span>Motion</h2>
+<div class="entry block"><h3 id="block-moveby">move by x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">move by x <span class="slot num">10</span> y <span class="slot num">0</span></div></div><div><p>Moves this object by an amount. Walls stop it.</p>
+<p class="ex"><b>Example:</b> when [Right] key pressed → move by x (10) y (0)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-move">move</a></p></div></div></div>
+<div class="entry block"><h3 id="block-goto">go to x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">go to x <span class="slot num">0</span> y <span class="slot num">0</span></div></div><div><p>Puts this object at a position straight away.</p>
+<p class="ex"><b>Example:</b> when game starts → go to x (100) y (50)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-moveto">moveTo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-glide">glide … secs to x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">glide <span class="slot num">1</span> secs to x <span class="slot num">0</span> y <span class="slot num">0</span></div></div><div><p>Slides this object to a position over some seconds.</p>
+<p class="ex"><b>Example:</b> glide (1) secs to x (200) y (64)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-glide">glide</a></p></div></div></div>
+<div class="entry block"><h3 id="block-turn">turn … degrees</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">turn <span class="slot num">15</span> degrees</div></div><div><p>Turns this object by some degrees.</p>
+<p class="ex"><b>Example:</b> every frame → turn (2) degrees</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-rotate">rotate</a></p></div></div></div>
+<div class="entry block"><h3 id="block-pointto">point in direction …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">point in direction <span class="slot num">90</span></div></div><div><p>Points this object in a direction (degrees).</p>
+<p class="ex"><b>Example:</b> point in direction (90)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-turnto">turnTo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-faceobj">face toward …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">face toward <span class="slot">Player</span></div></div><div><p>Turns this object to point at another object.</p>
+<p class="ex"><b>Example:</b> face toward [Player]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-face">face</a></p></div></div></div>
+<div class="entry block"><h3 id="block-changex">change x by …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">change x by <span class="slot num">10</span></div></div><div><p>Moves this object left or right.</p>
+<p class="ex"><b>Example:</b> change x by (10)</p>
+<p class="also">TypeCode: <a href="properties.html#properties">x += …</a></p></div></div></div>
+<div class="entry block"><h3 id="block-changey">change y by …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">change y by <span class="slot num">10</span></div></div><div><p>Moves this object up or down.</p>
+<p class="ex"><b>Example:</b> change y by (-10)</p>
+<p class="also">TypeCode: <a href="properties.html#properties">y += …</a></p></div></div></div>
+<div class="entry block"><h3 id="block-walksteps">walk … steps …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">walk <span class="slot num">1</span> steps <span class="slot sel">down ▾</span></div></div><div><p>Walks a number of tiles in a direction (or toward/away from the player). Waits until done. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> every (2) seconds → walk (1) steps [random]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-walk">walk</a></p></div></div></div>
+<div class="entry block"><h3 id="block-turndir">turn to face …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">turn to face <span class="slot sel">toward ▾</span></div></div><div><p>Turns to face a direction (or the player) without moving. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> when player talks to me → turn to face [toward]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-turn">turn</a></p></div></div></div>
+<div class="entry block"><h3 id="block-pathtoobj">path find to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">path find to <span class="slot">Player</span></div></div><div><p>Walks next to an object, finding a way around walls. Waits until it arrives. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> when I receive action [come] → path find to [Player]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-pathto">pathTo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-pathtoxy">path find to x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">path find to x <span class="slot num">0</span> y <span class="slot num">0</span></div></div><div><p>Walks to a point, finding a way around walls. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> path find to x (320) y (160)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-pathto">pathTo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-followobj">follow … keeping … tiles away</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">follow <span class="slot">Player</span> keeping <span class="slot num">1</span> tiles away</div></div><div><p>Keeps following an object some tiles behind, until stop moving. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> when player talks to me → follow [Player] keeping (1) tiles away</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-follow">follow</a></p></div></div></div>
+<div class="entry block"><h3 id="block-wanderaround">wander within … tiles</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">wander within <span class="slot num">3</span> tiles</div></div><div><p>Walks around on its own within some tiles of here. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> when game starts → wander within (3) tiles</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-wander">wander</a></p></div></div></div>
+<div class="entry block"><h3 id="block-stopmoving">stop moving</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">stop moving</div></div><div><p>Stops following, wandering and path finding. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> when I receive action [stay] → stop moving</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stopmoving">stopMoving</a></p></div></div></div>
+<div class="entry block"><h3 id="block-canreach">can reach …?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#3d7be0"><div class="row">can reach <span class="slot">Player</span> ?</div></div><div><p>True if there is a way to an object. <span class="badge">2D</span></p>
+<p class="ex"><b>Example:</b> if &lt;can reach [Player]?&gt; then → path find to [Player]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-canreach">canReach</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setparam">set … of … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3d7be0"><div class="row">set <span class="slot sel">speed ▾</span> of <span class="slot">Player</span> to <span class="slot">240</span></div></div><div><p>Changes a parameter (speed, jump, controller…) of an object.</p>
+<p class="ex"><b>Example:</b> set [speed] of [Player] to [320]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-setparam">setParam</a></p></div></div></div>
+<div class="entry block"><h3 id="block-getparam">parameter … of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3d7be0"><div class="row">parameter <span class="slot sel">speed ▾</span> of <span class="slot">Player</span></div></div><div><p>Reads a parameter of an object.</p>
+<p class="ex"><b>Example:</b> say (parameter [speed] of [Player])</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-getparam">getParam</a></p></div></div></div>
+<div class="entry block"><h3 id="block-xpos">x position</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3d7be0"><div class="row">x position</div></div><div><p>This object's x position.</p>
+<p class="ex"><b>Example:</b> if &lt;(x position) &gt; (300)&gt; then</p>
+<p class="also">TypeCode: <a href="properties.html#properties">x</a></p></div></div></div>
+<div class="entry block"><h3 id="block-ypos">y position</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3d7be0"><div class="row">y position</div></div><div><p>This object's y position.</p>
+<p class="ex"><b>Example:</b> if &lt;(y position) &lt; (0)&gt; then</p>
+<p class="also">TypeCode: <a href="properties.html#properties">y</a></p></div></div></div>
+<div class="entry block"><h3 id="block-zpos">z position</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3d7be0"><div class="row">z position</div></div><div><p>This object's z position (3D). <span class="badge">3D</span></p>
+<p class="ex"><b>Example:</b> if &lt;(z position) &gt; (10)&gt; then</p>
+<p class="also">TypeCode: <a href="properties.html#properties">z</a></p></div></div></div>
+<h2 id="cat-looks"><span class="dot" style="background:#8a5ae0"></span>Looks</h2>
+<div class="entry block"><h3 id="block-show">show</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">show</div></div><div><p>Makes this object visible.</p>
+<p class="ex"><b>Example:</b> when I receive action [reveal] → show</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-show">show</a></p></div></div></div>
+<div class="entry block"><h3 id="block-hide">hide</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">hide</div></div><div><p>Hides this object.</p>
+<p class="ex"><b>Example:</b> when I receive action [open] → hide</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-hide">hide</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setcolor">set color to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">set color to <span class="slot col" style="background:#ff4040"></span></div></div><div><p>Changes this object's colour.</p>
+<p class="ex"><b>Example:</b> when this object clicked → set color to [red]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-setcolor">setColor</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setsize">grow by … ×</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">grow by <span class="slot num">1.2</span> ×</div></div><div><p>Grows or shrinks this object.</p>
+<p class="ex"><b>Example:</b> grow by (1.2) ×</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-scale">scale</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setopacity">set opacity to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">set opacity to <span class="slot num">0.5</span></div></div><div><p>Sets transparency (0 invisible, 1 solid).</p>
+<p class="ex"><b>Example:</b> set opacity to (0.5)</p>
+<p class="also">TypeCode: <a href="properties.html#properties">opacity = …</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setsprite">switch sprite to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">switch sprite to <span class="slot">assets/hero.png</span></div></div><div><p>Changes the image this object shows.</p>
+<p class="ex"><b>Example:</b> switch sprite to [assets/door_open.png]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-setsprite">setSprite</a></p></div></div></div>
+<div class="entry block"><h3 id="block-cloneof">create copy of …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">create copy of <span class="slot">Coin</span></div></div><div><p>Makes a copy of an object from this scene.</p>
+<p class="ex"><b>Example:</b> every (3) seconds → create copy of [Coin]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-spawn">spawn</a></p></div></div></div>
+<div class="entry block"><h3 id="block-deleteme">delete this object</h3>
+<div class="entry-row"><div class="bcb cap" style="--c:#8a5ae0"><div class="row">delete this object</div></div><div><p>Removes this object from the game. Nothing can go under it.</p>
+<p class="ex"><b>Example:</b> when I touch [Lava] → delete this object</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-destroy">destroy</a></p></div></div></div>
+<div class="entry block"><h3 id="block-playanim">play animation …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">play animation <span class="slot">walk_down</span></div></div><div><p>Plays one of this object's animations.</p>
+<p class="ex"><b>Example:</b> when [Space] key pressed → play animation [attack]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-play">play</a></p></div></div></div>
+<div class="entry block"><h3 id="block-stopanim">stop animation</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#8a5ae0"><div class="row">stop animation</div></div><div><p>Stops the animation on its current frame.</p>
+<p class="ex"><b>Example:</b> stop animation</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stopanim">stopAnim</a></p></div></div></div>
+<h2 id="cat-dialog"><span class="dot" style="background:#cf5b8f"></span>Dialog</h2>
+<div class="entry block"><h3 id="block-say">say …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">say <span class="slot">Hello!</span></div></div><div><p>Shows a dialog card and waits for a key. Use | to pause on the same card.</p>
+<p class="ex"><b>Example:</b> when player talks to me → say [Hello!]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-say">say</a></p></div></div></div>
+<div class="entry block"><h3 id="block-sayas">say … as …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">say <span class="slot">Welcome, traveller.</span> as <span class="slot">Elder</span></div></div><div><p>Shows a dialog card with a speaker's name.</p>
+<p class="ex"><b>Example:</b> say [Welcome.] as [Elder]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-say">say</a></p></div></div></div>
+<div class="entry block"><h3 id="block-sayportrait">say … as … with picture …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">say <span class="slot">Welcome, traveller.</span> as <span class="slot">Elder</span> with picture <span class="slot">assets/elder.png</span></div></div><div><p>Shows a dialog card with a speaker's name and face picture.</p>
+<p class="ex"><b>Example:</b> say [Welcome.] as [Elder] with picture [assets/elder.png]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-say">say</a></p></div></div></div>
+<div class="entry block"><h3 id="block-respond">player responds …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">player responds <span class="slot">I'll help!</span></div></div><div><p>The player replies (their portrait shows on the left).</p>
+<p class="ex"><b>Example:</b> say [Will you help?] → player responds [I'll help!]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-respond">respond</a></p></div></div></div>
+<div class="entry block"><h3 id="block-respondas">respond … as …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">respond <span class="slot">Halt! Who goes there?</span> as <span class="slot">Guard</span></div></div><div><p>A reply from another character.</p>
+<p class="ex"><b>Example:</b> respond [Halt!] as [Guard]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-respond">respond</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setportrait">set my portrait to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">set my portrait to <span class="slot">assets/face.png</span></div></div><div><p>Changes this character's face picture.</p>
+<p class="ex"><b>Example:</b> set my portrait to [assets/elder_happy.png]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-setportrait">setPortrait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-ask">ask … choices … or …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">ask <span class="slot">Will you help?</span> choices <span class="slot">Yes</span> or <span class="slot">No</span></div></div><div><p>Asks a question with two choices and waits. The answer block holds 1 or 2.</p>
+<p class="ex"><b>Example:</b> ask [Help?] choices [Yes] or [No] → if &lt;(answer) = (1)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-ask">ask</a></p></div></div></div>
+<div class="entry block"><h3 id="block-answer">answer</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#cf5b8f"><div class="row">answer</div></div><div><p>The choice picked in the last ask (1 or 2).</p>
+<p class="ex"><b>Example:</b> if &lt;(answer) = (1)&gt; then → say [Thank you!]</p>
+<p class="also">TypeCode: <a href="dialog.html#choices">ask</a></p></div></div></div>
+<div class="entry block"><h3 id="block-hud">show on screen …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">show on screen <span class="slot">Score: 0</span></div></div><div><p>Shows text in the corner of the screen.</p>
+<p class="ex"><b>Example:</b> every frame → show on screen (join [Gold: ] (var [gold]))</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-hud">hud</a></p></div></div></div>
+<div class="entry block"><h3 id="block-toast">pop up …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">pop up <span class="slot">Got it!</span></div></div><div><p>Pops up a short message.</p>
+<p class="ex"><b>Example:</b> when I touch [Coin] → pop up [+1 gold]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-toast">toast</a></p></div></div></div>
+<div class="entry block"><h3 id="block-showui">show screen element …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">show screen element <span class="slot">Health</span></div></div><div><p>Shows a screen element made in Tools → UI Editor → Screen Elements.</p>
+<p class="ex"><b>Example:</b> when I receive [fight] → show screen element [Health]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-showui">showUI</a></p></div></div></div>
+<div class="entry block"><h3 id="block-hideui">hide screen element …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">hide screen element <span class="slot">Health</span></div></div><div><p>Hides a screen element made in the UI Editor.</p>
+<p class="ex"><b>Example:</b> when game starts → hide screen element [Health]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-hideui">hideUI</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setuitext">set screen element … text to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#cf5b8f"><div class="row">set screen element <span class="slot">Quest</span> text to <span class="slot">Find the coins</span></div></div><div><p>Changes a screen element's text. {variable} and {item:Name} are filled in.</p>
+<p class="ex"><b>Example:</b> when I receive [quest] → set screen element [Quest] text to [Find the coins]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-setuitext">setUIText</a></p></div></div></div>
+<h2 id="cat-control"><span class="dot" style="background:#d99a26"></span>Control</h2>
+<div class="entry block"><h3 id="block-wait">wait … seconds</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d99a26"><div class="row">wait <span class="slot num">1</span> seconds</div></div><div><p>Pauses for some seconds.</p>
+<p class="ex"><b>Example:</b> say [Hmm…] → wait (1) seconds → say [Got it!]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-wait">wait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-repeat">repeat …</h3>
+<div class="entry-row"><div class="bcb c" style="--c:#d99a26"><div class="row">repeat <span class="slot num">10</span></div><div class="mouth"></div><div class="foot"></div></div><div><p>Runs the blocks inside a number of times.</p>
+<p class="ex"><b>Example:</b> repeat (3) { walk (1) steps [left] }</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#loops">repeat</a></p></div></div></div>
+<div class="entry block"><h3 id="block-forever">forever</h3>
+<div class="entry-row"><div class="bcb c" style="--c:#d99a26"><div class="row">forever</div><div class="mouth"></div><div class="foot"></div></div><div><p>Runs the blocks inside again and again, once per frame.</p>
+<p class="ex"><b>Example:</b> when game starts → forever { face toward [Player] }</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#loops">forever</a></p></div></div></div>
+<div class="entry block"><h3 id="block-if">if … then</h3>
+<div class="entry-row"><div class="bcb c" style="--c:#d99a26"><div class="row">if <span class="slot bool"></span> then</div><div class="mouth"></div><div class="foot"></div></div><div><p>Runs the blocks inside only when the condition is true.</p>
+<p class="ex"><b>Example:</b> if &lt;key [Space] pressed?&gt; then { say [Jump!] }</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">if</a></p></div></div></div>
+<div class="entry block"><h3 id="block-ifelse">if … then</h3>
+<div class="entry-row"><div class="bcb ifelse" style="--c:#d99a26"><div class="row">if <span class="slot bool"></span> then</div><div class="mouth"></div><div class="mid">else</div><div class="mouth"></div><div class="foot"></div></div><div><p>Runs the first group when the condition is true, otherwise the second.</p>
+<p class="ex"><b>Example:</b> if &lt;(number of [Key]) &gt; (0)&gt; then { … } else { say [Locked.] }</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">if … else</a></p></div></div></div>
+<div class="entry block"><h3 id="block-repeatuntil">repeat until …</h3>
+<div class="entry-row"><div class="bcb c" style="--c:#d99a26"><div class="row">repeat until <span class="slot bool"></span></div><div class="mouth"></div><div class="foot"></div></div><div><p>Runs the blocks inside until the condition becomes true.</p>
+<p class="ex"><b>Example:</b> repeat until &lt;touching [Player] ?&gt; { move by x (1) y (0) }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-wait">wait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-waituntil">wait until …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d99a26"><div class="row">wait until <span class="slot bool"></span></div></div><div><p>Waits until the condition becomes true.</p>
+<p class="ex"><b>Example:</b> wait until &lt;key [E] pressed?&gt; → say [Ready!]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-wait">wait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-gotoscene">go to scene …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d99a26"><div class="row">go to scene <span class="slot">Main</span></div></div><div><p>Changes to another scene.</p>
+<p class="ex"><b>Example:</b> when I touch [Exit] → go to scene [Town]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-goto">goto</a></p></div></div></div>
+<div class="entry block"><h3 id="block-stopscript">stop this script</h3>
+<div class="entry-row"><div class="bcb cap" style="--c:#d99a26"><div class="row">stop this script</div></div><div><p>Ends this script. Nothing can go under it.</p>
+<p class="ex"><b>Example:</b> if &lt;(answer) = (2)&gt; then { stop this script }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stop">stop</a></p></div></div></div>
+<h2 id="cat-sensing"><span class="dot" style="background:#3aa5c9"></span>Sensing</h2>
+<div class="entry block"><h3 id="block-keydown">key … pressed?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#3aa5c9"><div class="row">key <span class="slot sel">Space ▾</span> pressed?</div></div><div><p>True while a key is held.</p>
+<p class="ex"><b>Example:</b> if &lt;key [Shift] pressed?&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-key">key</a></p></div></div></div>
+<div class="entry block"><h3 id="block-touchingb">touching … ?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#3aa5c9"><div class="row">touching <span class="slot">Player</span> ?</div></div><div><p>True while touching an object with this name or tag.</p>
+<p class="ex"><b>Example:</b> if &lt;touching [Lava] ?&gt; then { delete this object }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-touching">touching</a></p></div></div></div>
+<div class="entry block"><h3 id="block-distanceto">distance to …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3aa5c9"><div class="row">distance to <span class="slot">Player</span></div></div><div><p>Distance to another object.</p>
+<p class="ex"><b>Example:</b> if &lt;(distance to [Player]) &lt; (64)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-distance">distance</a></p></div></div></div>
+<div class="entry block"><h3 id="block-timer">game time</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3aa5c9"><div class="row">game time</div></div><div><p>Seconds since the game started.</p>
+<p class="ex"><b>Example:</b> show on screen (game time)</p>
+<p class="also">TypeCode: <a href="properties.html">time</a></p></div></div></div>
+<div class="entry block"><h3 id="block-propof">… of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3aa5c9"><div class="row"><span class="slot sel">x ▾</span> of <span class="slot">Player</span></div></div><div><p>A property (x, y, colour…) of another object.</p>
+<p class="ex"><b>Example:</b> if &lt;([x] of [Player]) &gt; (300)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-find">find</a></p></div></div></div>
+<h2 id="cat-operators"><span class="dot" style="background:#4fae3c"></span>Operators</h2>
+<div class="entry block"><h3 id="block-add">… + …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row"><span class="slot num"></span> + <span class="slot num"></span></div></div><div><p>Adds two numbers.</p>
+<p class="ex"><b>Example:</b> set [score] to ((var [score]) + (10))</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">+</a></p></div></div></div>
+<div class="entry block"><h3 id="block-sub">… − …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row"><span class="slot num"></span> − <span class="slot num"></span></div></div><div><p>Takes one number away from another.</p>
+<p class="ex"><b>Example:</b> set [hp] to ((var [hp]) − (1))</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">-</a></p></div></div></div>
+<div class="entry block"><h3 id="block-mul">… × …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row"><span class="slot num"></span> × <span class="slot num"></span></div></div><div><p>Multiplies two numbers.</p>
+<p class="ex"><b>Example:</b> move by x ((2) × (3)) y (0)</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">*</a></p></div></div></div>
+<div class="entry block"><h3 id="block-div">… ÷ …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row"><span class="slot num"></span> ÷ <span class="slot num"></span></div></div><div><p>Divides one number by another.</p>
+<p class="ex"><b>Example:</b> set [half] to ((var [gold]) ÷ (2))</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">/</a></p></div></div></div>
+<div class="entry block"><h3 id="block-rand">pick random … to …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row">pick random <span class="slot num">1</span> to <span class="slot num">10</span></div></div><div><p>A random whole number between two numbers.</p>
+<p class="ex"><b>Example:</b> walk (pick random (1) to (3)) steps [left]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-randomint">randomInt</a></p></div></div></div>
+<div class="entry block"><h3 id="block-gt">… &gt; …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row"><span class="slot"></span> &gt; <span class="slot">50</span></div></div><div><p>True if the first value is bigger.</p>
+<p class="ex"><b>Example:</b> if &lt;(var [score]) &gt; (50)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">></a></p></div></div></div>
+<div class="entry block"><h3 id="block-lt">… &lt; …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row"><span class="slot"></span> &lt; <span class="slot">50</span></div></div><div><p>True if the first value is smaller.</p>
+<p class="ex"><b>Example:</b> if &lt;(var [hp]) &lt; (1)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions"><</a></p></div></div></div>
+<div class="entry block"><h3 id="block-eq">… = …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row"><span class="slot"></span> = <span class="slot">50</span></div></div><div><p>True if both values are the same.</p>
+<p class="ex"><b>Example:</b> if &lt;(answer) = (1)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">==</a></p></div></div></div>
+<div class="entry block"><h3 id="block-and">… and …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row"><span class="slot bool"></span> and <span class="slot bool"></span></div></div><div><p>True when both conditions are true.</p>
+<p class="ex"><b>Example:</b> if &lt;&lt;key [E] pressed?&gt; and &lt;touching [Door] ?&gt;&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">and</a></p></div></div></div>
+<div class="entry block"><h3 id="block-or">… or …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row"><span class="slot bool"></span> or <span class="slot bool"></span></div></div><div><p>True when either condition is true.</p>
+<p class="ex"><b>Example:</b> if &lt;&lt;key [E] pressed?&gt; or &lt;key [Space] pressed?&gt;&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">or</a></p></div></div></div>
+<div class="entry block"><h3 id="block-not">not …</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#4fae3c"><div class="row">not <span class="slot bool"></span></div></div><div><p>True when the condition is false.</p>
+<p class="ex"><b>Example:</b> if &lt;not &lt;touching [Wall] ?&gt;&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">not</a></p></div></div></div>
+<div class="entry block"><h3 id="block-join">join … …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#4fae3c"><div class="row">join <span class="slot">apple </span>  <span class="slot">banana</span></div></div><div><p>Joins two texts together.</p>
+<p class="ex"><b>Example:</b> say (join [Hello ] [world])</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#conditions">+ (join)</a></p></div></div></div>
+<h2 id="cat-variables"><span class="dot" style="background:#e0702e"></span>Variables</h2>
+<div class="entry block"><h3 id="block-setvar">set … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#e0702e"><div class="row">set <span class="slot">score</span> to <span class="slot">0</span></div></div><div><p>Sets a variable on this object.</p>
+<p class="ex"><b>Example:</b> when game starts → set [score] to (0)</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#variables">var</a></p></div></div></div>
+<div class="entry block"><h3 id="block-changevar">change … by …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#e0702e"><div class="row">change <span class="slot">score</span> by <span class="slot num">1</span></div></div><div><p>Adds an amount to a variable (minus to take away).</p>
+<p class="ex"><b>Example:</b> when I touch [Coin] → change [score] by (1)</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#variables">+=</a></p></div></div></div>
+<div class="entry block"><h3 id="block-setglobal">set global … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#e0702e"><div class="row">set global <span class="slot">gold</span> to <span class="slot">0</span></div></div><div><p>Sets a variable every script shares.</p>
+<p class="ex"><b>Example:</b> set global [gold] to (0)</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#variables">global</a></p></div></div></div>
+<div class="entry block"><h3 id="block-getvar">var …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#e0702e"><div class="row">var <span class="slot">score</span></div></div><div><p>The value of a variable.</p>
+<p class="ex"><b>Example:</b> show on screen (var [score])</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#variables">variables</a></p></div></div></div>
+<h2 id="cat-inventory"><span class="dot" style="background:#2c9d8c"></span>Inventory</h2>
+<div class="entry block"><h3 id="block-give">give player … …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2c9d8c"><div class="row">give player <span class="slot num">1</span>  <span class="slot">Potion</span></div></div><div><p>Adds items to the player's inventory.</p>
+<p class="ex"><b>Example:</b> when player talks to me → give player (1) [Potion]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-give">give</a></p></div></div></div>
+<div class="entry block"><h3 id="block-take">take … … from player</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2c9d8c"><div class="row">take <span class="slot num">1</span>  <span class="slot">Potion</span> from player</div></div><div><p>Removes items from the player's inventory.</p>
+<p class="ex"><b>Example:</b> take (1) [Key] from player</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-take">take</a></p></div></div></div>
+<div class="entry block"><h3 id="block-count">number of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#2c9d8c"><div class="row">number of <span class="slot">Potion</span></div></div><div><p>How many of an item the player holds.</p>
+<p class="ex"><b>Example:</b> if &lt;(number of [Key]) &gt; (0)&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-has">has</a></p></div></div></div>
+<h2 id="cat-sound"><span class="dot" style="background:#b85cc9"></span>Sound</h2>
+<div class="entry block"><h3 id="block-playsound">play sound …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b85cc9"><div class="row">play sound <span class="slot">assets/sound.wav</span></div></div><div><p>Plays a sound once.</p>
+<p class="ex"><b>Example:</b> when I touch [Coin] → play sound [assets/coin.wav]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playsound">playSound</a></p></div></div></div>
+<div class="entry block"><h3 id="block-playmusic">play music … volume …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b85cc9"><div class="row">play music <span class="slot">assets/theme.mp3</span> volume <span class="slot num">0.6</span></div></div><div><p>Plays a music track on a loop.</p>
+<p class="ex"><b>Example:</b> when game starts → play music [assets/town.mp3] volume (0.6)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playmusic">playMusic</a></p></div></div></div>
+<div class="entry block"><h3 id="block-stopmusic">stop music</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b85cc9"><div class="row">stop music</div></div><div><p>Stops the music.</p>
+<p class="ex"><b>Example:</b> stop music</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stopmusic">stopMusic</a></p></div></div></div>
+<div class="entry block"><h3 id="block-beep">beep … Hz for … secs</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b85cc9"><div class="row">beep <span class="slot num">440</span> Hz for <span class="slot num">0.1</span> secs</div></div><div><p>Plays a simple beep.</p>
+<p class="ex"><b>Example:</b> beep (880) Hz for (0.1) secs</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-beep">beep</a></p></div></div></div>
+<h2 id="cat-world"><span class="dot" style="background:#5f8f2a"></span>World</h2>
+<div class="entry block"><h3 id="block-whentile">when I step on tile …</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#5f8f2a"><div class="row">when I step on tile <span class="slot">Lava</span></div></div><div><p>Runs when this object steps onto a tile.</p>
+<p class="ex"><b>Example:</b> when I step on tile [Lava] → change [hp] by (-1)</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-tile">on tile</a></p></div></div></div>
+<div class="entry block"><h3 id="block-settile">set tile at x … y … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">set tile at x <span class="slot num">0</span> y <span class="slot num">0</span> to <span class="slot">Stone Wall</span></div></div><div><p>Places a tile at a cell.</p>
+<p class="ex"><b>Example:</b> set tile at x (5) y (3) to [Wood Floor]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-settile">setTile</a></p></div></div></div>
+<div class="entry block"><h3 id="block-cleartile">erase tile at x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">erase tile at x <span class="slot num">0</span> y <span class="slot num">0</span></div></div><div><p>Erases the tile at a cell.</p>
+<p class="ex"><b>Example:</b> erase tile at x (5) y (3)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-cleartile">clearTile</a></p></div></div></div>
+<div class="entry block"><h3 id="block-tileunder">tile under me</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">tile under me</div></div><div><p>The name of the tile under this object.</p>
+<p class="ex"><b>Example:</b> if &lt;(tile under me) = [Water]&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-gettile">getTile</a>, <a href="typecode-commands.html#cmd-cellx">cellX</a>, <a href="typecode-commands.html#cmd-celly">cellY</a></p></div></div></div>
+<div class="entry block"><h3 id="block-tileatcell">tile at x … y …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">tile at x <span class="slot num">0</span> y <span class="slot num">0</span></div></div><div><p>The name of the tile at a cell.</p>
+<p class="ex"><b>Example:</b> if &lt;(tile at x (5) y (3)) = [Lava]&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-gettile">getTile</a></p></div></div></div>
+<div class="entry block"><h3 id="block-mycellx">my tile x</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">my tile x</div></div><div><p>The tile column this object stands in.</p>
+<p class="ex"><b>Example:</b> set tile at x (my tile x) y (my tile y) to [Grass]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-cellx">cellX</a></p></div></div></div>
+<div class="entry block"><h3 id="block-mycelly">my tile y</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">my tile y</div></div><div><p>The tile row this object stands in.</p>
+<p class="ex"><b>Example:</b> set tile at x (my tile x) y (my tile y) to [Grass]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-celly">cellY</a></p></div></div></div>
+<h2 id="cat-saves"><span class="dot" style="background:#3478b0"></span>Saves</h2>
+<div class="entry block"><h3 id="block-whenloaded">when game is loaded</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#3478b0"><div class="row">when game is loaded</div></div><div><p>Runs after a saved game was loaded.</p>
+<p class="ex"><b>Example:</b> when game is loaded → pop up [Welcome back!]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-load">on load</a></p></div></div></div>
+<div class="entry block"><h3 id="block-savegame">save game to slot …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3478b0"><div class="row">save game to slot <span class="slot num">1</span></div></div><div><p>Saves the whole game to a slot.</p>
+<p class="ex"><b>Example:</b> when player talks to me → save game to slot (1)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-savegame">saveGame</a></p></div></div></div>
+<div class="entry block"><h3 id="block-loadgame">load game from slot …</h3>
+<div class="entry-row"><div class="bcb cap" style="--c:#3478b0"><div class="row">load game from slot <span class="slot num">1</span></div></div><div><p>Loads a saved game. Nothing can go under it.</p>
+<p class="ex"><b>Example:</b> if &lt;save in slot (1) exists?&gt; then { load game from slot (1) }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-loadgame">loadGame</a></p></div></div></div>
+<div class="entry block"><h3 id="block-hassave">save in slot … exists?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#3478b0"><div class="row">save in slot <span class="slot num">1</span> exists?</div></div><div><p>True if there is a save in a slot.</p>
+<p class="ex"><b>Example:</b> if &lt;save in slot (1) exists?&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-hassave">hasSave</a></p></div></div></div>
+<div class="entry block"><h3 id="block-deletesave">delete save in slot …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3478b0"><div class="row">delete save in slot <span class="slot num">1</span></div></div><div><p>Deletes the save in a slot.</p>
+<p class="ex"><b>Example:</b> delete save in slot (1)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-deletesave">deleteSave</a></p></div></div></div>
+<h2 id="cat-my-functions"><span class="dot" style="background:#d8456a"></span>My Functions</h2>
+<div class="entry block"><h3 id="block-define">define …</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#d8456a"><div class="row">define <span class="slot">myBlock</span></div></div><div><p>Defines your own block: the blocks under it run whenever &quot;run&quot; uses its name.</p>
+<p class="ex"><b>Example:</b> define [greet] → say [Hello!]   ·   run [greet]</p>
+<p class="also">TypeCode: <a href="typecode-basics.html#functions">func</a></p></div></div></div>
+<div class="entry block"><h3 id="block-callfn">run …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d8456a"><div class="row">run <span class="slot">myBlock</span></div></div><div><p>Runs one of your own blocks (made with define).</p>
+<p class="ex"><b>Example:</b> when player talks to me → run [greet]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-callon">run … on …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d8456a"><div class="row">run <span class="slot">myBlock</span> on <span class="slot">Player</span></div></div><div><p>Runs a define block from another object's script.</p>
+<p class="ex"><b>Example:</b> run [open] on [Door]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-objectcall">objectCall</a></p></div></div></div>
+<footer class="pager"><a href="blockchart-basics.html">← BlockChart basics</a><a href="properties.html">Object properties and parameters →</a></footer></main></div>
+</body></html>

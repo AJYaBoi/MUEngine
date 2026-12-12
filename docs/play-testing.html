@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play testing and the Output pane - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="play-testing.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Scripting › Play testing and the Output pane</div><h1>Play testing and the Output pane</h1>
+
+<h2 id="play">Play testing</h2>
+<p><kbd>F5</kbd> plays the <b>current scene</b> right inside the editor; the orange and black PLAY TEST stripe shows in the menu bar. <kbd>Shift</kbd>+<kbd>F5</kbd>, <kbd>Shift</kbd>+<kbd>Esc</kbd> or switching tab stops it. Your project is saved first, and changes made while playing are not kept.</p>
+<h2 id="output">Output pane</h2>
+<p>Runtime errors are printed in red with the object's name and line, like <code>[Elder] Line 4: Unknown name "golld"</code>. Use <code>log</code> to print your own messages:</p>
+<pre class="code"><span class="k">on</span> <span class="e">update</span> {
+  <span class="k">if</span> <span class="f">key</span>(<span class="s">&quot;L&quot;</span>) { <span class="f">log</span> <span class="s">&quot;player at&quot;</span>, player.x, player.y }
+}</pre>
+<h2 id="debugging">Finding bugs</h2>
+<ol>
+  <li>Run <a href="compile-check.html">Compile and Check</a> first: most typing mistakes are caught there.</li>
+  <li>Add <code>log</code> lines to see what values really are.</li>
+  <li>Use <code>toast</code> to see an event happen without stopping the game.</li>
+</ol>
+<footer class="pager"><a href="compile-check.html">← Compile and Check</a><a href="export.html">Exporting your game →</a></footer></main></div>
+</body></html>

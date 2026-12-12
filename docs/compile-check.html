@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compile and Check - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="compile-check.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Scripting › Compile and Check</div><h1>Compile and Check</h1>
+
+<p><b>Compile and Check</b> (the button left of Play, <kbd>F7</kbd> or <b>Game → Compile and Check</b>) reads every script in the project, in all scenes and script files, and finds mistakes before you play.</p>
+<h2 id="results">Reading the results</h2>
+<ul>
+  <li>The script area <b>flashes red</b> if there are errors, or <b>yellow</b> if there are only warnings. Green means everything is fine.</li>
+  <li>A banner at the top says <span class="tag error">ERROR</span> or <span class="tag warn">WARN</span>, where the problem is and why. ◀ ▶ step through every problem.</li>
+  <li>The script with the first problem opens, and the exact field is outlined with the reason underneath:
+    <ul><li><b>TypeCode</b>: the word on its line, with the line number coloured.</li><li><b>FlowPrint</b>: the node, and the pin or box inside it.</li><li><b>BlockChart</b>: the block, and the slot inside it.</li></ul></li>
+  <li>Tabs show how many problems their script has. The Output pane lists them all; click one to jump there.</li>
+  <li>After a check, the results update by themselves as you fix things.</li>
+</ul>
+<h2 id="levels">Errors and warnings</h2>
+<table><thead><tr><th></th><th>Means</th><th>Examples</th></tr></thead><tbody><tr><td><span class="tag error">ERROR</span></td><td>The game will go wrong here: the script stops, or something can't work.</td><td>Unknown command · no such scene · a direction that doesn't exist · a function that isn't defined · a syntax error</td></tr><tr><td><span class="tag warn">WARN</span></td><td>The game still runs, but it probably isn't what you meant.</td><td>A node that isn't connected · a key name that is never pressed · a file that isn't in the project · code after <code>stop</code></td></tr></tbody></table>
+<p>Every message is explained in <a href="problems.html">Problem messages</a>.</p>
+<div class="note tip"><b>Tip</b> Play still runs a game with warnings. Scripts with errors run up to the error, then stop and print it in the Output pane.</div>
+<footer class="pager"><a href="scripts.html">← Scripts, tabs and script files</a><a href="play-testing.html">Play testing and the Output pane →</a></footer></main></div>
+</body></html>

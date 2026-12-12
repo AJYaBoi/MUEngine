@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenes and objects - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="scenes-objects.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Building your world › Scenes and objects</div><h1>Scenes and objects</h1>
+
+<h2 id="objects">Objects</h2>
+<p>Everything in a game is an object: the player, NPCs, walls, coins, doors, text. Add one from the <b>Insert</b> menu or the <b>+</b> toolbar button. In 2D you get rectangles, circles and text; in 3D boxes, spheres, cylinders, cones, capsules, planes and billboards (flat pictures that always face the camera).</p>
+<ul>
+  <li><b>Move</b>: drag it (2D), or use the gizmo (3D: <kbd>W</kbd> move, <kbd>E</kbd> rotate, <kbd>R</kbd> scale).</li>
+  <li><b>Resize</b>: drag the corner handle (2D), or type a size in Properties.</li>
+  <li><b>Name</b>: scripts find objects by name, so give important ones clear names like <i>Door</i> or <i>Shopkeeper</i>. Names are case-sensitive.</li>
+  <li><b>Tags</b>: comma-separated words such as <code>enemy, flying</code>. Collide events, <code>touching</code> and <code>findTag</code> match tags as well as names, so one script line can handle every enemy.</li>
+</ul>
+<h2 id="player">The player and NPCs</h2>
+<p><b>Insert → Player</b> adds an object with a <i>topdown</i> (2D) or <i>walk3d</i> (3D) controller, so it moves with the keyboard. <b>Insert → Talking NPC</b> adds a character with a hello script. The first object with a player controller is <code>player</code> in scripts. More in <a href="movement.html">Movement and collision</a>.</p>
+<h2 id="global">The global script</h2>
+<p><b>Game (global script)</b> at the top of the Project Explorer is a script that belongs to the whole game, not one object. It starts first and keeps running when the scene changes, so use it for music, the HUD, global variables and anything that should happen in every scene (<code>on sceneStart</code>). Functions defined in it can be called from any script by name.</p>
+<h2 id="scenes">Scenes</h2>
+<p>A scene is one map or screen: a town, a dungeon, a title screen. Use the scene list on the toolbar to switch, <b>Insert → New Scene</b> to add one, and <b>Game → Set as Start Scene</b> to choose where the game begins. <b>Scene Properties</b> sets its background music.</p>
+<p>Change scene from a script with <code>goto "Town"</code>. Objects belong to their scene; the global script and global variables carry over.</p>
+<pre class="code"><span class="c">// on a door object</span>
+<span class="k">on</span> <span class="e">interact</span> {
+  <span class="k">if</span> <span class="f">has</span>(<span class="s">&quot;Key&quot;</span>) &gt; <span class="n">0</span> {
+    <span class="f">goto</span> <span class="s">&quot;Dungeon&quot;</span>
+  } <span class="k">else</span> {
+    <span class="f">say</span> <span class="s">&quot;It's locked.&quot;</span>
+  }
+}</pre>
+<footer class="pager"><a href="shortcuts.html">← Keyboard shortcuts</a><a href="tiles.html">Tiles and the tileset →</a></footer></main></div>
+</body></html>

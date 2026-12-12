@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The editor window - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="editor-window.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Getting started › The editor window</div><h1>The editor window</h1>
+
+<p>The editor uses a Windows 10 style layout: a menu bar and toolbar at the top, panes on the left and right, the scene or script in the middle, and the Output pane underneath.</p>
+<h2 id="menus">Menu bar</h2>
+<table><thead><tr><th>Menu</th><th>What is in it</th></tr></thead><tbody><tr><td>File</td><td>New, Open, Save, Export Game as .exe, Open Project Folder, Close Project, Exit.</td></tr><tr><td>Edit</td><td>Undo, Redo, Duplicate, Rename, Delete.</td></tr><tr><td>View</td><td>Scene and Script views, Tile Painter, Show Grid, Focus Selection.</td></tr><tr><td>Insert</td><td>Shapes, a Player, a Talking NPC, a New Scene.</td></tr><tr><td>Game</td><td>Compile and Check, Play, Stop, and scene commands: Scene Properties, Rename, Set as Start Scene, Delete.</td></tr><tr><td>Tools</td><td>Asset Manager, Tileset Editor, Animation Editor, UI Editor (Ctrl+U), Export, Game Sound Effects, Project Settings.</td></tr><tr><td>Help</td><td>Quick Help, this documentation, and the reference for your coding scheme.</td></tr></tbody></table>
+<h2 id="toolbar">Toolbar</h2>
+<p>From left to right: New, Open, Save · Undo, Redo · Insert, Duplicate, Delete · <b>Compile and Check</b>, <b>Play</b>, <b>Stop</b> · the scene list and Scene Properties · Tile painter, Asset Manager, Animation Editor, <b>UI Editor</b>, Export, Project Settings, Help.</p>
+<h2 id="explorer">Project Explorer</h2>
+<p>A tree of the project: <b>Game (global script)</b> first, then the current scene and its objects. Click an object to select it. Double-click it to open its script in a tab. A small script icon shows which objects have a script, and a folder icon shows objects that use a shared <a href="scripts.html#script-files">script file</a>.</p>
+<h2 id="files">Files pane</h2>
+<p>The project's <code>assets/</code> (images and sounds) and <code>scripts/</code> folders. Right-click for new folder, import, new script file, rename, delete, copy path and show in Explorer. Drag files onto a folder to move them: everything that uses them is updated. Click an image to preview it, or a sound to play it.</p>
+<h2 id="center">Scene and script tabs</h2>
+<p>The <b>Scene</b> tab shows the world. Each open script has its own tab named after its object, <i>Game (global)</i> or its file. A red or yellow number on a tab means Compile and Check found problems in that script. Close a tab with × or a middle-click. See <a href="scripts.html#tabs">Script tabs</a>.</p>
+<h2 id="properties">Properties pane</h2>
+<p>Everything about the selected object: name, tags, position, size, shape, colour, sprite, portrait, sprite sheet, label, collision, controller, speed, script file. Hover a property to see what it does at the bottom of the pane. The buttons underneath open the object's <b>Script</b>, <b>Animations</b> and <b>SoundFX</b>. All properties are listed in <a href="properties.html">Object properties</a>.</p>
+<h2 id="output">Output pane</h2>
+<p>Messages from the engine and from your scripts (<code>log</code>). Errors are red and warnings brown. After a Compile and Check, click any problem in the list to jump to it.</p>
+<h2 id="status">Status bar</h2>
+<p>What the editor is doing, the current mode (Select, Tiles, Playing), how many objects and tiles the scene has, the cursor position, and whether the project is saved. Projects save automatically.</p>
+<footer class="pager"><a href="first-project.html">← Your first project</a><a href="shortcuts.html">Keyboard shortcuts →</a></footer></main></div>
+</body></html>

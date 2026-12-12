@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlockChart basics - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="blockchart-basics.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">BlockChart › BlockChart basics</div><h1>BlockChart basics</h1>
+
+<p>BlockChart scripts are stacks of blocks that snap together, like Scratch.</p>
+<div class="stack"><div class="bcb hat" style="--c:#c88a12"><div class="row">when player talks to me</div></div><div class="bcb stack" style="--c:#cf5b8f"><div class="row">say <span class="slot">Hello!</span></div></div><div class="bcb stack" style="--c:#2c9d8c"><div class="row">give player <span class="slot num">1</span>  <span class="slot">Potion</span></div></div></div>
+<h2 id="shapes">Block shapes</h2>
+<table><thead><tr><th>Shape</th><th>Example</th><th>Does</th></tr></thead><tbody><tr><td>Hat</td><td><div class="bcb hat" style="--c:#c88a12"><div class="row">when game starts</div></div></td><td>Starts a stack when something happens. Blocks that aren't under a hat never run.</td></tr><tr><td>Stack</td><td><div class="bcb stack" style="--c:#d99a26"><div class="row">wait <span class="slot num">1</span> seconds</div></div></td><td>Does something, then the block underneath runs.</td></tr><tr><td>C block</td><td><div class="bcb c" style="--c:#d99a26"><div class="row">repeat <span class="slot num">10</span></div><div class="mouth"></div><div class="foot"></div></div></td><td>Holds other blocks: repeat, forever, if.</td></tr><tr><td>Cap</td><td><div class="bcb cap" style="--c:#8a5ae0"><div class="row">delete this object</div></div></td><td>Ends the script, so nothing fits under it.</td></tr><tr><td>Reporter (round)</td><td><div class="bcb reporter" style="--c:#3aa5c9"><div class="row">distance to <span class="slot">Player</span></div></div></td><td>A value. Drop it into a slot.</td></tr><tr><td>Boolean (pointed)</td><td><div class="bcb boolean" style="--c:#3aa5c9"><div class="row">key <span class="slot sel">Space ▾</span> pressed?</div></div></td><td>True or false. Drop it into a pointed slot of if, repeat until, wait until.</td></tr></tbody></table>
+<h2 id="using">Using blocks</h2>
+<ul>
+  <li>Pick a category on the left, then drag a block into the workspace.</li>
+  <li>Drop it under another block to snap it on; the line shows where it will go.</li>
+  <li>Dragging a block drags everything under it too.</li>
+  <li>Type into white slots; pick from ▾ slots.</li>
+  <li>Drag a block back to the palette (or onto the bin area) to delete it. Right-click a stack to duplicate it.</li>
+  <li>Hover a block in the palette to see what it does and an example.</li>
+</ul>
+<h2 id="define">Your own blocks</h2>
+<p><i>define [name]</i> makes a block of your own: the blocks under it run whenever <i>run [name]</i> is used. <i>run [name] on [object]</i> runs another object's define block.</p>
+<h2 id="variables">Variables</h2>
+<p><i>set [score] to</i>, <i>change [score] by</i>, <i>set global [gold] to</i> and the <i>var [score]</i> reporter.</p>
+<p>All blocks are in <a href="blockchart-blocks.html">BlockChart blocks</a>.</p>
+<footer class="pager"><a href="flowprint-nodes.html">← FlowPrint nodes</a><a href="blockchart-blocks.html">BlockChart blocks →</a></footer></main></div>
+</body></html>

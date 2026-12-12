@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External programs - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="external.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › External programs</div><h1>External programs</h1>
+
+<p>TypeCode and FlowPrint games can run other programs, open files and take instructions from outside, like RPG Maker XP's script calls. BlockChart projects can't, by design.</p>
+<div class="note warn"><b>Note</b> External calls are <b>off</b> in every new project. Turn them on in <b>Project Settings → External Calls</b>. Compile and Check reports an error for every external call while they are off.</div>
+<h2 id="settings">Settings</h2>
+<table><thead><tr><th>Setting</th><th>Choices</th></tr></thead><tbody><tr><td>Permission</td><td>Disabled · Ask every time (shows the exact command) · Registered programs only · Unrestricted</td></tr><tr><td>Registered programs</td><td>An ID, path, default arguments, working folder, wait or not, timeout, and what it returns (text, JSON, exit code, nothing).</td></tr><tr><td>While a program runs</td><td>Pause the whole game, or keep playing and pause only the calling script.</td></tr><tr><td>If a call fails</td><td>Carry on (the message is in <code>externalError</code>), or stop the script.</td></tr><tr><td>Instructions</td><td>Lines a program sends can be ignored, fired as <code>on external</code>, run as safe TypeCode, or run as full TypeCode.</td></tr><tr><td>Opening files</td><td>Off, inside the project folder only, or any file.</td></tr></tbody></table>
+<h2 id="use">Using it</h2>
+<pre class="code"><span class="k">var</span> r = <span class="x">external</span>(<span class="s">&quot;weather&quot;</span>, <span class="s">&quot;London&quot;</span>)    <span class="c">// run, wait, get its output</span>
+<span class="k">if</span> externalError == <span class="k">null</span> { <span class="f">say</span> r }
+<span class="x">openFile</span> <span class="s">&quot;manual.pdf&quot;</span>
+<span class="k">var</span> h = <span class="x">listen</span>(<span class="s">&quot;companion&quot;</span>)               <span class="c">// keeps running; its lines become instructions</span>
+<span class="x">sendExternal</span> h, <span class="s">&quot;player entered town&quot;</span>
+<span class="k">on</span> <span class="e">external</span> { <span class="f">log</span> <span class="s">&quot;from&quot;</span>, source, <span class="s">&quot;:&quot;</span>, line }</pre>
+<p>Every command is in <a href="typecode-commands.html#cat-external-programs">External programs</a>.</p>
+<footer class="pager"><a href="items-saves.html">← Inventory, variables and saves</a><a href="schemes.html">Choosing a coding scheme →</a></footer></main></div>
+</body></html>

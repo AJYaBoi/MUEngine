@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound, music and SoundFX - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="sound.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Sound, music and SoundFX</div><h1>Sound, music and SoundFX</h1>
+
+<h2 id="files">Sound files</h2>
+<p>Import <code>.wav</code>, <code>.mp3</code> or <code>.ogg</code> files with the Asset Manager or the Files pane. Click a sound in the Files pane to hear it.</p>
+<h2 id="music">Music</h2>
+<p><b>Scene Properties</b> sets a scene's background music, which starts with the scene. From scripts:</p>
+<pre class="code"><span class="f">playMusic</span> <span class="s">&quot;assets/audio/boss.mp3&quot;</span>, <span class="n">0.6</span>
+<span class="f">stopMusic</span>
+<span class="f">playSound</span> <span class="s">&quot;assets/audio/coin.wav&quot;</span>, <span class="n">0.8</span></pre>
+<h2 id="soundfx">SoundFX</h2>
+<p><b>Game → Game Sound Effects…</b> (or the SoundFX button on Game (global script)) sets the sounds the engine plays by itself:</p>
+<table><thead><tr><th>Sound</th><th>Plays when</th></tr></thead><tbody><tr><td>Footsteps</td><td>The player walks (once per tile).</td></tr><tr><td>Bump</td><td>The player walks into a wall.</td></tr><tr><td>Jump</td><td>The player jumps.</td></tr><tr><td>Dialog opens</td><td>A card appears.</td></tr><tr><td>Typing voice</td><td>Letters are typed (every few letters, with a little pitch change if you like).</td></tr><tr><td>Next line</td><td>The player moves on.</td></tr><tr><td>Dialog closes</td><td>The card goes away.</td></tr><tr><td>Choice cursor</td><td>The choice selection moves.</td></tr><tr><td>Choice picked</td><td>A choice is made.</td></tr></tbody></table>
+<p>Each object also has a <b>SoundFX</b> button (next to Script and Animations) for its own footsteps, bump, jump and <b>dialog voice</b>, the typing sound used when it is the speaker. <i>Game default</i> uses the game's sound. NPCs only make footstep and bump sounds if you choose one for them.</p>
+<p>Every slot can use one of your files or a <b>built-in</b> sound (blips, steps, bump, cursor, select…), so games make sounds even with no audio files. ▶ plays a preview.</p>
+<footer class="pager"><a href="game-ui.html">← Game UI and window</a><a href="items-saves.html">Inventory, variables and saves →</a></footer></main></div>
+</body></html>

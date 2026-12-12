@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="dialog.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Dialog</div><h1>Dialog</h1>
+
+<h2 id="say">Saying things</h2>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {
+  <span class="f">say</span> <span class="s">&quot;Welcome to Oakvale.&quot;</span>              <span class="c">// no name on the card</span>
+  <span class="f">say</span> <span class="s">&quot;I'm the Elder.&quot;</span>, <span class="s">&quot;Elder&quot;</span>           <span class="c">// a name</span>
+  <span class="f">say</span> <span class="s">&quot;Good to see you.&quot;</span>, <span class="k">self</span>            <span class="c">// this object's name (or Label) and portrait</span>
+}</pre>
+<p>The card types the text out and waits for <kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>E</kbd> or a click. Pressing early shows the rest of the line at once.</p>
+<p>In FlowPrint, tick <b>show name</b> on a Say or Ask node to put the object's name on the card. In BlockChart use <i>say … as …</i>.</p>
+<h2 id="pauses">Pauses inside a card</h2>
+<p>A <code>|</code> in the text stops typing until a key is pressed, then carries on in the same card. Use <code>||</code> to show a real | character.</p>
+<pre class="code"><span class="f">say</span> <span class="s">&quot;Wait...| Is that really you?&quot;</span>, <span class="k">self</span></pre>
+<h2 id="respond">Replies</h2>
+<p><code>respond</code> is the other side of the conversation. By default it is the player speaking; their portrait shows on the <b>left</b> and the name tag is green. The speaker's portrait glides out and the replier's glides in.</p>
+<pre class="code"><span class="f">say</span> <span class="s">&quot;Will you find my cat?&quot;</span>, <span class="k">self</span>
+<span class="f">respond</span> <span class="s">&quot;Of course!&quot;</span>
+<span class="f">respond</span> <span class="s">&quot;Not so fast.&quot;</span>, <span class="s">&quot;Guard&quot;</span>     <span class="c">// reply as someone else</span></pre>
+<h2 id="long-conversations">Long conversations</h2>
+<p>For a conversation with many lines, use the <b>Long Conversation</b> window instead of writing every line by hand. Each line has:</p>
+<ul>
+  <li><b>Say</b> or <b>Reply</b>: a Say card has the portrait on the right; a Reply (<code>respond</code>) has it on the left. A blank Reply speaker is the player.</li>
+  <li><b>Speaker</b>: an object's name (its Label and portrait are used), any name, or <code>self</code>. New conversations start with the object whose script it is.</li>
+  <li><b>Portrait</b>: an image from the project, or <i>(speaker's portrait)</i> to use the speaker object's own.</li>
+  <li><b>Text</b>: what they say. <code>|</code> pauses for a key, as in any card.</li>
+</ul>
+<p>Add lines with <b>Add Line</b> / <b>Add Reply</b> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (a new line goes after the selected one, with the speaker from two lines up, so back-and-forth conversations fill themselves in). Reorder lines by dragging the ⋮⋮ grip, with ▲ ▼, or with <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd>. ⧉ duplicates a line and ✕ deletes it. The preview draws the selected line with your <a href="game-ui.html">UI theme</a>.</p>
+<h3 id="long-conversations-flowprint">In FlowPrint</h3>
+<p>Add a <b>Long Conversation</b> node (Dialog category), wire it after an event, and click <b>Edit Conversation…</b> on the node (or double-click the node). The node shows its first lines so you can tell conversations apart.</p>
+<h3 id="long-conversations-typecode">In TypeCode</h3>
+<p>Put the caret inside an event and click <b>💬 Long Conversation…</b> above the code (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>). The conversation is written as ordinary <code>say</code> / <code>respond</code> lines between two marker comments, so it reads and runs like any other code. With the caret inside one, the button becomes <b>Edit Conversation…</b> and opens it again. <b>Add Code</b> keeps a line of code (<code>wait 1</code>, <code>playSound …</code>) in its place in the conversation.</p>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {
+  <span class="c">// conversation &quot;Meeting the Elder&quot;</span>
+  <span class="f">say</span> <span class="s">&quot;Welcome, traveller.&quot;</span>, <span class="s">&quot;Elder&quot;</span>
+  <span class="f">respond</span> <span class="s">&quot;Hello!&quot;</span>
+  <span class="f">wait</span> <span class="n">0.5</span>
+  <span class="f">say</span> <span class="s">&quot;Will you help us?&quot;</span>, <span class="s">&quot;Elder&quot;</span>, <span class="s">&quot;assets/elder_worried.png&quot;</span>
+  <span class="c">// end conversation</span>
+}</pre>
+<h2 id="choices">Choices</h2>
+<pre class="code"><span class="k">var</span> c = <span class="f">ask</span>(<span class="s">&quot;Buy a potion for 5 gold?&quot;</span>, <span class="s">&quot;Yes&quot;</span>, <span class="s">&quot;No&quot;</span>)
+<span class="k">if</span> c == <span class="n">1</span> <span class="k">and</span> gold &gt;= <span class="n">5</span> {
+  gold -= <span class="n">5</span>
+  <span class="f">give</span> <span class="s">&quot;Potion&quot;</span>
+} <span class="k">elif</span> c == <span class="n">1</span> {
+  <span class="f">say</span> <span class="s">&quot;You can't afford it.&quot;</span>
+}</pre>
+<p><code>ask</code> gives back the number of the choice picked: 1, 2, 3… Use <code>askAs(question, speaker, portrait, choices…)</code> to show a name. FlowPrint: <b>Ask (Choice)</b>, then Branch on <i>choice</i>. BlockChart: <i>ask … choices … or …</i>, then the <i>answer</i> block.</p>
+<h2 id="portraits">Portraits</h2>
+<p>Give a character a <b>Portrait</b> image in Properties and it shows on the right of its cards. A card without a portrait has no gap. Pass a different picture for one line, or change it for good with <code>setPortrait</code>:</p>
+<pre class="code"><span class="f">say</span> <span class="s">&quot;Hmph.&quot;</span>, <span class="s">&quot;Elder&quot;</span>, <span class="s">&quot;assets/images/elder_cross.png&quot;</span>
+<span class="f">setPortrait</span> <span class="k">self</span>, <span class="s">&quot;assets/images/elder_happy.png&quot;</span></pre>
+<h2 id="sounds">Dialog sounds</h2>
+<p>Typing blips, the next-line sound and choice sounds are set in <a href="sound.html#soundfx">SoundFX</a>. Each character can have its own <b>dialog voice</b>.</p>
+<h2 id="ui">HUD and pop-ups</h2>
+<pre class="code"><span class="f">hud</span> <span class="s">&quot;Gold: &quot;</span> + gold        <span class="c">// stays on screen</span>
+<span class="f">toast</span> <span class="s">&quot;Quest complete!&quot;</span>    <span class="c">// fades away</span></pre>
+<footer class="pager"><a href="movement.html">← Movement and collision</a><a href="game-ui.html">Game UI and window →</a></footer></main></div>
+</body></html>

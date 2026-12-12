@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowPrint basics - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="flowprint-basics.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">FlowPrint › FlowPrint basics</div><h1>FlowPrint basics</h1>
+
+<p>FlowPrint scripts are graphs of <b>nodes</b> joined by <b>wires</b>, like Unreal Engine Blueprints.</p>
+<div class="stack row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8323a,#b8323a99)">◆ On Interact</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">player<i style="color:#4fb0ff">●</i></div></div></div></div><span class="arrow">→</span><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Say</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">Hello!</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>speaker</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">show name: <span class="def">☐</span></div></div></div><span class="arrow">→</span><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f9b8a,#2f9b8a99)">Give Item</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>item <span class="def">Potion</span></div><div class="pin in"><i style="color:#7ed957">●</i>count <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div></div>
+<h2 id="nodes">Kinds of node</h2>
+<table><thead><tr><th>Kind</th><th>Looks like</th><th>Does</th></tr></thead><tbody><tr><td>Event</td><td>Red head with ◆</td><td>Starts a chain when something happens: On Start, On Interact, On Key Pressed…</td></tr><tr><td>Action</td><td>Has white ▶ pins</td><td>Does something, then carries on along its white wire: Say, Move By, Give Item…</td></tr><tr><td>Value</td><td>No white pins</td><td>Works out a value for other nodes: Add, Compare, Get Variable, Distance…</td></tr></tbody></table>
+<h2 id="wires">Wires and pins</h2>
+<p><b>White wires</b> (exec) decide the <b>order</b> things happen. Drag from a node's white ▶ output to the next node's white input. Branch has <i>true</i> and <i>false</i> outputs; Repeat and For Each have a <i>body</i> that runs each time and a <i>then</i> that runs after.</p>
+<p><b>Coloured wires</b> carry <b>values</b>. The colour is the kind of value:</p>
+<table><thead><tr><th>Colour</th><th>Kind</th></tr></thead><tbody><tr><td><span class="dot" style="background:#7ed957"></span> number</td><td>A number</td></tr><tr><td><span class="dot" style="background:#ff7ab6"></span> string</td><td>Text</td></tr><tr><td><span class="dot" style="background:#e05252"></span> bool</td><td>True or false</td></tr><tr><td><span class="dot" style="background:#4fb0ff"></span> object</td><td>An object</td></tr><tr><td><span class="dot" style="background:#b8b8c8"></span> any</td><td>Any value</td></tr><tr><td><span class="dot" style="background:#ffcf4f"></span> list</td><td>A list</td></tr></tbody></table>
+<p>An input with no wire uses the value typed in its box. Wire into it and the box disappears. <kbd>Alt</kbd>+click a pin to remove its wires.</p>
+<h2 id="adding">Adding nodes</h2>
+<ul>
+  <li>Drag a node from the palette on the left, or double-click it.</li>
+  <li>Right-click the canvas for a searchable menu.</li>
+  <li><b>Drag a wire into empty space</b>: a menu lists only the nodes that fit that pin, with ★ Recommended ones first. Pick one and it is placed and wired for you.</li>
+</ul>
+<h2 id="hover">Hover cards</h2>
+<p>Rest the mouse on any node (on the canvas, in the palette or in the add-node menu) to see what it does, its inputs and outputs, and a short example. If Compile and Check found a problem in that node, the card shows it too.</p>
+<h2 id="dropdowns">Dropdowns</h2>
+<p>Inputs that take a known name (objects, scenes, tiles, animations, keys, properties, variables, items, actions, functions, images, sounds, files, programs) are dropdown lists filled from your project. Pick <b>✎ Other…</b> to type something that isn't listed.</p>
+<h2 id="editing">Selecting, copying and pasting</h2>
+<p>Drag on empty canvas to box select; <kbd>Ctrl</kbd>/<kbd>Shift</kbd> adds. <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>X</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> copy, cut and paste at the mouse, with the wires between the copied nodes; you can paste into another object's script. <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicates and <kbd>Del</kbd> deletes. Right-drag pans and the wheel zooms.</p>
+<h2 id="functions">Functions and variables</h2>
+<p>A <b>Function</b> event node defines a function: other objects run it with <b>Object Call</b>, passing up to three values (arg1–arg3), and <b>Return</b> gives a value back. <b>Set Variable</b> with scope <i>global</i> makes a variable every script shares.</p>
+<h2 id="dialog">Dialog</h2>
+<p>Tick <b>show name</b> on Say or Ask to put the object's name on the card. A <code>|</code> in the text pauses until a key is pressed.</p>
+<p>All nodes are in <a href="flowprint-nodes.html">FlowPrint nodes</a>.</p>
+<footer class="pager"><a href="typecode-commands.html">← TypeCode commands</a><a href="flowprint-nodes.html">FlowPrint nodes →</a></footer></main></div>
+</body></html>

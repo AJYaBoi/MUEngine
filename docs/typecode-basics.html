@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeCode basics - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="typecode-basics.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">TypeCode › TypeCode basics</div><h1>TypeCode basics</h1>
+
+<p>TypeCode is a small, friendly language. A script is a list of <b>events</b>, each with the commands to run when it happens.</p>
+<pre class="code"><span class="k">var</span> hp = <span class="n">10</span>                     <span class="c">// object variable</span>
+<span class="k">global</span> gold = <span class="n">0</span>                 <span class="c">// shared by all scripts</span>
+
+<span class="k">on</span> <span class="e">interact</span> {                   <span class="c">// the player pressed E next to me</span>
+  <span class="k">var</span> c = <span class="f">ask</span>(<span class="s">&quot;Buy a potion for 5 gold?&quot;</span>, <span class="s">&quot;Yes&quot;</span>, <span class="s">&quot;No&quot;</span>)
+  <span class="k">if</span> c == <span class="n">1</span> <span class="k">and</span> gold &gt;= <span class="n">5</span> {
+    gold -= <span class="n">5</span>
+    <span class="f">give</span> <span class="s">&quot;Potion&quot;</span>
+    <span class="f">say</span> <span class="s">&quot;Pleasure doing business.&quot;</span>, <span class="k">self</span>
+  }
+}
+
+<span class="k">on</span> <span class="e">collide</span> <span class="s">&quot;enemy&quot;</span> { <span class="f">objectCall</span> <span class="k">other</span>, <span class="s">&quot;hurt&quot;</span>, <span class="n">2</span> }
+<span class="k">func</span> hurt(n) { hp -= n; <span class="k">if</span> hp &lt;= <span class="n">0</span> { <span class="f">destroy</span> <span class="k">self</span> } }</pre>
+<h2 id="commands">Commands</h2>
+<p>A command is a name followed by its values, separated by commas. Commands that give a value back are called with brackets.</p>
+<pre class="code"><span class="f">move</span> <span class="k">self</span>, <span class="n">4</span>, <span class="n">0</span>              <span class="c">// command form</span>
+<span class="f">say</span> <span class="s">&quot;Hello!&quot;</span>, <span class="s">&quot;Elder&quot;</span>
+<span class="k">var</span> d = <span class="f">distance</span>(<span class="k">self</span>, player) <span class="c">// call form: gives back a value</span>
+<span class="k">if</span> <span class="f">touching</span>(<span class="k">self</span>, <span class="s">&quot;lava&quot;</span>) { <span class="f">destroy</span> <span class="k">self</span> }</pre>
+<p>Every command is listed in <a href="typecode-commands.html">TypeCode commands</a>.</p>
+<h2 id="comments">Comments</h2>
+<pre class="code"><span class="c">// a comment to the end of the line</span>
+<span class="c"># this too</span>
+/* a comment
+   over several lines */</pre>
+<h2 id="values">Values</h2>
+<table><thead><tr><th>Kind</th><th>Written as</th></tr></thead><tbody><tr><td>Numbers</td><td><code>3</code>, <code>-2.5</code>, <code>1_000</code></td></tr><tr><td>Text</td><td><code>"Hello"</code> or <code>'Hello'</code>; <code>\n</code> is a new line</td></tr><tr><td>True / false</td><td><code>true</code>, <code>false</code></td></tr><tr><td>Nothing</td><td><code>null</code></td></tr><tr><td>Lists</td><td><code>[1, 2, 3]</code>; <code>list[1]</code> is the first item</td></tr><tr><td>Objects</td><td>By name (<code>Door</code>), or <code>self</code>, <code>other</code>, <code>player</code>, <code>game</code></td></tr></tbody></table>
+<h2 id="variables">Variables</h2>
+<pre class="code"><span class="k">var</span> score = <span class="n">0</span>        <span class="c">// this object's variable (top level), or a local one (inside an event)</span>
+<span class="k">global</span> lives = <span class="n">3</span>     <span class="c">// one value shared by every script</span>
+score += <span class="n">10</span>          <span class="c">// also -=, *=, /=</span>
+Door.locked = <span class="k">false</span>  <span class="c">// another object's variable or property</span></pre>
+<p>Reading a name that is never set stops the script with <i>Unknown name</i>; Compile and Check catches these.</p>
+<h2 id="events">Events</h2>
+<pre class="code"><span class="k">on</span> <span class="e">start</span> { }
+<span class="k">on</span> <span class="e">key</span> <span class="s">&quot;Space&quot;</span> { }
+<span class="k">on</span> <span class="e">collide</span> <span class="s">&quot;Coin&quot;</span> { }
+<span class="k">on</span> <span class="e">every</span> <span class="n">2</span> { }</pre>
+<p>All events are in <a href="typecode-events.html">TypeCode events</a>. Code outside events runs once while the game loads, so keep dialog and waits inside an event.</p>
+<h2 id="conditions">Conditions</h2>
+<pre class="code"><span class="k">if</span> hp &lt;= <span class="n">0</span> {
+  <span class="f">say</span> <span class="s">&quot;Game over&quot;</span>
+} <span class="k">elif</span> hp &lt; <span class="n">3</span> {
+  <span class="f">toast</span> <span class="s">&quot;Low health!&quot;</span>
+} <span class="k">else</span> {
+  <span class="f">hud</span> <span class="s">&quot;HP: &quot;</span> + hp
+}</pre>
+<table><thead><tr><th>Operator</th><th>Means</th></tr></thead><tbody><tr><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>Compare (text compares without caring about capitals)</td></tr><tr><td><code>and or not</code></td><td>Also <code>&amp;&amp; || !</code></td></tr><tr><td><code>+ - * / %</code></td><td>Maths; <code>+</code> also joins text</td></tr><tr><td><code>a..b</code></td><td>A list of numbers from a to b</td></tr></tbody></table>
+<h2 id="loops">Loops</h2>
+<pre class="code"><span class="k">repeat</span> <span class="n">3</span> { <span class="f">walk</span> <span class="k">self</span>, <span class="s">&quot;left&quot;</span> }
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">10</span> { <span class="f">log</span> i }
+<span class="k">for</span> i = <span class="n">10</span> <span class="k">to</span> <span class="n">0</span> <span class="k">step</span> -<span class="n">2</span> { <span class="f">log</span> i }
+<span class="k">for</span> e <span class="k">in</span> <span class="f">findTag</span>(<span class="s">&quot;enemy&quot;</span>) { <span class="f">hide</span> e }
+<span class="k">while</span> hp &gt; <span class="n">0</span> { <span class="f">wait</span> <span class="n">1</span>; hp -= <span class="n">1</span> }
+<span class="k">forever</span> { <span class="f">face</span> <span class="k">self</span>, player }      <span class="c">// once every frame</span></pre>
+<p><code>break</code> leaves a loop, <code>continue</code> skips to the next turn, <code>stop</code> ends the script.</p>
+<h2 id="functions">Functions</h2>
+<pre class="code"><span class="k">func</span> heal(amount) {
+  hp += amount
+  <span class="k">return</span> hp
+}
+<span class="k">on</span> <span class="e">interact</span> { <span class="k">var</span> now = heal(<span class="n">5</span>) }
+
+<span class="c">// call a function in another object's script</span>
+<span class="f">objectCall</span> Door, <span class="s">&quot;unlock&quot;</span>, <span class="n">1</span>
+Door.unlock(<span class="n">1</span>)                  <span class="c">// the same, shorter</span></pre>
+<p>Functions in the global script can be called from every script by name.</p>
+<h2 id="waiting">Waiting</h2>
+<p>Commands like <code>say</code>, <code>ask</code>, <code>wait</code>, <code>walk</code>, <code>glide</code> and <code>pathTo</code> pause <b>this script</b> until they finish. The game, and every other script, keeps running.</p>
+<footer class="pager"><a href="export.html">← Exporting your game</a><a href="typecode-events.html">TypeCode events →</a></footer></main></div>
+</body></html>

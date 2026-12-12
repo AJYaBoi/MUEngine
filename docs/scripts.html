@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts, tabs and script files - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="scripts.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Scripting › Scripts, tabs and script files</div><h1>Scripts, tabs and script files</h1>
+
+<h2 id="where">Where scripts live</h2>
+<p>Every object can have a script, and so can the game (<b>Game (global script)</b>). A script is a set of <b>events</b> (<i>when the scene starts</i>, <i>when the player talks to me</i>…) and what to do when each one happens.</p>
+<h2 id="tabs">Script tabs</h2>
+<p>Several scripts can be open at once, each in a tab named after its object, <i>Game (global)</i> or its file. Double-click an object (or use its <b>Script</b> button, or double-click a script file in the Files pane) to open or switch to its tab; a single click only selects it. Close tabs with × or a middle-click. Renaming an object renames its tab, and deleting it closes it.</p>
+<h2 id="script-files">Script files</h2>
+<p>A script file is a script saved in the <code>scripts/</code> folder (<code>.tcs</code> TypeCode, <code>.fps</code> FlowPrint, <code>.bcs</code> BlockChart) that any number of objects can share. Ten guards can use one <code>guard.tcs</code>, and fixing it fixes all ten.</p>
+<ul>
+  <li>Click <b>Save as…</b> next to <b>Script file</b> in Properties to turn an object's script into a file.</li>
+  <li>Choose a file in <b>Script file</b> to make an object use it.</li>
+  <li>Double-click the file to edit it. It is saved to disk and every object using it changes.</li>
+</ul>
+<h2 id="self">self, other, player and game</h2>
+<table><thead><tr><th>Name</th><th>Means</th></tr></thead><tbody><tr><td><code>self</code></td><td>The object running this script.</td></tr><tr><td><code>other</code></td><td>The other object in an event: what you collided with, who talked to you, who sent the action.</td></tr><tr><td><code>player</code></td><td>The player (the first object with a player controller).</td></tr><tr><td><code>game</code></td><td>The global object. As a parameter target it means the game settings.</td></tr></tbody></table>
+<footer class="pager"><a href="schemes.html">← Choosing a coding scheme</a><a href="compile-check.html">Compile and Check →</a></footer></main></div>
+</body></html>

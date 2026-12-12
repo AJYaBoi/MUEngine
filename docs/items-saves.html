@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory, variables and saves - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="items-saves.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Inventory, variables and saves</div><h1>Inventory, variables and saves</h1>
+
+<h2 id="variables">Variables</h2>
+<pre class="code"><span class="k">var</span> hp = <span class="n">10</span>          <span class="c">// belongs to this object</span>
+<span class="k">global</span> gold = <span class="n">0</span>      <span class="c">// shared by every script</span>
+hp -= <span class="n">2</span>
+gold += <span class="n">5</span>
+<span class="f">log</span> <span class="s">&quot;Gold:&quot;</span>, gold</pre>
+<p>An object's variables can be read from other scripts as properties: <code>Boss.hp</code>. FlowPrint uses <b>Set / Change / Get Variable</b> (scope <i>object</i> or <i>global</i>); BlockChart uses <i>set</i>, <i>change</i>, <i>set global</i> and <i>var</i>.</p>
+<h2 id="inventory">Inventory</h2>
+<pre class="code"><span class="f">give</span> <span class="s">&quot;Potion&quot;</span>, <span class="n">3</span>
+<span class="f">take</span> <span class="s">&quot;Potion&quot;</span>
+<span class="k">if</span> <span class="f">has</span>(<span class="s">&quot;Key&quot;</span>) &gt; <span class="n">0</span> { <span class="f">action</span> <span class="s">&quot;open&quot;</span>, Door }
+<span class="f">log</span> <span class="f">inventory</span>()</pre>
+<h2 id="saving">Saving and loading</h2>
+<p>A save holds the scene, every object, variables, globals, tiles and the inventory. Slots are numbers or short names.</p>
+<pre class="code"><span class="k">on</span> <span class="e">interact</span> {             <span class="c">// a save point</span>
+  <span class="f">saveGame</span> <span class="n">1</span>
+  <span class="f">toast</span> <span class="s">&quot;Saved.&quot;</span>
+}
+<span class="k">on</span> <span class="e">load</span> {
+  <span class="f">toast</span> <span class="s">&quot;Welcome back!&quot;</span>
+}</pre>
+<p><kbd>Esc</kbd> opens a pause menu with Save and Load too (its look and buttons are set in the <a href="game-ui.html#pause">UI Editor</a>). Desktop saves go to <code>%APPDATA%\&lt;Game&gt;\saves</code>.</p>
+<footer class="pager"><a href="sound.html">← Sound, music and SoundFX</a><a href="external.html">External programs →</a></footer></main></div>
+</body></html>

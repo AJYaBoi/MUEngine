@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprites and animation - MUEngine Documentation</title>
+<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="sprites-animation.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Building your world › Sprites and animation</div><h1>Sprites and animation</h1>
+
+<h2 id="assets">Importing images and sounds</h2>
+<p><b>Tools → Asset Manager</b> (or right-click a folder in the Files pane → Import) copies images and sounds into the project's <code>assets/</code> folder. Images go to <code>assets/images</code> and sounds to <code>assets/audio</code>.</p>
+<h2 id="sprite">A single sprite</h2>
+<p>Pick an image in the object's <b>Sprite</b> property. The object then shows the image instead of its shape. Change it from a script with <code>setSprite self, "assets/images/door_open.png"</code>.</p>
+<h2 id="sheets">Sprite sheets and animations</h2>
+<p>A sprite sheet is one image holding many frames in a grid. Select an object and click <b>Animations…</b>:</p>
+<ol>
+  <li>Choose the sheet image and set how many <b>columns × rows</b> of frames it has.</li>
+  <li>Add named animations: the frames (like <code>0-3</code> or <code>0,1,2,1</code>), the speed in frames per second, and whether it loops.</li>
+  <li><b>Add RPG walk set</b> fills in <code>idle</code> and <code>walk_down</code>, <code>walk_left</code>, <code>walk_right</code>, <code>walk_up</code> for a 4×4 sheet.</li>
+</ol>
+<p>With <b>Auto-animate</b> ticked, controllers play <code>walk_&lt;direction&gt;</code> (or <code>walk</code>) while moving and <code>idle_&lt;direction&gt;</code> (or <code>idle</code>) when standing.</p>
+<pre class="code"><span class="k">on</span> <span class="e">key</span> <span class="s">&quot;Space&quot;</span> {
+  <span class="f">play</span> <span class="k">self</span>, <span class="s">&quot;attack&quot;</span>
+}
+<span class="k">on</span> <span class="e">animEnd</span> <span class="s">&quot;attack&quot;</span> {
+  <span class="f">play</span> <span class="k">self</span>, <span class="s">&quot;idle_down&quot;</span>
+}</pre>
+<h2 id="lock">Lock to frame</h2>
+<p>Tick <b>Lock to frame</b> and the object's size snaps to ×¼, ×½, ×1, ×2, ×3… of one frame, keeping its proportions, so pixel art stays crisp. Pick a <b>Scale</b>, or drag the corner handle.</p>
+<h2 id="portraits">Portraits</h2>
+<p>The <b>Portrait</b> property is the face picture shown on the dialog card when this character talks. See <a href="dialog.html#portraits">Dialog → portraits</a>.</p>
+<footer class="pager"><a href="tiles.html">← Tiles and the tileset</a><a href="movement.html">Movement and collision →</a></footer></main></div>
+</body></html>
