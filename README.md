@@ -53,7 +53,7 @@ The UI uses a Windows 10 style: flat light surfaces, Segoe UI, the blue Windows 
   - `walk self, "left", 3` walks tiles and waits until done. Directions: up/down/left/right, `random`, `toward`/`away` (the player).
   - `turn self, "toward"` faces a direction without moving; `isWalking(obj)` tells if it's still walking.
   - If the way is blocked, a step waits up to 1 second, then is skipped.
-  - Set an NPC's **Controller** to `wander` and it strolls around on its own, staying within `range` tiles of its start (object variable, default 3).
+  - Set an NPC's **Controller** to `wander` and it strolls around on its own, staying within `range` tiles of its start (object variable, default 3). It stands still while a dialog box is open and while you're talking to it (its `interact` script is running), then carries on after a short pause.
   - In grid mode, NPCs turn to face the player when talked to.
   - FlowPrint: *Walk Steps* / *Turn* nodes. BlockChart: *walk N steps* / *turn to face* blocks.
 - **Dialog portraits**: give a character a **Portrait** image in the property grid.
