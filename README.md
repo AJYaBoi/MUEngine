@@ -1,7 +1,7 @@
 # MUEngine
 <img width="1080" height="255" alt="muenginelonglogo" src="https://github.com/user-attachments/assets/7728d6ba-6d39-4706-bab0-5ea1cc449fd6" />
 
-> disclaimer: this project was made using AI, i know that its basicly a sin in the software developing community but i simply dont have the time, money, knowledge, or resources to allocate to this project, this is more of an "autistic idea" project ive had. Dont worry though, this MD file was not made with AI and written 100% by me! (same with the new logo i designed)
+> disclaimer: this project was made using AI, i know that its basically a sin in the software developing community but i simply dont have the time, money, knowledge, or resources to allocate to this project, this is more of an "autistic idea" project ive had. Dont worry though, this MD file was not made with AI and written 100% by me! (same with the new logo i designed)
 
 A multi-use game engine designed for 2D and 3D RPG games. It has 3 coding schemes for your levels of skill.
 
