@@ -21,7 +21,7 @@ All coding schemes compile and use the same interpeter, so they share similar fe
 - **there is more but idk what to list**
 
 ## Documentation
-
+Go to the GH pages link
 >not even gonna lie that shit was made with AI too
 
 ## How to install
