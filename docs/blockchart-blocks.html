@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlockChart blocks - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="blockchart-blocks.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">BlockChart › BlockChart blocks</div><h1>BlockChart blocks</h1>
@@ -34,6 +34,10 @@
 <div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when player talks to me</div></div><div><p>Runs when the player presses E next to this object.</p>
 <p class="ex"><b>Example:</b> when player talks to me → say [Nice day!]</p>
 <p class="also">TypeCode: <a href="typecode-events.html#ev-interact">on interact</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenrun">when this script runs</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when this script runs</div></div><div><p>Script files in scripts/: runs when a Trigger object sets this file off, or a run script block runs it.</p>
+<p class="ex"><b>Example:</b> when this script runs → say [The floor gives way!]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-run">on run</a></p></div></div></div>
 <div class="entry block"><h3 id="block-whenclicked">when this object clicked</h3>
 <div class="entry-row"><div class="bcb hat" style="--c:#c88a12"><div class="row">when this object clicked</div></div><div><p>Runs when this object is clicked with the mouse.</p>
 <p class="ex"><b>Example:</b> when this object clicked → pop up [Hi!]</p>
@@ -357,6 +361,83 @@
 <div class="entry-row"><div class="bcb reporter" style="--c:#e0702e"><div class="row">var <span class="slot">score</span></div></div><div><p>The value of a variable.</p>
 <p class="ex"><b>Example:</b> show on screen (var [score])</p>
 <p class="also">TypeCode: <a href="typecode-basics.html#variables">variables</a></p></div></div></div>
+<h2 id="cat-arrays-maps"><span class="dot" style="background:#b8860b"></span>Arrays &amp; Maps</h2>
+<div class="entry block"><h3 id="block-arradd">add … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">add <span class="slot"></span> to <span class="slot">myArray</span></div></div><div><p>Adds an item to the end of an Array variable. The item box takes the array's type.</p>
+<p class="ex"><b>Example:</b> add (Rope) to [bag]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arraddunique">add … to … if new</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">add <span class="slot"></span> to <span class="slot">myArray</span> if new</div></div><div><p>Adds an item only if the array doesn't have it yet.</p>
+<p class="ex"><b>Example:</b> add (scene) to [visited] if new</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrinsert">insert … at … of …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">insert <span class="slot"></span> at <span class="slot num">1</span> of <span class="slot">myArray</span></div></div><div><p>Puts an item at a position (1 is the first), moving the rest along.</p>
+<p class="ex"><b>Example:</b> insert (Boss) at (1) of [queue]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrremoveindex">remove item … of …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">remove item <span class="slot num">1</span> of <span class="slot">myArray</span></div></div><div><p>Removes the item at a position.</p>
+<p class="ex"><b>Example:</b> remove item (1) of [queue]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrremoveitem">remove … from …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">remove <span class="slot"></span> from <span class="slot">myArray</span></div></div><div><p>Removes every copy of an item.</p>
+<p class="ex"><b>Example:</b> remove (Rope) from [bag]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrsetelem">replace item … of … with …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">replace item <span class="slot num">1</span> of <span class="slot">myArray</span> with <span class="slot"></span></div></div><div><p>Changes the item at a position, growing the array if needed.</p>
+<p class="ex"><b>Example:</b> replace item (3) of [slots] with (Sword)</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrclear">delete all of …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">delete all of <span class="slot">myArray</span></div></div><div><p>Empties an Array, Set or Map variable.</p>
+<p class="ex"><b>Example:</b> delete all of [bag]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrshuffle">shuffle …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">shuffle <span class="slot">myArray</span></div></div><div><p>Puts the items in a random order.</p>
+<p class="ex"><b>Example:</b> shuffle [deck]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrget">item … of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">item <span class="slot num">1</span> of <span class="slot">myArray</span></div></div><div><p>The item at a position (1 is the first).</p>
+<p class="ex"><b>Example:</b> say (item (2) of [names])</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrlength">length of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">length of <span class="slot">myArray</span></div></div><div><p>How many items an array has (or keys a map has).</p>
+<p class="ex"><b>Example:</b> if (length of [bag]) &gt; (5)</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrfind">position of … in …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">position of <span class="slot"></span> in <span class="slot">myArray</span></div></div><div><p>Where an item is in the array (0 if it isn't there).</p>
+<p class="ex"><b>Example:</b> position of (Key) in [bag]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrrandom">random item of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">random item of <span class="slot">myArray</span></div></div><div><p>A random item of the array.</p>
+<p class="ex"><b>Example:</b> say (random item of [greetings])</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-arrcontains">… contains … ?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#b8860b"><div class="row"><span class="slot">myArray</span> contains <span class="slot"></span> ?</div></div><div><p>True if the array holds the item.</p>
+<p class="ex"><b>Example:</b> if &lt;[bag] contains (Key) ?&gt; then</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapadd">set key … of … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">set key <span class="slot">key</span> of <span class="slot">myMap</span> to <span class="slot"></span></div></div><div><p>Sets the value for a key in a Map variable, adding the key if it is new.</p>
+<p class="ex"><b>Example:</b> set key (Potion) of [prices] to (5)</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapremove">remove key … from …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b8860b"><div class="row">remove key <span class="slot">key</span> from <span class="slot">myMap</span></div></div><div><p>Removes a key and its value.</p>
+<p class="ex"><b>Example:</b> remove key (Potion) from [prices]</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapfind">value of key … in …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">value of key <span class="slot">key</span> in <span class="slot">myMap</span></div></div><div><p>The value for a key (nothing if it isn't there).</p>
+<p class="ex"><b>Example:</b> say (value of key (Potion) in [prices])</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapcontains">… has key … ?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#b8860b"><div class="row"><span class="slot">myMap</span> has key <span class="slot">key</span> ?</div></div><div><p>True if the map has the key.</p>
+<p class="ex"><b>Example:</b> if &lt;[prices] has key (Potion) ?&gt; then</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapkeys">keys of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">keys of <span class="slot">myMap</span></div></div><div><p>Every key of the map, as a list.</p>
+<p class="ex"><b>Example:</b> for each item in (keys of [prices])</p>
+</div></div></div>
+<div class="entry block"><h3 id="block-mapvalues">values of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b8860b"><div class="row">values of <span class="slot">myMap</span></div></div><div><p>Every value of the map, as a list.</p>
+<p class="ex"><b>Example:</b> say (values of [prices])</p>
+</div></div></div>
 <h2 id="cat-inventory"><span class="dot" style="background:#2c9d8c"></span>Inventory</h2>
 <div class="entry block"><h3 id="block-give">give player … …</h3>
 <div class="entry-row"><div class="bcb stack" style="--c:#2c9d8c"><div class="row">give player <span class="slot num">1</span>  <span class="slot">Potion</span></div></div><div><p>Adds items to the player's inventory.</p>
@@ -388,6 +469,66 @@
 <p class="ex"><b>Example:</b> beep (880) Hz for (0.1) secs</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-beep">beep</a></p></div></div></div>
 <h2 id="cat-world"><span class="dot" style="background:#5f8f2a"></span>World</h2>
+<div class="entry block"><h3 id="block-whenacreenter">when player enters acre …</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#5f8f2a"><div class="row">when player enters acre <span class="slot"></span></div></div><div><p>Runs when the player arrives in an acre (after the transition), and for the first acre when the scene starts. Leave the name blank to hear every acre.</p>
+<p class="ex"><b>Example:</b> when player enters acre [Beach] → play music</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-acreenter">on acreEnter</a></p></div></div></div>
+<div class="entry block"><h3 id="block-whenacreedge">when player reaches the … acre edge</h3>
+<div class="entry-row"><div class="bcb hat" style="--c:#5f8f2a"><div class="row">when player reaches the <span class="slot sel">any ▾</span> acre edge</div></div><div><p>Runs when the player walks into an acre edge they can't cross (acre mode script, a locked acre, or the end of the acres).</p>
+<p class="ex"><b>Example:</b> when player reaches the [right] acre edge → if &lt;has Boat&gt; → acre transition [right]</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-acreedge">on acreEdge</a></p></div></div></div>
+<div class="entry block"><h3 id="block-camerafollowb">camera follow …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">camera follow <span class="slot">Player</span></div></div><div><p>Makes the camera follow an object.</p>
+<p class="ex"><b>Example:</b> when game starts → camera follow [Player]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p></div></div></div>
+<div class="entry block"><h3 id="block-camerazoomb">set camera zoom to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">set camera zoom to <span class="slot num">2</span></div></div><div><p>Zooms the camera (2 = twice as close).</p>
+<p class="ex"><b>Example:</b> when game starts → set camera zoom to (2)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p></div></div></div>
+<div class="entry block"><h3 id="block-camerashakeb">shake camera … for … seconds</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">shake camera <span class="slot num">8</span> for <span class="slot num">0.4</span> seconds</div></div><div><p>Shakes the camera, fading out over the seconds given.</p>
+<p class="ex"><b>Example:</b> when I touch [Enemy] → shake camera (8) for (0.4) seconds</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p></div></div></div>
+<div class="entry block"><h3 id="block-cameraresetb">reset camera</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">reset camera</div></div><div><p>Puts the camera back to the Game Camera Properties.</p>
+<p class="ex"><b>Example:</b> when I receive action [cutsceneEnd] → reset camera</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acrego">acre transition …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">acre transition <span class="slot sel">right ▾</span></div></div><div><p>Moves the player across an edge into the next acre, with the acre transition. Works on locked edges too.</p>
+<p class="ex"><b>Example:</b> when player reaches the [right] acre edge → acre transition [right]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acretransition">acreTransition</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acregoname">acre transition to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">acre transition to <span class="slot">Beach</span></div></div><div><p>Moves the player to the acre with this name, with the acre transition.</p>
+<p class="ex"><b>Example:</b> when player talks to me → acre transition to [Cave]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acretransition">acreTransition</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acregoto">acre transition to column … row …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">acre transition to column <span class="slot num">1</span> row <span class="slot num">0</span></div></div><div><p>Moves the player to the acre at this column and row, with the acre transition.</p>
+<p class="ex"><b>Example:</b> when player talks to me → acre transition to column (0) row (0)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acretransition">acreTransition</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acremodeb">set acre mode to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">set acre mode to <span class="slot sel">script ▾</span></div></div><div><p>How acres change: auto (walk off the edge), script (only acre transition blocks move on) or free (no edges).</p>
+<p class="ex"><b>Example:</b> when game starts → set acre mode to [script]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acremode">acreMode</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acrelockb">lock acre …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">lock acre <span class="slot">Cave</span></div></div><div><p>Locks an acre (by name or col,row): the player can't walk into it.</p>
+<p class="ex"><b>Example:</b> when game starts → lock acre [Cave]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acrelock">acreLock</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acreunlockb">unlock acre …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#5f8f2a"><div class="row">unlock acre <span class="slot">Cave</span></div></div><div><p>Unlocks an acre so the player can walk into it.</p>
+<p class="ex"><b>Example:</b> when I receive action [gotKey] → unlock acre [Cave]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acrelock">acreLock</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acrenamer">current acre</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">current acre</div></div><div><p>The name of the acre the player is in (or col,row if it has no name).</p>
+<p class="ex"><b>Example:</b> say (current acre)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acre">acre</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acrecolr">acre column</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">acre column</div></div><div><p>The column of the acre the player is in.</p>
+<p class="ex"><b>Example:</b> if &lt;(acre column) = 2&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acre">acre</a></p></div></div></div>
+<div class="entry block"><h3 id="block-acrerowr">acre row</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">acre row</div></div><div><p>The row of the acre the player is in.</p>
+<p class="ex"><b>Example:</b> if &lt;(acre row) = 0&gt; then</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acre">acre</a></p></div></div></div>
 <div class="entry block"><h3 id="block-whentile">when I step on tile …</h3>
 <div class="entry-row"><div class="bcb hat" style="--c:#5f8f2a"><div class="row">when I step on tile <span class="slot">Lava</span></div></div><div><p>Runs when this object steps onto a tile.</p>
 <p class="ex"><b>Example:</b> when I step on tile [Lava] → change [hp] by (-1)</p>
@@ -416,6 +557,51 @@
 <div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">my tile y</div></div><div><p>The tile row this object stands in.</p>
 <p class="ex"><b>Example:</b> set tile at x (my tile x) y (my tile y) to [Grass]</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-celly">cellY</a></p></div></div></div>
+<h2 id="cat-window"><span class="dot" style="background:#3b4a63"></span>Window</h2>
+<div class="entry block"><h3 id="block-windowmove">move window to x … y …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">move window to x <span class="slot num">100</span> y <span class="slot num">80</span></div></div><div><p>Moves the game window to a place on the screen (exported game).</p>
+<p class="ex"><b>Example:</b> when game starts → move window to x (100) y (80)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowmove">windowMove</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowglide">glide window to x … y … in … seconds</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">glide window to x <span class="slot num">0</span> y <span class="slot num">0</span> in <span class="slot num">1</span> seconds</div></div><div><p>Slides the game window to a place and waits until it gets there.</p>
+<p class="ex"><b>Example:</b> glide window to x (0) y (0) in (2) seconds</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowglide">windowGlide</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowshake">shake window … for … seconds</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">shake window <span class="slot num">10</span> for <span class="slot num">0.4</span> seconds</div></div><div><p>Shakes the whole game window.</p>
+<p class="ex"><b>Example:</b> when I touch [Boulder] → shake window (20) for (0.5) seconds</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowshake">windowShake</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowsize">set window size to … by …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">set window size to <span class="slot num">960</span> by <span class="slot num">540</span></div></div><div><p>Resizes the window so the game area is this size.</p>
+<p class="ex"><b>Example:</b> set window size to (960) by (540)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowsize">windowSize</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowcenter">centre window</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">centre window</div></div><div><p>Centres the window on the screen.</p>
+<p class="ex"><b>Example:</b> centre window</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowcenter">windowCenter</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowfullscreen">set full screen …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">set full screen <span class="slot sel">on ▾</span></div></div><div><p>Full screen on or off.</p>
+<p class="ex"><b>Example:</b> set full screen [on]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowfullscreen">windowFullscreen</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowborder">set window border …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">set window border <span class="slot sel">off ▾</span></div></div><div><p>Shows or hides the title bar and border.</p>
+<p class="ex"><b>Example:</b> set window border [off]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowborder">windowBorder</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowstate">window …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">window <span class="slot sel">maximize ▾</span></div></div><div><p>Maximises, minimises or restores the window.</p>
+<p class="ex"><b>Example:</b> window [maximize]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowmaximize">windowMaximize</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowtitle">set window title …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">set window title <span class="slot">My Game</span></div></div><div><p>Changes the window's title.</p>
+<p class="ex"><b>Example:</b> set window title [The Cave]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowtitle">windowTitle</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowontop">keep window on top …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">keep window on top <span class="slot sel">on ▾</span></div></div><div><p>Keeps the window above other windows.</p>
+<p class="ex"><b>Example:</b> keep window on top [on]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowontop">windowOnTop</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windowinfo">…</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3b4a63"><div class="row"><span class="slot sel">window x ▾</span></div></div><div><p>Where the window is, its size, or the screen size.</p>
+<p class="ex"><b>Example:</b> move window to x ((screen width) - (window width)) y (0)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowx">windowX</a></p></div></div></div>
 <h2 id="cat-saves"><span class="dot" style="background:#3478b0"></span>Saves</h2>
 <div class="entry block"><h3 id="block-whenloaded">when game is loaded</h3>
 <div class="entry-row"><div class="bcb hat" style="--c:#3478b0"><div class="row">when game is loaded</div></div><div><p>Runs after a saved game was loaded.</p>
@@ -450,5 +636,13 @@
 <div class="entry-row"><div class="bcb stack" style="--c:#d8456a"><div class="row">run <span class="slot">myBlock</span> on <span class="slot">Player</span></div></div><div><p>Runs a define block from another object's script.</p>
 <p class="ex"><b>Example:</b> run [open] on [Door]</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-objectcall">objectCall</a></p></div></div></div>
+<div class="entry block"><h3 id="block-runscript">run script …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d8456a"><div class="row">run script <span class="slot">myScript</span></div></div><div><p>Runs a script file from scripts/: its &quot;when this script runs&quot; blocks.</p>
+<p class="ex"><b>Example:</b> when player talks to me → run script [secret]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-scriptcall">scriptCall</a></p></div></div></div>
+<div class="entry block"><h3 id="block-callscript">run … in script …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#d8456a"><div class="row">run <span class="slot">myBlock</span> in script <span class="slot">myScript</span></div></div><div><p>Runs one of the blocks defined in a script file from scripts/ (made with define).</p>
+<p class="ex"><b>Example:</b> when player talks to me → run [openShop] in script [shop]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-scriptcall">scriptCall</a></p></div></div></div>
 <footer class="pager"><a href="blockchart-basics.html">← BlockChart basics</a><a href="properties.html">Object properties and parameters →</a></footer></main></div>
 </body></html>

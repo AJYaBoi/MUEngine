@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movement and collision - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="movement.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Building your world › Movement and collision</div><h1>Movement and collision</h1>
@@ -12,6 +12,10 @@
 <p>An object's <b>Controller</b> gives it built-in movement:</p>
 <table><thead><tr><th>Controller</th><th>Movement</th></tr></thead><tbody><tr><td>none</td><td>Only moves when a script moves it.</td></tr><tr><td>topdown (2D)</td><td>Walks in all directions with WASD / arrows. The classic RPG player.</td></tr><tr><td>platformer (2D)</td><td>Runs left and right, jumps with Space, falls with gravity.</td></tr><tr><td>walk3d (3D)</td><td>Walks and jumps, with a camera that follows. Drag to turn the camera.</td></tr><tr><td>wander (2D)</td><td>An NPC that strolls around on its own near where it started. It stands still while a dialog box is open and while you are talking to it, then carries on.</td></tr></tbody></table>
 <p><b>Speed</b> sets how fast (0 = default). <code>jump</code>, <code>gravity</code> and <code>range</code> can be changed with <a href="typecode-commands.html#cmd-setparam">setParam</a>.</p>
+<h2 id="custom-controllers">Your own controllers (Controller Designer)</h2>
+<p><b>Tools → Controller Designer</b> (or <b>Design…</b> next to an object's Controller) makes player controllers you design yourself. Each one has a name and:</p>
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Movement</td><td>2D: <i>Top-down</i>, <i>Grid steps</i> (one tile at a time), <i>Platformer</i>. 3D: <i>Walk</i> (relative to the camera) or <i>Tank</i> (turn left / right, walk forward / back; the camera can turn with it). <i>None</i> moves nothing by itself, for movement you write in the object's script; the object still counts as the player.</td></tr><tr><td>Keys</td><td>Which keys mean up, down, left, right, jump, run, dash and interact. Several keys can share one job (<code>W, Up</code>); <b>⌨ Add key</b> adds the next key you press.</td></tr><tr><td>Speed</td><td>Speed (used when the object's own Speed is 0), how much faster Run is, acceleration and slowing down (0 = instant; low values feel heavy or slippery), and whether it can walk diagonally.</td></tr><tr><td>Gravity and jumping</td><td>Gravity, jump strength, the fastest fall, air jumps (1 = double jump), coyote time (jumping just after leaving a ledge) and short hops when Jump is let go early.</td></tr><tr><td>Dash</td><td>A quick burst in the way it faces: speed, how long it lasts and the wait between dashes. Each dash sends action <code>"dash"</code>.</td></tr><tr><td>Feel</td><td>Facing / flipping the way it moves, footstep sounds and bump sounds.</td></tr></tbody></table>
+<p>Pick it as any object's <b>Controller</b> (it is listed under <i>Your controllers</i>). The camera follows it, Triggers see it and it talks to NPCs with its Interact keys. Scripts can switch controllers by name: <code>controller = "Swimming"</code> or <code>setParam player, "controller", "Swimming"</code>. Deleting a controller leaves the objects that used it with none, and Compile and Check points them out.</p>
 <h2 id="grid">Grid steps (2D)</h2>
 <p>In <b>Project Settings → General → Player movement</b>, choose <b>Grid steps</b> and the top-down player moves one tile at a time, up, down, left or right, like classic RPGs. A step always finishes. If you hold two arrows, the one pressed last wins, and letting it go goes back to the other. Walls block a whole step; the player turns to face them. <kbd>E</kbd> talks to whatever is in the tile you face.</p>
 <h2 id="npcs">Moving NPCs</h2>
@@ -23,5 +27,5 @@
 <p>Scripts hear touches with <code>on collide "Coin" { … }</code> (a name or a tag) and can test with <code>touching(self, "enemy")</code>.</p>
 <h2 id="depth">Depth sort</h2>
 <p>Objects with <b>Depth sort</b> ticked (players and NPCs by default) are drawn by where their feet are: whoever is lower on the screen is in front. Walk behind an NPC and it is drawn over you; walk in front and you are over it.</p>
-<footer class="pager"><a href="sprites-animation.html">← Sprites and animation</a><a href="dialog.html">Dialog →</a></footer></main></div>
+<footer class="pager"><a href="sprites-animation.html">← Sprites and animation</a><a href="camera-acres.html">Game camera and acres →</a></footer></main></div>
 </body></html>

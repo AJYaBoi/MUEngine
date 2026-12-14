@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TypeCode commands - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="typecode-commands.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">TypeCode › TypeCode commands</div><h1>TypeCode commands</h1>
@@ -181,6 +181,14 @@
 <p class="returns"><b>Gives back:</b> what the func returns</p>
 <pre class="code"><span class="f">objectCall</span> Door, <span class="s">&quot;unlock&quot;</span>, <span class="n">1</span></pre>
 <p class="also">FlowPrint: <a href="flowprint-nodes.html#node-objectcall">Object Call</a> · BlockChart: <a href="blockchart-blocks.html#block-callon">run … on …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-scriptcall">scriptCall</h3>
+<pre class="sig"><span class="f">scriptCall</span> script, [function], …args</pre>
+<p>Like objectCall, for a script file in scripts/: runs a func in it and gives back what it returns. With no func name (or &quot;&quot;), runs the file's on run event instead (the next value is its arg). &quot;door&quot;, &quot;door.tcs&quot; and &quot;scripts/door.tcs&quot; all work.</p>
+<table class="args"><tbody><tr><td><code>script</code></td><td>script</td></tr><tr><td><code>function</code></td><td>text <span class="muted">(optional)</span></td></tr><tr><td><code>args</code></td><td>any value, as many as you like</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> what the func returns</p>
+<pre class="code"><span class="f">scriptCall</span> <span class="s">&quot;shop&quot;</span>, <span class="s">&quot;price&quot;</span>, <span class="s">&quot;Potion&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-scriptcall">Script Call</a> · BlockChart: <a href="blockchart-blocks.html#block-runscript">run script …</a>, <a href="blockchart-blocks.html#block-callscript">run … in script …</a></p>
 </div>
 <div class="entry"><h3 id="cmd-spawn">spawn</h3>
 <pre class="sig"><span class="f">spawn</span> of, [x], [y], [z]</pre>
@@ -368,7 +376,7 @@
 <p class="also">FlowPrint: <a href="flowprint-nodes.html#node-setuitext">Set UI Text</a> · BlockChart: <a href="blockchart-blocks.html#block-setuitext">set screen element … text to …</a></p>
 </div>
 <div class="entry"><h3 id="cmd-log">log</h3>
-<pre class="sig"><span class="f">log</span> …values</pre>
+<pre class="sig"><span class="f">log</span> …<span class="f">values</span></pre>
 <p>Prints values to the Output pane (for testing).</p>
 <table class="args"><tbody><tr><td><code>values</code></td><td>any value, as many as you like</td></tr></tbody></table>
 
@@ -616,11 +624,213 @@
 </div>
 <div class="entry"><h3 id="cmd-camera">camera</h3>
 <pre class="sig"><span class="f">camera</span> mode, [value], [y], [z]</pre>
-<p>Controls the camera: &quot;follow&quot;, object · &quot;zoom&quot;, amount · &quot;turn&quot;, degrees (3D) · or x, y, z to hold it still.</p>
+<p>Controls the camera: &quot;follow&quot;, object · &quot;zoom&quot;, amount · &quot;turn&quot;, degrees (3D) · &quot;shake&quot;, strength, seconds · &quot;reset&quot; (back to Game → Game Camera Properties) · &quot;snap&quot; (jump straight to where it is going) · or x, y, z to hold it still.</p>
 <table class="args"><tbody><tr><td><code>mode</code></td><td>any value</td></tr><tr><td><code>value</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>y</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>z</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
 
-<pre class="code"><span class="f">camera</span> <span class="s">&quot;zoom&quot;</span>, <span class="n">2</span></pre>
-<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-camerafollow">Camera Follow</a>, <a href="flowprint-nodes.html#node-camerazoom">Camera Zoom</a></p>
+<pre class="code"><span class="f">camera</span> <span class="s">&quot;shake&quot;</span>, <span class="n">8</span>, <span class="n">0.4</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-camerafollow">Camera Follow</a>, <a href="flowprint-nodes.html#node-camerazoom">Camera Zoom</a>, <a href="flowprint-nodes.html#node-camerashake">Camera Shake</a>, <a href="flowprint-nodes.html#node-camerareset">Reset Camera</a> · BlockChart: <a href="blockchart-blocks.html#block-camerafollowb">camera follow …</a>, <a href="blockchart-blocks.html#block-camerazoomb">set camera zoom to …</a>, <a href="blockchart-blocks.html#block-camerashakeb">shake camera … for … seconds</a>, <a href="blockchart-blocks.html#block-cameraresetb">reset camera</a></p>
+</div>
+<h2 id="cat-acres">Acres</h2>
+<div class="entry"><h3 id="cmd-acretransition">acreTransition</h3>
+<pre class="sig"><span class="f">acreTransition</span> <span class="k">to</span>, [row]</pre>
+<p>Moves the player into another acre and plays the acre transition (Scene Properties → Acres). Give a direction (&quot;up&quot;, &quot;down&quot;, &quot;left&quot;, &quot;right&quot;) to cross that edge, an acre's name, or a column and row. Works even when the edge or acre is locked, so a script decides when the player may pass. The script waits until the transition ends.</p>
+<table class="args"><tbody><tr><td><code>to</code></td><td>any value</td></tr><tr><td><code>row</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">acreTransition</span> <span class="s">&quot;right&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-acretransition">Acre Transition</a> · BlockChart: <a href="blockchart-blocks.html#block-acrego">acre transition …</a>, <a href="blockchart-blocks.html#block-acregoname">acre transition to …</a>, <a href="blockchart-blocks.html#block-acregoto">acre transition to column … row …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-acre">acre</h3>
+<pre class="sig"><span class="f">acre</span> [what]</pre>
+<p>About the acre the player is in: &quot;name&quot; (default), &quot;col&quot;, &quot;row&quot;, &quot;mode&quot; or &quot;locked&quot;.</p>
+<table class="args"><tbody><tr><td><code>what</code></td><td>text <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a name, number or true/false</p>
+<pre class="code"><span class="k">if</span> <span class="f">acre</span>(<span class="s">&quot;col&quot;</span>) == <span class="n">2</span> { <span class="f">playMusic</span> <span class="s">&quot;assets/beach.mp3&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-currentacre">Current Acre</a> · BlockChart: <a href="blockchart-blocks.html#block-acrenamer">current acre</a>, <a href="blockchart-blocks.html#block-acrecolr">acre column</a>, <a href="blockchart-blocks.html#block-acrerowr">acre row</a></p>
+</div>
+<div class="entry"><h3 id="cmd-acremode">acreMode</h3>
+<pre class="sig"><span class="f">acreMode</span> mode</pre>
+<p>How acres change: &quot;auto&quot; (walking off the edge moves on), &quot;script&quot; (edges stop the player; only acreTransition moves on) or &quot;free&quot; (no edges, the camera follows normally).</p>
+<table class="args"><tbody><tr><td><code>mode</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">acreMode</span> <span class="s">&quot;script&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-acremode">Set Acre Mode</a> · BlockChart: <a href="blockchart-blocks.html#block-acremodeb">set acre mode to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-acrelock">acreLock</h3>
+<pre class="sig"><span class="f">acreLock</span> <span class="f">acre</span>, [locked]</pre>
+<p>Locks (true, the default) or unlocks an acre by its name or &quot;col,row&quot;. The player can't walk into a locked acre; acreTransition still can.</p>
+<table class="args"><tbody><tr><td><code>acre</code></td><td>any value</td></tr><tr><td><code>locked</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">acreLock</span> <span class="s">&quot;Cave&quot;</span>, <span class="k">false</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-acrelock">Lock Acre</a> · BlockChart: <a href="blockchart-blocks.html#block-acrelockb">lock acre …</a>, <a href="blockchart-blocks.html#block-acreunlockb">unlock acre …</a></p>
+</div>
+<h2 id="cat-window">Window</h2>
+<div class="entry"><h3 id="cmd-windowmove">windowMove</h3>
+<pre class="sig"><span class="f">windowMove</span> x, y</pre>
+<p>Moves the game window so its top-left corner is at a place on the screen (in pixels from the screen's top-left).</p>
+<table class="args"><tbody><tr><td><code>x</code></td><td>a number</td></tr><tr><td><code>y</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowMove</span> <span class="n">100</span>, <span class="n">80</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowmove">Window Move</a> · BlockChart: <a href="blockchart-blocks.html#block-windowmove">move window to x … y …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowglide">windowGlide</h3>
+<pre class="sig"><span class="f">windowGlide</span> x, y, [seconds]</pre>
+<p>Slides the game window smoothly to a place on the screen, and waits until it gets there.</p>
+<table class="args"><tbody><tr><td><code>x</code></td><td>a number</td></tr><tr><td><code>y</code></td><td>a number</td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowGlide</span> <span class="f">screenWidth</span>() - <span class="f">windowWidth</span>(), <span class="n">0</span>, <span class="n">2</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowglide">Window Glide</a> · BlockChart: <a href="blockchart-blocks.html#block-windowglide">glide window to x … y … in … seconds</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowshake">windowShake</h3>
+<pre class="sig"><span class="f">windowShake</span> [strength], [seconds]</pre>
+<p>Shakes the whole game window (strength in pixels, default 10), then puts it back.</p>
+<table class="args"><tbody><tr><td><code>strength</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowShake</span> <span class="n">20</span>, <span class="n">0.5</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowshake">Window Shake</a> · BlockChart: <a href="blockchart-blocks.html#block-windowshake">shake window … for … seconds</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowsize">windowSize</h3>
+<pre class="sig"><span class="f">windowSize</span> width, height</pre>
+<p>Resizes the window so the game area is this many pixels (the title bar is extra).</p>
+<table class="args"><tbody><tr><td><code>width</code></td><td>a number</td></tr><tr><td><code>height</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowSize</span> <span class="n">960</span>, <span class="n">540</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowsize">Window Size</a> · BlockChart: <a href="blockchart-blocks.html#block-windowsize">set window size to … by …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowcenter">windowCenter</h3>
+<pre class="sig"><span class="f">windowCenter</span></pre>
+<p>Centres the game window on the screen.</p>
+
+
+<pre class="code"><span class="f">windowCenter</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowcenter">Window Center</a> · BlockChart: <a href="blockchart-blocks.html#block-windowcenter">centre window</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowfullscreen">windowFullscreen</h3>
+<pre class="sig"><span class="f">windowFullscreen</span> [<span class="k">on</span>]</pre>
+<p>Full screen on (default) or off.</p>
+<table class="args"><tbody><tr><td><code>on</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowFullscreen</span> <span class="k">false</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowfullscreen">Window Fullscreen</a> · BlockChart: <a href="blockchart-blocks.html#block-windowfullscreen">set full screen …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowborder">windowBorder</h3>
+<pre class="sig"><span class="f">windowBorder</span> [<span class="k">on</span>]</pre>
+<p>Shows (on) or hides (off) the window's title bar and border. Off makes the game borderless; the game area keeps its size.</p>
+<table class="args"><tbody><tr><td><code>on</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowBorder</span> <span class="k">false</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowborder">Window Border</a> · BlockChart: <a href="blockchart-blocks.html#block-windowborder">set window border …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowmaximize">windowMaximize</h3>
+<pre class="sig"><span class="f">windowMaximize</span></pre>
+<p>Maximises the window.</p>
+
+
+<pre class="code"><span class="f">windowMaximize</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowstate">Window State</a> · BlockChart: <a href="blockchart-blocks.html#block-windowstate">window …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowminimize">windowMinimize</h3>
+<pre class="sig"><span class="f">windowMinimize</span></pre>
+<p>Minimises the window to the taskbar.</p>
+
+
+<pre class="code"><span class="f">windowMinimize</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-windowrestore">windowRestore</h3>
+<pre class="sig"><span class="f">windowRestore</span></pre>
+<p>Back to the normal window from full screen, maximised or minimised.</p>
+
+
+<pre class="code"><span class="f">windowRestore</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-windowtitle">windowTitle</h3>
+<pre class="sig"><span class="f">windowTitle</span> text</pre>
+<p>Changes the title shown in the title bar and on the taskbar.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowTitle</span> <span class="s">&quot;Chapter 2 - The Cave&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowtitle">Window Title</a> · BlockChart: <a href="blockchart-blocks.html#block-windowtitle">set window title …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowontop">windowOnTop</h3>
+<pre class="sig"><span class="f">windowOnTop</span> [<span class="k">on</span>]</pre>
+<p>Keeps the window above all other windows (on) or not (off).</p>
+<table class="args"><tbody><tr><td><code>on</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowOnTop</span> <span class="k">true</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowontop">Window On Top</a> · BlockChart: <a href="blockchart-blocks.html#block-windowontop">keep window on top …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowresizable">windowResizable</h3>
+<pre class="sig"><span class="f">windowResizable</span> [<span class="k">on</span>]</pre>
+<p>Lets the player resize the window by its edges (on) or not (off).</p>
+<table class="args"><tbody><tr><td><code>on</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowResizable</span> <span class="k">false</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowresizable">Window Resizable</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowopacity">windowOpacity</h3>
+<pre class="sig"><span class="f">windowOpacity</span> amount</pre>
+<p>How see-through the whole window is: 1 is solid, 0.5 is half see-through (lowest 0.1).</p>
+<table class="args"><tbody><tr><td><code>amount</code></td><td>a number</td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowOpacity</span> <span class="n">0.8</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowopacity">Window Opacity</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowx">windowX</h3>
+<pre class="sig"><span class="f">windowX</span></pre>
+<p>Where the window is on the screen, from the left.</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">log</span> <span class="f">windowX</span>()</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowinfo">Window Info</a> · BlockChart: <a href="blockchart-blocks.html#block-windowinfo">…</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windowy">windowY</h3>
+<pre class="sig"><span class="f">windowY</span></pre>
+<p>Where the window is on the screen, from the top.</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">log</span> <span class="f">windowY</span>()</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-windowwidth">windowWidth</h3>
+<pre class="sig"><span class="f">windowWidth</span></pre>
+<p>The width of the game area.</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">windowMove</span> <span class="f">screenWidth</span>() - <span class="f">windowWidth</span>(), <span class="n">0</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-windowheight">windowHeight</h3>
+<pre class="sig"><span class="f">windowHeight</span></pre>
+<p>The height of the game area.</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">log</span> <span class="f">windowHeight</span>()</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-screenwidth">screenWidth</h3>
+<pre class="sig"><span class="f">screenWidth</span></pre>
+<p>The width of the screen (without the taskbar).</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">windowGlide</span> <span class="f">screenWidth</span>() / <span class="n">2</span>, <span class="n">0</span>, <span class="n">1</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-screenheight">screenHeight</h3>
+<pre class="sig"><span class="f">screenHeight</span></pre>
+<p>The height of the screen (without the taskbar).</p>
+
+<p class="returns"><b>Gives back:</b> a number (pixels)</p>
+<pre class="code"><span class="f">log</span> <span class="f">screenHeight</span>()</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-isfullscreen">isFullscreen</h3>
+<pre class="sig"><span class="f">isFullscreen</span></pre>
+<p>True while the game is full screen.</p>
+
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="k">not</span> <span class="f">isFullscreen</span>() { <span class="f">windowCenter</span> }</pre>
+
 </div>
 <h2 id="cat-math">Math</h2>
 <div class="entry"><h3 id="cmd-random">random</h3>
@@ -704,7 +914,7 @@
 
 </div>
 <div class="entry"><h3 id="cmd-min">min</h3>
-<pre class="sig"><span class="f">min</span> …values</pre>
+<pre class="sig"><span class="f">min</span> …<span class="f">values</span></pre>
 <p>The smallest value.</p>
 <table class="args"><tbody><tr><td><code>values</code></td><td>a number, as many as you like</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> a number</p>
@@ -712,7 +922,7 @@
 
 </div>
 <div class="entry"><h3 id="cmd-max">max</h3>
-<pre class="sig"><span class="f">max</span> …values</pre>
+<pre class="sig"><span class="f">max</span> …<span class="f">values</span></pre>
 <p>The largest value.</p>
 <table class="args"><tbody><tr><td><code>values</code></td><td>a number, as many as you like</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> a number</p>
@@ -738,7 +948,7 @@
 <h2 id="cat-text-lists">Text &amp; lists</h2>
 <div class="entry"><h3 id="cmd-len">len</h3>
 <pre class="sig"><span class="f">len</span> value</pre>
-<p>The length of a list or text.</p>
+<p>The length of a list, a map (its number of keys) or text.</p>
 <table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> a number</p>
 <pre class="code"><span class="f">len</span>(<span class="f">findTag</span>(<span class="s">&quot;coin&quot;</span>))</pre>
@@ -794,31 +1004,15 @@
 </div>
 <div class="entry"><h3 id="cmd-contains">contains</h3>
 <pre class="sig"><span class="f">contains</span> where, what</pre>
-<p>True if a list holds a value, or a text contains another text.</p>
+<p>True if an array holds a value, a map has a key, or a text contains another text.</p>
 <table class="args"><tbody><tr><td><code>where</code></td><td>any value</td></tr><tr><td><code>what</code></td><td>any value</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> true or false</p>
 <pre class="code"><span class="k">if</span> <span class="f">contains</span>(name, <span class="s">&quot;Guard&quot;</span>) { <span class="f">say</span> <span class="s">&quot;Halt!&quot;</span> }</pre>
 
 </div>
-<div class="entry"><h3 id="cmd-add">add</h3>
-<pre class="sig"><span class="f">add</span> <span class="f">list</span>, value</pre>
-<p>Adds a value to the end of a list.</p>
-<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
-<p class="returns"><b>Gives back:</b> the list</p>
-<pre class="code"><span class="f">add</span>(bag, <span class="s">&quot;Rope&quot;</span>)</pre>
-
-</div>
-<div class="entry"><h3 id="cmd-remove">remove</h3>
-<pre class="sig"><span class="f">remove</span> <span class="f">list</span>, index</pre>
-<p>Removes the item at a position (1 is the first) and gives it back.</p>
-<table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
-<p class="returns"><b>Gives back:</b> the removed item</p>
-<pre class="code"><span class="k">var</span> first = <span class="f">remove</span>(queue, <span class="n">1</span>)</pre>
-
-</div>
 <div class="entry"><h3 id="cmd-pick">pick</h3>
 <pre class="sig"><span class="f">pick</span> <span class="f">list</span></pre>
-<p>A random item from a list.</p>
+<p>A random item from a list (or a random value of a map).</p>
 <table class="args"><tbody><tr><td><code>list</code></td><td>any value</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> an item</p>
 <pre class="code"><span class="f">say</span> <span class="f">pick</span>([<span class="s">&quot;Hi!&quot;</span>, <span class="s">&quot;Hello!&quot;</span>, <span class="s">&quot;Hey!&quot;</span>])</pre>
@@ -846,6 +1040,191 @@
 <table class="args"><tbody><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
 <p class="returns"><b>Gives back:</b> text</p>
 <pre class="code"><span class="x">sendExternal</span> h, <span class="f">toJson</span>([x, y])</pre>
+
+</div>
+<h2 id="cat-arrays-maps">Arrays &amp; maps</h2>
+<div class="entry"><h3 id="cmd-add">add</h3>
+<pre class="sig"><span class="f">add</span> array, item</pre>
+<p>Adds an item to the end of an array (Unreal: Add).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>item</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the new item's position</p>
+<pre class="code"><span class="f">add</span> bag, <span class="s">&quot;Rope&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-addunique">addUnique</h3>
+<pre class="sig"><span class="f">addUnique</span> array, item</pre>
+<p>Adds an item only if the array doesn't have it yet (Add Unique).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>item</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> its position, or 0 if it was already there</p>
+<pre class="code"><span class="f">addUnique</span> visited, scene</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-insert">insert</h3>
+<pre class="sig"><span class="f">insert</span> array, item, index</pre>
+<p>Puts an item at a position, moving the rest along (1 is the first).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>item</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the position</p>
+<pre class="code"><span class="f">insert</span> queue, <span class="s">&quot;Boss&quot;</span>, <span class="n">1</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-remove">remove</h3>
+<pre class="sig"><span class="f">remove</span> array, index</pre>
+<p>Removes the item at a position and gives it back. On a map, removes a key.</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the removed item</p>
+<pre class="code"><span class="k">var</span> first = <span class="f">remove</span>(queue, <span class="n">1</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-removeindex">removeIndex</h3>
+<pre class="sig"><span class="f">removeIndex</span> array, index</pre>
+<p>Removes the item at a position (Remove Index).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the removed item</p>
+<pre class="code"><span class="f">removeIndex</span> queue, <span class="n">1</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-removeitem">removeItem</h3>
+<pre class="sig"><span class="f">removeItem</span> array, item</pre>
+<p>Removes every copy of an item (Remove Item).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>item</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true if one was removed</p>
+<pre class="code"><span class="f">removeItem</span> bag, <span class="s">&quot;Rope&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-finditem">findItem</h3>
+<pre class="sig"><span class="f">findItem</span> array, item</pre>
+<p>Where an item is in an array (Find).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>item</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> its position, or 0 if it isn't there</p>
+<pre class="code"><span class="k">var</span> at = <span class="f">findItem</span>(bag, <span class="s">&quot;Key&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-getat">getAt</h3>
+<pre class="sig"><span class="f">getAt</span> array, index</pre>
+<p>The item at a position (Get). Same as array[index].</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the item, or null</p>
+<pre class="code"><span class="k">var</span> p = <span class="f">getAt</span>(path, <span class="n">2</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-setat">setAt</h3>
+<pre class="sig"><span class="f">setAt</span> array, index, item</pre>
+<p>Changes the item at a position, growing the array if needed (Set Array Elem). Same as array[index] = item.</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr><tr><td><code>item</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">setAt</span> slots, <span class="n">3</span>, <span class="s">&quot;Sword&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-lastindex">lastIndex</h3>
+<pre class="sig"><span class="f">lastIndex</span> array</pre>
+<p>The position of the last item (Last Index).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">var</span> last = <span class="f">getAt</span>(path, <span class="f">lastIndex</span>(path))</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-isvalidindex">isValidIndex</h3>
+<pre class="sig"><span class="f">isValidIndex</span> array, index</pre>
+<p>True if there is an item at that position.</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>index</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">isValidIndex</span>(path, <span class="k">step</span>) { … }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-shuffle">shuffle</h3>
+<pre class="sig"><span class="f">shuffle</span> array</pre>
+<p>Puts the items in a random order.</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">shuffle</span> deck</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-reverse">reverse</h3>
+<pre class="sig"><span class="f">reverse</span> array</pre>
+<p>Turns the array back to front.</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">reverse</span> path</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-append">append</h3>
+<pre class="sig"><span class="f">append</span> array, <span class="k">other</span></pre>
+<p>Adds every item of another array to the end (Append).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>other</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">append</span> bag, loot</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-resize">resize</h3>
+<pre class="sig"><span class="f">resize</span> array, size, [fill]</pre>
+<p>Makes the array this long, cutting items or adding fill values (Resize).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr><tr><td><code>size</code></td><td>a number</td></tr><tr><td><code>fill</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">resize</span> slots, <span class="n">8</span>, <span class="s">&quot;&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-clear">clear</h3>
+<pre class="sig"><span class="f">clear</span> array</pre>
+<p>Empties an array or a map (Clear).</p>
+<table class="args"><tbody><tr><td><code>array</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">clear</span> bag</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-mapadd">mapAdd</h3>
+<pre class="sig"><span class="f">mapAdd</span> map, <span class="f">key</span>, value</pre>
+<p>Sets the value for a key, adding the key if it is new (Map Add). Same as map[key] = value.</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr><tr><td><code>key</code></td><td>any value</td></tr><tr><td><code>value</code></td><td>any value</td></tr></tbody></table>
+
+<pre class="code"><span class="f">mapAdd</span> prices, <span class="s">&quot;Potion&quot;</span>, <span class="n">5</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-mapfind">mapFind</h3>
+<pre class="sig"><span class="f">mapFind</span> map, <span class="f">key</span></pre>
+<p>The value for a key (Map Find). Same as map[key].</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr><tr><td><code>key</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the value, or null</p>
+<pre class="code"><span class="k">var</span> cost = <span class="f">mapFind</span>(prices, <span class="s">&quot;Potion&quot;</span>)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-mapremove">mapRemove</h3>
+<pre class="sig"><span class="f">mapRemove</span> map, <span class="f">key</span></pre>
+<p>Removes a key and its value (Map Remove).</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr><tr><td><code>key</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true if it was there</p>
+<pre class="code"><span class="f">mapRemove</span> prices, <span class="s">&quot;Potion&quot;</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-haskey">hasKey</h3>
+<pre class="sig"><span class="f">hasKey</span> map, <span class="f">key</span></pre>
+<p>True if the map has that key (Map Contains).</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr><tr><td><code>key</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="f">hasKey</span>(prices, item) { … }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-keys">keys</h3>
+<pre class="sig"><span class="f">keys</span> map</pre>
+<p>The keys of a map, as an array (Keys).</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> an array</p>
+<pre class="code"><span class="k">for</span> k <span class="k">in</span> <span class="f">keys</span>(prices) { <span class="f">log</span> k }</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-values">values</h3>
+<pre class="sig"><span class="f">values</span> map</pre>
+<p>The values of a map, as an array (Values).</p>
+<table class="args"><tbody><tr><td><code>map</code></td><td>any value</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> an array</p>
+<pre class="code"><span class="k">var</span> all = <span class="f">values</span>(prices)</pre>
+
+</div>
+<div class="entry"><h3 id="cmd-newmap">newMap</h3>
+<pre class="sig"><span class="f">newMap</span></pre>
+<p>Makes an empty map (for a variable that isn't declared as a Map).</p>
+
+<p class="returns"><b>Gives back:</b> a map</p>
+<pre class="code"><span class="k">var</span> stock = <span class="f">newMap</span>()</pre>
 
 </div>
 <h2 id="cat-external-programs">External programs</h2>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game UI and window - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="game-ui.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Game features › Game UI and window</div><h1>Game UI and window</h1>
@@ -33,7 +33,31 @@
 <p>FlowPrint: <b>Show UI</b>, <b>Hide UI</b> and <b>Set UI Text</b> (Dialog category). BlockChart: <i>show screen element</i>, <i>hide screen element</i> and <i>set screen element … text to …</i>. Whether an element is shown is kept in saved games.</p>
 <h2 id="window">Game window</h2>
 <p>The frame of the exported game's window (play test runs inside the editor):</p>
-<table><thead><tr><th>Frame</th><th>What you get</th></tr></thead><tbody><tr><td>Standard Windows frame</td><td>The normal Windows title bar with minimise, maximise and close.</td></tr><tr><td>Coloured title bar</td><td>Windows' own buttons, on a title bar in your colours, with your title text and icon.</td></tr><tr><td>Custom title bar</td><td>No Windows frame: the game draws the whole title bar and its buttons (Windows style, narrow, or round coloured dots). Drag it to move the window.</td></tr><tr><td>Borderless</td><td>No title bar at all. Players use the pause menu to quit and <kbd>F11</kbd> for full screen.</td></tr></tbody></table>
-<p>For the coloured and custom bars you can set the title (blank uses the game's name), the colours, the height, the icon (from Project Settings) and whether the title is on the left or centred. Full screen hides the title bar. The window's size is set in Project Settings.</p>
+<table><thead><tr><th>Frame</th><th>What you get</th></tr></thead><tbody><tr><td>Standard Windows frame</td><td>A normal Windows title bar with minimise, maximise and close.</td></tr><tr><td>Coloured title bar</td><td>Windows-style buttons, on a title bar in your colours, with your title text and icon.</td></tr><tr><td>Custom title bar</td><td>The game's own title bar and buttons (Windows style, narrow, or round coloured dots).</td></tr><tr><td>Designed title bar</td><td>Your own title bar, made in the <a href="game-ui.html#window-designer">Window Designer</a>.</td></tr><tr><td>Borderless</td><td>No title bar at all. Players use the pause menu to quit and <kbd>F11</kbd> for full screen.</td></tr></tbody></table>
+<p>For the coloured and custom bars you can set the title (blank uses the game's name), the colours, the height, the icon (from Project Settings) and whether the title is on the left or centred. Full screen hides the title bar. The window's size is set in Project Settings. Every title bar is drawn by the game itself, so drag it to move the window and double-click it to maximise, and scripts can take it away and bring it back (<code>windowBorder</code>).</p>
+<h2 id="window-designer">Window Designer</h2>
+<p><b>Tools → Window Designer…</b> (or <b>Open Window Designer…</b> under <i>Designed title bar</i> in the UI Editor's Game Window page) is a small layer editor for the title bar, a bit like a paint program:</p>
+<ul>
+  <li><b>Add</b> buttons, text, pictures and boxes from the toolbar, or <b>Add a preset…</b>: Windows buttons, round coloured dots, pill buttons, icon and title, a centred title, a gold counter or a menu button.</li>
+  <li><b>Drag</b> a layer to move it and pull its <b>handles</b> to resize it (<kbd>Shift</kbd> keeps the shape). Pink <b>guides</b> snap it to the bar's edges and centre and to other layers (<kbd>Alt</kbd> or the <b>Snap</b> button turns snapping off). Arrow keys nudge by 1 pixel, <kbd>Shift</kbd>+arrows by 10.</li>
+  <li>Each layer is <b>pinned</b> to the left edge, the centre or the right edge, so it stays in place when the window is resized. Dropping a layer on the centre or an edge pins it there. <b>Window width</b> previews the bar on narrower or wider windows.</li>
+  <li><b>Layers</b>: the list on the right (top is drawn on top); 👁 hides a layer, ↑ ↓ change the order, <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicates, <kbd>Del</kbd> deletes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo and redo.</li>
+  <li><b>Properties</b>: text, font, size, bold and italic, colours (with see-through), fill, hover and pressed fills for buttons, rounded corners, border, picture and opacity. Select <i>Title bar (background)</i> for the bar's height, colour, gradient, picture and bottom line.</li>
+  <li><b>When clicked</b>: minimise, maximise / restore, close, full screen, hide the title bar, or <b>send an action</b> to your scripts (<code>on action "openMenu" { … }</code>). Layers that do nothing drag the window.</li>
+  <li>Text can show <code>{title}</code> (the window title, which <code>windowTitle</code> changes) and any game variable, like <code>{gold}</code>, kept up to date while the game runs.</li>
+  <li><b>▶ Try buttons</b> lets you hover and click them as the player will; the line under the canvas says what would happen.</li>
+</ul>
+<h2 id="window-scripts">Controlling the window from scripts</h2>
+<p>Scripts can move and change the exported game's window while it runs. In play test the editor's window stays put, and the Output pane says what the game's window would do.</p>
+<table><thead><tr><th>TypeCode</th><th>Does</th></tr></thead><tbody><tr><td><code>windowMove x, y</code></td><td>Moves the window to a place on the screen.</td></tr><tr><td><code>windowGlide x, y, seconds</code></td><td>Slides it there smoothly, and waits until it arrives.</td></tr><tr><td><code>windowShake strength, seconds</code></td><td>Shakes the whole window (for explosions and earthquakes).</td></tr><tr><td><code>windowSize width, height</code></td><td>Resizes it so the game area is that size.</td></tr><tr><td><code>windowCenter</code></td><td>Centres it on the screen.</td></tr><tr><td><code>windowBorder false</code> / <code>true</code></td><td>Borderless (no title bar) or back to the title bar; the game area keeps its size.</td></tr><tr><td><code>windowFullscreen true</code> / <code>false</code></td><td>Full screen on or off.</td></tr><tr><td><code>windowMaximize</code>, <code>windowMinimize</code>, <code>windowRestore</code></td><td>Maximise, minimise, or back to normal.</td></tr><tr><td><code>windowTitle "text"</code></td><td>The title on the title bar and the taskbar.</td></tr><tr><td><code>windowOnTop</code>, <code>windowResizable</code>, <code>windowOpacity</code></td><td>Stay above other windows, let the player resize it, see-through.</td></tr><tr><td><code>windowX()</code>, <code>windowY()</code>, <code>windowWidth()</code>, <code>windowHeight()</code>, <code>screenWidth()</code>, <code>screenHeight()</code>, <code>isFullscreen()</code></td><td>Where the window is and how big, and the screen size.</td></tr></tbody></table>
+<p>FlowPrint has the same as <b>Window</b> nodes (Window Move, Window Glide, Window State, Window Info…), and BlockChart as blocks in the <b>Window</b> category.</p>
+<pre class="code"><span class="k">on</span> <span class="e">start</span> {
+  <span class="f">windowSize</span> <span class="n">960</span>, <span class="n">540</span>
+  <span class="f">windowCenter</span>
+}
+<span class="k">on</span> <span class="e">action</span> <span class="s">&quot;flee&quot;</span> {
+  <span class="c">// run away to the top-right corner of the screen</span>
+  <span class="f">windowGlide</span> <span class="f">screenWidth</span>() - <span class="f">windowWidth</span>(), <span class="n">0</span>, <span class="n">1.5</span>
+}</pre>
 <footer class="pager"><a href="dialog.html">← Dialog</a><a href="sound.html">Sound, music and SoundFX →</a></footer></main></div>
 </body></html>

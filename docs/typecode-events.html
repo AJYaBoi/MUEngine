@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TypeCode events - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="typecode-events.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">TypeCode › TypeCode events</div><h1>TypeCode events</h1>
@@ -112,5 +112,28 @@
   <span class="f">toast</span> <span class="s">&quot;Program closed&quot;</span>
 }</pre>
 
+<h2 id="ev-acreenter">on acreEnter <span class="sig">"any"</span></h2>
+<p>Runs when the player arrives in an acre (after its transition), and for the first acre when the scene starts. Give an acre's name or &quot;col,row&quot; to only hear that one. dir is the way they came (&quot;&quot; at the start).</p><p class="muted">Names you can read inside: <code>acre</code>, <code>col</code>, <code>row</code>, <code>dir</code>, <code>from</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">acreEnter</span> <span class="s">&quot;Beach&quot;</span> {
+  <span class="f">playMusic</span> <span class="s">&quot;assets/waves.mp3&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onacreenter">On Enter Acre</a> · BlockChart: <a href="blockchart-blocks.html#block-whenacreenter">when player enters acre …</a></p>
+<h2 id="ev-acreedge">on acreEdge <span class="sig">"any"</span></h2>
+<p>Runs when the player walks into an acre edge they can't cross (acre mode &quot;script&quot;, a locked acre, or the end of the acres). Give &quot;up&quot;, &quot;down&quot;, &quot;left&quot; or &quot;right&quot; to only hear that edge. next is the acre on the other side (&quot;&quot; if none).</p><p class="muted">Names you can read inside: <code>dir</code>, <code>acre</code>, <code>col</code>, <code>row</code>, <code>next</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">acreEdge</span> <span class="s">&quot;right&quot;</span> {
+  <span class="k">if</span> <span class="f">has</span>(<span class="s">&quot;Boat&quot;</span>) &gt; <span class="n">0</span> {
+    <span class="f">acreTransition</span> <span class="s">&quot;right&quot;</span>
+  } <span class="k">else</span> {
+    <span class="f">say</span> <span class="s">&quot;The sea is too deep to cross.&quot;</span>
+  }
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onacreedge">On Acre Edge</a> · BlockChart: <a href="blockchart-blocks.html#block-whenacreedge">when player reaches the … acre edge</a></p>
+<h2 id="ev-run">on run</h2>
+<p>Script files in scripts/: runs when a Trigger object sets the file off, or scriptCall runs it. other is who set it off (the player, or the script that called it), arg is the trigger's name (or the value given to scriptCall).</p><p class="muted">Names you can read inside: <code>other</code>, <code>arg</code></p>
+<pre class="code"><span class="k">on</span> <span class="e">run</span> {
+  <span class="f">say</span> <span class="s">&quot;The floor gives way!&quot;</span>
+  <span class="f">goto</span> <span class="s">&quot;Cave&quot;</span>
+}</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-onrun">On Script Run</a> · BlockChart: <a href="blockchart-blocks.html#block-whenrun">when this script runs</a></p>
 <footer class="pager"><a href="typecode-basics.html">← TypeCode basics</a><a href="typecode-commands.html">TypeCode commands →</a></footer></main></div>
 </body></html>

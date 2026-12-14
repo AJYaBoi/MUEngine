@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlowPrint nodes - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="flowprint-nodes.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">FlowPrint › FlowPrint nodes</div><h1>FlowPrint nodes</h1>
@@ -64,6 +64,11 @@
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8323a,#b8323a99)">◆ On Destroyed</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Runs just before this object is destroyed.</p>
 <p class="ex"><b>Example:</b> On Destroyed → Give Item &quot;Gem&quot;</p>
 <p class="also">TypeCode: <a href="typecode-events.html#ev-destroy">on destroy</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-onrun">On Script Run</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8323a,#b8323a99)">◆ On Script Run</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">by<i style="color:#4fb0ff">●</i></div><div class="pin out">arg<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Script files in scripts/: runs when a Trigger object sets this file off, or Script Call runs it. by is who set it off (the player, or the caller), arg is the trigger's name.</p>
+<p class="ex"><b>Example:</b> On Script Run → Say &quot;The floor gives way!&quot; → Go To Scene</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-run">on run</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-func">Function</h3>
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8323a,#b8323a99)">◆ Function</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">arg1<i style="color:#b8b8c8">●</i></div><div class="pin out">arg2<i style="color:#b8b8c8">●</i></div><div class="pin out">arg3<i style="color:#b8b8c8">●</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">myFunction</span></div></div></div><div><p>Defines a function other nodes and objects can call with Object Call. arg1–arg3 are the values passed in; end with Return to give a value back.</p>
@@ -257,6 +262,11 @@
 <p class="ex"><b>Example:</b> On Interact → Object Call (Door, &quot;unlock&quot;)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-objectcall">objectCall</a></p>
 </div></div></div>
+<div class="entry node"><h3 id="node-scriptcall">Script Call</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Script Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>script</div><div class="pin in"><i style="color:#ff7ab6">●</i>function (blank = On Script Run)</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg1</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg2</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg3</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Like Object Call, for a script file in scripts/: runs a Function in it (up to three values; result is what it returns). Leave function blank to run the file's On Script Run event instead (arg1 becomes its arg).</p>
+<p class="ex"><b>Example:</b> On Interact → Script Call (shop, &quot;openShop&quot;)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-scriptcall">scriptCall</a></p>
+</div></div></div>
 <div class="entry node"><h3 id="node-spawn">Spawn Copy</h3>
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Spawn Copy</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>of <span class="def">Enemy</span></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>z <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">object<i style="color:#4fb0ff">●</i></div></div></div></div><div><p>Makes a copy of an object from this scene at a position. The object pin is the new copy.</p>
 <p class="ex"><b>Example:</b> Every N Seconds (3) → Spawn Copy (&quot;Coin&quot;, x ← Random Integer)</p>
@@ -406,7 +416,7 @@
 </div></div></div>
 <h2 id="cat-variables"><span class="dot" style="background:#d1702f"></span>Variables</h2>
 <div class="entry node"><h3 id="node-setvar">Set Variable</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#d1702f,#d1702f99)">Set Variable</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>value <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">score</span></div><div class="field">scope: <span class="def">object ▾</span></div></div></div><div><p>Sets a variable on this object (or a global one, shared by every script).</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#d1702f,#d1702f99)">Set Variable</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>value <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">score</span></div><div class="field">scope: <span class="def">object ▾</span></div></div></div><div><p>Sets a variable on this object (or a global one, shared by every script). For a variable from the Variables panel, the value box takes its type: a dropdown for an Enum, X/Y/Z for a Vector, a list for an Array…</p>
 <p class="ex"><b>Example:</b> On Start → Set Variable (gold, global, 0)</p>
 <p class="also">TypeCode: <a href="typecode-basics.html#variables">var / global</a></p>
 </div></div></div>
@@ -419,6 +429,112 @@
 <div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#d1702f,#d1702f99)">Get Variable</div><div class="fpb"><div></div><div><div class="pin out">value<i style="color:#b8b8c8">●</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">score</span></div></div></div><div><p>Reads a variable (this object's, or a global one).</p>
 <p class="ex"><b>Example:</b> Set HUD Text (← Join Text &quot;Gold: &quot;, Get Variable gold)</p>
 <p class="also">TypeCode: <a href="typecode-basics.html#variables">variables</a></p>
+</div></div></div>
+<h2 id="cat-arrays-maps"><span class="dot" style="background:#b8860b"></span>Arrays &amp; Maps</h2>
+<div class="entry node"><h3 id="node-arradd">Add</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Add</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">index<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Adds an item to the end of an Array variable (Unreal: Add). Pick the array; the item box takes its type. index is the new item's position.</p>
+<p class="ex"><b>Example:</b> On Interact → Add (bag, &quot;Rope&quot;)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arraddunique">Add Unique</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Add Unique</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">index (0 = was there)<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Adds an item only if the array doesn't have it yet (Add Unique). index is 0 if it was already there.</p>
+<p class="ex"><b>Example:</b> On Scene Start → Add Unique (visited, scene)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrinsert">Insert</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Insert</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div><div class="pin in"><i style="color:#7ed957">●</i>index <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Puts an item at a position (1 is the first), moving the rest along.</p>
+<p class="ex"><b>Example:</b> Insert (queue, &quot;Boss&quot;, 1)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrremoveindex">Remove Index</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Remove Index</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>index <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">removed item<i style="color:#b8b8c8">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Removes the item at a position and gives it back.</p>
+<p class="ex"><b>Example:</b> Remove Index (queue, 1) → Say (removed item)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrremoveitem">Remove Item</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Remove Item</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">removed<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Removes every copy of an item. removed is true if there was one.</p>
+<p class="ex"><b>Example:</b> Remove Item (bag, &quot;Rope&quot;)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrsetelem">Set Array Elem</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Set Array Elem</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>index <span class="def">1</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Changes the item at a position, growing the array if needed (Set Array Elem).</p>
+<p class="ex"><b>Example:</b> Set Array Elem (slots, 3, &quot;Sword&quot;)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrclear">Clear</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Clear</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Empties an Array, Set or Map variable.</p>
+<p class="ex"><b>Example:</b> On Game Loaded → Clear (bag)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrshuffle">Shuffle</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Shuffle</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Puts the array's items in a random order.</p>
+<p class="ex"><b>Example:</b> On Start → Shuffle (deck)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrget">Get (a copy)</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Get (a copy)</div><div class="fpb"><div><div class="pin in"><i style="color:#7ed957">●</i>index <span class="def">1</span></div></div><div><div class="pin out">item<i style="color:#b8b8c8">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>The item at a position (1 is the first); nothing if there is none.</p>
+<p class="ex"><b>Example:</b> Get (path, 2) → Move To</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrlength">Length</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Length</div><div class="fpb"><div></div><div><div class="pin out">length<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>How many items an array has (or keys a map has).</p>
+<p class="ex"><b>Example:</b> Branch (Length (bag) &gt; 5)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrlastindex">Last Index</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Last Index</div><div class="fpb"><div></div><div><div class="pin out">index<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>The position of the last item.</p>
+<p class="ex"><b>Example:</b> Get (path, Last Index (path))</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrcontains">Contains Item</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Contains Item</div><div class="fpb"><div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out">result<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>True if the array holds the item.</p>
+<p class="ex"><b>Example:</b> Branch (Contains Item (bag, &quot;Key&quot;)) → Open Door</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrfind">Find Item</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Find Item</div><div class="fpb"><div><div class="pin in"><i style="color:#b8b8c8">●</i>item</div></div><div><div class="pin out">index (0 = not found)<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>Where an item is in the array (0 if it isn't there).</p>
+<p class="ex"><b>Example:</b> Find Item (bag, &quot;Key&quot;)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrvalidindex">Is Valid Index</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Is Valid Index</div><div class="fpb"><div><div class="pin in"><i style="color:#7ed957">●</i>index <span class="def">1</span></div></div><div><div class="pin out">result<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>True if there is an item at that position.</p>
+<p class="ex"><b>Example:</b> Branch (Is Valid Index (path, step))</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-arrrandom">Random Array Item</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Random Array Item</div><div class="fpb"><div></div><div><div class="pin out">item<i style="color:#b8b8c8">●</i></div></div></div><div class="fpf"><div class="field">array: <span class="def"></span></div></div></div><div><p>A random item of the array (or value of a map).</p>
+<p class="ex"><b>Example:</b> Say (Random Array Item (greetings))</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapadd">Map Add</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Add</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>key</div><div class="pin in"><i style="color:#b8b8c8">●</i>value</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>Sets the value for a key, adding the key if it is new (Map Add). The key and value boxes take the map's types.</p>
+<p class="ex"><b>Example:</b> Map Add (prices, &quot;Potion&quot;, 5)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapremove">Map Remove</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Remove</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>key</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">removed<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>Removes a key and its value. removed is true if it was there.</p>
+<p class="ex"><b>Example:</b> Map Remove (prices, &quot;Potion&quot;)</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapfind">Map Find</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Find</div><div class="fpb"><div><div class="pin in"><i style="color:#ff7ab6">●</i>key</div></div><div><div class="pin out">value<i style="color:#b8b8c8">●</i></div><div class="pin out">found<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>The value for a key (Map Find). found is false if the key isn't there.</p>
+<p class="ex"><b>Example:</b> Map Find (prices, item) → Take Gold</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapcontains">Map Contains</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Contains</div><div class="fpb"><div><div class="pin in"><i style="color:#ff7ab6">●</i>key</div></div><div><div class="pin out">result<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>True if the map has the key.</p>
+<p class="ex"><b>Example:</b> Branch (Map Contains (prices, item))</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapkeys">Map Keys</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Keys</div><div class="fpb"><div></div><div><div class="pin out">keys<i style="color:#ffcf4f">●</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>Every key of the map, as an array.</p>
+<p class="ex"><b>Example:</b> For Each (Map Keys (prices)) → Print to Console</p>
+
+</div></div></div>
+<div class="entry node"><h3 id="node-mapvalues">Map Values</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b8860b,#b8860b99)">Map Values</div><div class="fpb"><div></div><div><div class="pin out">values<i style="color:#ffcf4f">●</i></div></div></div><div class="fpf"><div class="field">map: <span class="def"></span></div></div></div><div><p>Every value of the map, as an array.</p>
+<p class="ex"><b>Example:</b> For Each (Map Values (prices))</p>
+
 </div></div></div>
 <h2 id="cat-inventory"><span class="dot" style="background:#2f9b8a"></span>Inventory</h2>
 <div class="entry node"><h3 id="node-give">Give Item</h3>
@@ -529,6 +645,46 @@
 <p class="ex"><b>Example:</b> On Start → Camera Zoom (2)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p>
 </div></div></div>
+<div class="entry node"><h3 id="node-camerashake">Camera Shake</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Camera Shake</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>strength <span class="def">8</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0.4</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Shakes the camera, fading out over the seconds given (strength in pixels; in 3D, metres).</p>
+<p class="ex"><b>Example:</b> On Collide (Enemy) → Camera Shake (8, 0.4)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-camerareset">Reset Camera</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Reset Camera</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Puts the camera back to the Game Camera Properties (follow, zoom, angle).</p>
+<p class="ex"><b>Example:</b> On Action &quot;cutsceneEnd&quot; → Reset Camera</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-camera">camera</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-onacreenter">On Enter Acre</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">◆ On Enter Acre</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">acre<i style="color:#ff7ab6">●</i></div><div class="pin out">col<i style="color:#7ed957">●</i></div><div class="pin out">row<i style="color:#7ed957">●</i></div><div class="pin out">dir<i style="color:#ff7ab6">●</i></div></div></div><div class="fpf"><div class="field">acre name or col,row (blank = any): <span class="def"></span></div></div></div><div><p>Runs when the player arrives in an acre (after the transition), and for the first acre when the scene starts. Give an acre name or col,row to hear only that one.</p>
+<p class="ex"><b>Example:</b> On Enter Acre (Beach) → Play Music</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-acreenter">on acreEnter</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-onacreedge">On Acre Edge</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">◆ On Acre Edge</div><div class="fpb"><div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">dir<i style="color:#ff7ab6">●</i></div><div class="pin out">acre<i style="color:#ff7ab6">●</i></div><div class="pin out">next<i style="color:#ff7ab6">●</i></div></div></div><div class="fpf"><div class="field">up, down, left, right (blank = any): <span class="def"></span></div></div></div><div><p>Runs when the player walks into an acre edge they can't cross (mode &quot;script&quot;, a locked acre, or the end of the acres). next is the acre on the other side.</p>
+<p class="ex"><b>Example:</b> On Acre Edge (right) → Branch (has Boat) → Acre Transition (right)</p>
+<p class="also">TypeCode: <a href="typecode-events.html#ev-acreedge">on acreEdge</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-acretransition">Acre Transition</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Acre Transition</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>direction, acre name or column <span class="def">right</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>row (with a column)</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Moves the player into another acre with the acre transition: a direction, an acre name, or a column (and row). Works on locked edges too. Waits until it has finished.</p>
+<p class="ex"><b>Example:</b> On Acre Edge → Acre Transition (dir)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acretransition">acreTransition</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-acremode">Set Acre Mode</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Set Acre Mode</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>auto, script or free <span class="def">script</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>How acres change: auto (walk off the edge), script (only Acre Transition moves on) or free (no edges).</p>
+<p class="ex"><b>Example:</b> On Start → Set Acre Mode (script)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acremode">acreMode</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-acrelock">Lock Acre</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Lock Acre</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>name or col,row</div><div class="pin in"><i style="color:#e05252">●</i>locked <span class="def">true</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Locks or unlocks an acre (by name or col,row). The player can't walk into a locked acre.</p>
+<p class="ex"><b>Example:</b> On Action &quot;bridgeFixed&quot; → Lock Acre (Island, false)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acrelock">acreLock</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-currentacre">Current Acre</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#5d6a85,#5d6a8599)">Current Acre</div><div class="fpb"><div></div><div><div class="pin out">acre<i style="color:#ff7ab6">●</i></div><div class="pin out">col<i style="color:#7ed957">●</i></div><div class="pin out">row<i style="color:#7ed957">●</i></div><div class="pin out">locked<i style="color:#e05252">●</i></div></div></div></div><div><p>The acre the player is in: its name, column, row and whether it is locked.</p>
+<p class="ex"><b>Example:</b> Current Acre (acre) → Say</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-acre">acre</a></p>
+</div></div></div>
 <h2 id="cat-sound"><span class="dot" style="background:#a04fbf"></span>Sound</h2>
 <div class="entry node"><h3 id="node-beep">Beep</h3>
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#a04fbf,#a04fbf99)">Beep</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>frequency <span class="def">440</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0.1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Plays a simple beep (handy for testing).</p>
@@ -549,6 +705,72 @@
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#a04fbf,#a04fbf99)">Stop Music</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Stops the music.</p>
 <p class="ex"><b>Example:</b> On Action &quot;quiet&quot; → Stop Music</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-stopmusic">stopMusic</a></p>
+</div></div></div>
+<h2 id="cat-window"><span class="dot" style="background:#3b4a63"></span>Window</h2>
+<div class="entry node"><h3 id="node-windowmove">Window Move</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Move</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">100</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">80</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Moves the game window to a place on the screen (exported game).</p>
+<p class="ex"><b>Example:</b> On Start → Window Move (100, 80)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowmove">windowMove</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowglide">Window Glide</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Glide</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Slides the game window to a place on the screen and waits until it arrives.</p>
+<p class="ex"><b>Example:</b> On Action &quot;flee&quot; → Window Glide (0, 0, 2)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowglide">windowGlide</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowshake">Window Shake</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Shake</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>strength <span class="def">10</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0.4</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Shakes the whole game window, then puts it back.</p>
+<p class="ex"><b>Example:</b> On Collide (Boulder) → Window Shake (20, 0.5)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowshake">windowShake</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowsize">Window Size</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Size</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>width <span class="def">960</span></div><div class="pin in"><i style="color:#7ed957">●</i>height <span class="def">540</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Resizes the window so the game area is this size.</p>
+<p class="ex"><b>Example:</b> On Start → Window Size (960, 540)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowsize">windowSize</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowcenter">Window Center</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Center</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Centres the window on the screen.</p>
+<p class="ex"><b>Example:</b> On Start → Window Center</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowcenter">windowCenter</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowfullscreen">Window Fullscreen</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Fullscreen</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#e05252">●</i>on <span class="def">true</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Full screen on or off.</p>
+<p class="ex"><b>Example:</b> On Key F → Window Fullscreen (true)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowfullscreen">windowFullscreen</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowborder">Window Border</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Border</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#e05252">●</i>on <span class="def">false</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Shows or hides the title bar and border (borderless).</p>
+<p class="ex"><b>Example:</b> On Start → Window Border (false)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowborder">windowBorder</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowstate">Window State</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window State</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">state: <span class="def">maximize ▾</span></div></div></div><div><p>Maximises, minimises or restores the window.</p>
+<p class="ex"><b>Example:</b> On Action &quot;boss&quot; → Window State (maximize)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowmaximize">windowMaximize</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowtitle">Window Title</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Title</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">My Game</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Changes the window's title.</p>
+<p class="ex"><b>Example:</b> On Scene Start → Window Title (&quot;The Cave&quot;)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowtitle">windowTitle</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowontop">Window On Top</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window On Top</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#e05252">●</i>on <span class="def">true</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Keeps the window above other windows.</p>
+<p class="ex"><b>Example:</b> On Start → Window On Top (true)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowontop">windowOnTop</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowresizable">Window Resizable</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Resizable</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#e05252">●</i>on <span class="def">false</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Lets the player resize the window or not.</p>
+<p class="ex"><b>Example:</b> On Start → Window Resizable (false)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowresizable">windowResizable</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowopacity">Window Opacity</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Opacity</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>amount <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>How see-through the window is (1 solid, 0.1 nearly clear).</p>
+<p class="ex"><b>Example:</b> On Start → Window Opacity (0.8)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowopacity">windowOpacity</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windowinfo">Window Info</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Info</div><div class="fpb"><div></div><div><div class="pin out">x<i style="color:#7ed957">●</i></div><div class="pin out">y<i style="color:#7ed957">●</i></div><div class="pin out">width<i style="color:#7ed957">●</i></div><div class="pin out">height<i style="color:#7ed957">●</i></div><div class="pin out">screenWidth<i style="color:#7ed957">●</i></div><div class="pin out">screenHeight<i style="color:#7ed957">●</i></div><div class="pin out">fullscreen<i style="color:#e05252">●</i></div></div></div></div><div><p>Where the window is and how big, and the screen size.</p>
+<p class="ex"><b>Example:</b> Window Move (← Screen Width − Window Width, 0)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowx">windowX</a></p>
 </div></div></div>
 <footer class="pager"><a href="flowprint-basics.html">← FlowPrint basics</a><a href="blockchart-basics.html">BlockChart basics →</a></footer></main></div>
 </body></html>

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scenes and objects - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="scenes-objects.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Building your world › Scenes and objects</div><h1>Scenes and objects</h1>
 
 <h2 id="objects">Objects</h2>
-<p>Everything in a game is an object: the player, NPCs, walls, coins, doors, text. Add one from the <b>Insert</b> menu or the <b>+</b> toolbar button. In 2D you get rectangles, circles and text; in 3D boxes, spheres, cylinders, cones, capsules, planes and billboards (flat pictures that always face the camera).</p>
+<p>Everything in a game is an object: the player, NPCs, walls, coins, doors, text. Add one from the <b>Insert</b> menu or the <b>+</b> toolbar button. In 2D you get rectangles, circles and text; in 3D boxes, spheres, cylinders, cones, capsules, planes and billboards (flat pictures that always face the camera). <b>Insert → Trigger</b> adds a hidden area that runs a script file when the player steps on it or interacts with it (see <a href="scripts.html#triggers">Trigger objects</a>).</p>
 <ul>
   <li><b>Move</b>: drag it (2D), or use the gizmo (3D: <kbd>W</kbd> move, <kbd>E</kbd> rotate, <kbd>R</kbd> scale).</li>
   <li><b>Resize</b>: drag the corner handle (2D), or type a size in Properties.</li>
@@ -18,8 +18,39 @@
 </ul>
 <h2 id="player">The player and NPCs</h2>
 <p><b>Insert → Player</b> adds an object with a <i>topdown</i> (2D) or <i>walk3d</i> (3D) controller, so it moves with the keyboard. <b>Insert → Talking NPC</b> adds a character with a hello script. The first object with a player controller is <code>player</code> in scripts. More in <a href="movement.html">Movement and collision</a>.</p>
+<h2 id="defined">Defined objects (the same player or NPC in every scene)</h2>
+<p>Define a player, NPC or any object once, then place it in as many scenes as you like. Its settings (sprite, animations, speed, controller, portrait, sounds…) are shared: change any copy, or the definition itself, and every copy changes. Each copy keeps its own position. New RPG projects start with their Player already defined.</p>
+<p><b>Scripts belong to the scene.</b> Normally each placed copy has its own script, which only exists in its scene: the Elder can say something different in the village and in the cave. The definition's script is just what a newly placed copy starts with. To share one script between every copy instead, tick <b>Define with scripts</b> when you define it, or later on the definition in the Properties pane (turning it on gives every copy the definition's script). The Properties banner says which kind a copy has.</p>
+<ul>
+  <li><b>From an object you already have</b>: right-click it in the Project Explorer (or use <b>Define</b> under Properties) → <b>Define as Player…</b>, <b>Define as NPC…</b> or <b>Define as Object…</b>. If other scenes have objects with the same name, the editor offers to make them copies too.</li>
+  <li><b>From scratch</b>: <b>Insert → Define New Object…</b>, choose Player, NPC or a shape, name it, and tick <i>Place it in this scene now</i> if you want one straight away.</li>
+  <li><b>Pick and place</b>: <b>Insert → Defined Object…</b> () opens a window listing every defined object (search it, or filter Players / NPCs / Objects). Select one to see its portrait, details and every animation playing side by side; <b>Place in Scene</b> (or double-click, or ) puts a copy in the current scene, and <b>Edit…</b> selects it for editing.</li>
+  <li><b>Place it directly</b>: <b>Insert → <i>name</i> (defined …)</b>, the <b>+</b> toolbar button, or right-click it under <b>Defined Objects</b> → <b>Place in This Scene</b>. A scene has one player: placing the defined player where another player already is offers to put it in that player's place.</li>
+  <li><b>Edit it</b>: select it under <b>Defined Objects</b> and use the Properties pane, Script, Animations and SoundFX as for any object, or edit any placed copy. A banner at the top of Properties says what is shared.</li>
+  <li><b>Redefine</b>: right-click any object (or the <b>Redefine</b> button in Properties) → <b>Redefine…</b> opens the defined-object window in <b>REDEFINING MODE</b>, with red and black bars in the window and the menu bar. Pick the definition to overwrite: it takes the selected object's settings, every copy in every scene changes to match (each keeps its position), and the object becomes a copy of it, renamed to the definition's name so scripts still find it. Tick <i>Define with scripts</i> to give every copy the object's script too; otherwise each copy keeps its own. Ctrl+Z undoes it.</li>
+  <li><b>Unlink</b> a copy (right-click → <b>Unlink from Definition</b>) to make it an ordinary object again. <b>Delete Definition</b> leaves its copies in their scenes as ordinary objects.</li>
+</ul>
+<p>Only the settings are shared, not what happens while playing: each scene starts its copy fresh, so keep things like health and gold in global variables (the <a href="scenes-objects.html#global">global script</a>) to carry them between scenes.</p>
 <h2 id="global">The global script</h2>
 <p><b>Game (global script)</b> at the top of the Project Explorer is a script that belongs to the whole game, not one object. It starts first and keeps running when the scene changes, so use it for music, the HUD, global variables and anything that should happen in every scene (<code>on sceneStart</code>). Functions defined in it can be called from any script by name.</p>
+<h2 id="scene-script">Scene scripts</h2>
+<p>Every scene also has its own <b>Scene script</b>, listed first under the current scene in the Project Explorer (or right-click the scene → <b>Edit Scene Script</b>). It works like the global script, but only while its scene is on: it starts fresh each time the scene loads and stops when the game goes to another scene. Use it for things that belong to that place: its music and weather, a cutscene when you arrive, timers, puzzles, doors and boss fights.</p>
+<ul>
+  <li>Its <code>on start</code> runs when the scene loads, after the global script's <code>on sceneStart</code> and before the objects' <code>on start</code>.</li>
+  <li><code>on key</code>, <code>on every</code>, <code>on action</code>, <code>on update</code> and <code>on tile</code> work in it too, only while the scene is on.</li>
+  <li>Functions written in it can be called by every object in that scene.</li>
+  <li>Its variables start over each time the scene loads (and are kept in saves). Use <code>global</code> variables for anything that must last between scenes.</li>
+</ul>
+<pre class="code"><span class="c">// Scene script of &quot;Cave&quot;</span>
+<span class="k">var</span> drips = <span class="n">0</span>
+<span class="k">on</span> <span class="e">start</span> {
+  <span class="f">playMusic</span> <span class="s">&quot;assets/cave.mp3&quot;</span>, <span class="n">0.5</span>
+  <span class="f">say</span> <span class="s">&quot;It's dark in here...&quot;</span>
+}
+<span class="k">on</span> <span class="e">every</span> <span class="n">4</span> {
+  drips += <span class="n">1</span>
+  <span class="f">playSound</span> <span class="s">&quot;assets/drip.wav&quot;</span>, <span class="n">0.3</span>
+}</pre>
 <h2 id="scenes">Scenes</h2>
 <p>A scene is one map or screen: a town, a dungeon, a title screen. Use the scene list on the toolbar to switch, <b>Insert → New Scene</b> to add one, and <b>Game → Set as Start Scene</b> to choose where the game begins. <b>Scene Properties</b> sets its background music.</p>
 <p>Change scene from a script with <code>goto "Town"</code>. Objects belong to their scene; the global script and global variables carry over.</p>

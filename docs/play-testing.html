@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play testing and the Output pane - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="play-testing.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Scripting › Play testing and the Output pane</div><h1>Play testing and the Output pane</h1>
 
 <h2 id="play">Play testing</h2>
 <p><kbd>F5</kbd> plays the <b>current scene</b> right inside the editor; the orange and black PLAY TEST stripe shows in the menu bar. <kbd>Shift</kbd>+<kbd>F5</kbd>, <kbd>Shift</kbd>+<kbd>Esc</kbd> or switching tab stops it. Your project is saved first, and changes made while playing are not kept.</p>
+<h2 id="game-window">Play in Game Window</h2>
+<p>The <b>▾</b> next to Play (or <b>Game → Play in Game Window</b>, <kbd>Ctrl</kbd>+<kbd>F5</kbd>) runs the current scene in its <b>own window</b>, exactly like the exported .exe, without exporting: the title bar from the UI Editor or the <a href="game-ui.html#window-designer">Window Designer</a>, the <a href="game-ui.html#window-scripts">window commands</a> (windowMove, windowGlide, windowBorder, windowFullscreen…), <kbd>F11</kbd>, the pause menu and saving. Use it to test anything about the game window; play in the editor only says what the window would do.</p>
+<ul>
+  <li>Everything the game logs, errors included, appears in the editor's Output pane.</li>
+  <li><kbd>Shift</kbd>+<kbd>F5</kbd> (or Stop) closes the game window; closing it yourself or <code>quit</code> also ends the test.</li>
+  <li>The editor stays open while it runs, but Play waits until the game window is closed. Changes you make while it runs are used the next time you play.</li>
+  <li>Saves go where the exported game keeps them (<code>%APPDATA%<i>game name</i></code>).</li>
+</ul>
 <h2 id="output">Output pane</h2>
 <p>Runtime errors are printed in red with the object's name and line, like <code>[Elder] Line 4: Unknown name "golld"</code>. Use <code>log</code> to print your own messages:</p>
 <pre class="code"><span class="k">on</span> <span class="e">update</span> {

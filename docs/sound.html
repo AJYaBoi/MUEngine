@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sound, music and SoundFX - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="sound.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Game features › Sound, music and SoundFX</div><h1>Sound, music and SoundFX</h1>
@@ -20,5 +20,14 @@
 <table><thead><tr><th>Sound</th><th>Plays when</th></tr></thead><tbody><tr><td>Footsteps</td><td>The player walks (once per tile).</td></tr><tr><td>Bump</td><td>The player walks into a wall.</td></tr><tr><td>Jump</td><td>The player jumps.</td></tr><tr><td>Dialog opens</td><td>A card appears.</td></tr><tr><td>Typing voice</td><td>Letters are typed (every few letters, with a little pitch change if you like).</td></tr><tr><td>Next line</td><td>The player moves on.</td></tr><tr><td>Dialog closes</td><td>The card goes away.</td></tr><tr><td>Choice cursor</td><td>The choice selection moves.</td></tr><tr><td>Choice picked</td><td>A choice is made.</td></tr></tbody></table>
 <p>Each object also has a <b>SoundFX</b> button (next to Script and Animations) for its own footsteps, bump, jump and <b>dialog voice</b>, the typing sound used when it is the speaker. <i>Game default</i> uses the game's sound. NPCs only make footstep and bump sounds if you choose one for them.</p>
 <p>Every slot can use one of your files or a <b>built-in</b> sound (blips, steps, bump, cursor, select…), so games make sounds even with no audio files. ▶ plays a preview.</p>
+<h2 id="variations">Several sounds for one thing</h2>
+<p>Click <b>+</b> next to any sound to add a variation: another sound for the same thing, such as three different grass steps. Each time it plays, one is picked <b>at random</b> (never the same one twice in a row) or <b>in order</b>. <b>Vary pitch</b> also changes the pitch a little each time (slightly, more or a lot), so even one sound doesn't repeat exactly. Remove a variation with ✕. ▶ on the first line picks one the same way the game does; ▶ on a variation plays that one.</p>
+<h2 id="tile-footsteps">Footsteps by tile</h2>
+<p>Give tiles their own footsteps so walking on grass, wood or stone sounds different. Set them in <b>Game Sound Effects → Footsteps by tile</b>, or in the <b>Tileset Editor</b>'s <b>Footsteps</b> column. Each tile's footsteps can have variations too.</p>
+<ul>
+  <li>With grid movement the sound is chosen by the tile being stepped onto; with free movement, by the tile under the walker's feet, once per tile walked.</li>
+  <li>Tiles left on <i>(normal footsteps)</i> use the usual Footsteps sound (the game's, or the object's own).</li>
+  <li>The player always uses tile footsteps. NPCs use them only if they have their own footsteps (so wandering villagers stay quiet unless you want them heard). An object whose footsteps are set to <i>(none)</i> makes no footsteps anywhere.</li>
+</ul>
 <footer class="pager"><a href="game-ui.html">← Game UI and window</a><a href="items-saves.html">Inventory, variables and saves →</a></footer></main></div>
 </body></html>

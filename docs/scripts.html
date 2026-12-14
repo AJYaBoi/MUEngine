@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scripts, tabs and script files - MUEngine Documentation</title>
-<link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
 <body data-page="scripts.html">
-<header class="top"><a class="brand" href="index.html"><span class="logo">MU</span> MUEngine <small>Documentation</small></a>
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
 <div class="layout"><nav id="side" aria-label="Contents"></nav>
 <main><div class="crumbs">Scripting › Scripts, tabs and script files</div><h1>Scripts, tabs and script files</h1>
@@ -19,7 +19,30 @@
   <li>Choose a file in <b>Script file</b> to make an object use it.</li>
   <li>Double-click the file to edit it. It is saved to disk and every object using it changes.</li>
 </ul>
+<h2 id="triggers">Trigger objects</h2>
+<p><b>Insert → Trigger</b> adds a Trigger: an area that runs a script file from <code>scripts/</code> when the player sets it off. In the editor it is a yellow square with <b>TRIGGER</b> in the middle that slowly flashes yellow and white (a box in 3D); in the game it can't be seen and nothing bumps into it. Size it to cover a doorway, a corridor or a whole room.</p>
+<ul>
+  <li><b>Activated by</b>: <i>Stepping on it</i> (the player's centre walks into it; it can fire again after the player leaves), <i>Interacting with it (E)</i> (facing it or standing on it, like talking to an NPC), or <i>Either one</i>.</li>
+  <li><b>Script</b>: the script file to run. <b>New…</b> makes one with an <code>on run</code> event ready to fill in; <b>Edit</b> opens it.</li>
+  <li><b>Function</b> (optional): run one function of the file instead of its <code>on run</code> event. The box suggests the file's functions.</li>
+  <li><b>Only once</b>: it only ever runs the first time.</li>
+</ul>
+<p>A script file run this way works like its own little script: <code>self</code> is the script (not an object), <code>other</code> is the player who set it off and <code>arg</code> is the trigger's name. Its <code>var</code>s keep their values between runs, for the whole game, and are saved with the game. In FlowPrint the event is <b>On Script Run</b>; in BlockChart <b>when this script runs</b>.</p>
+<pre class="code"><span class="c">// scripts/secret.tcs</span>
+<span class="k">var</span> found = <span class="k">false</span>
+<span class="k">on</span> <span class="e">run</span> {
+  <span class="k">if</span> <span class="k">not</span> found {
+    found = <span class="k">true</span>
+    <span class="f">say</span> <span class="s">&quot;You found a secret passage!&quot;</span>
+    <span class="f">give</span> <span class="s">&quot;Old Key&quot;</span>
+  }
+}</pre>
+<h2 id="script-call">Script Call</h2>
+<p><b>Script Call</b> is Object Call for script files: <code>scriptCall "shop", "price", "Potion"</code> runs the function <code>price</code> in <code>scripts/shop.tcs</code> and gives back what it returns. With no function name (or <code>""</code>) it runs the file's <code>on run</code> event; the next value becomes its <code>arg</code>. <code>"shop"</code>, <code>"shop.tcs"</code> and <code>"scripts/shop.tcs"</code> all work, and so does a sub-folder (<code>"quests/intro"</code>). FlowPrint has a <b>Script Call</b> node (script, function, three values, result), and BlockChart has <b>run script []</b> and <b>run [] in script []</b> blocks. <a href="compile-check.html">Compile and Check</a> reports script files and functions that don't exist.</p>
+<pre class="code"><span class="c">// A shop kept in one script file, used by any object or scene</span>
+<span class="k">var</span> price = <span class="f">scriptCall</span>(<span class="s">&quot;shop&quot;</span>, <span class="s">&quot;price&quot;</span>, <span class="s">&quot;Potion&quot;</span>)
+<span class="f">scriptCall</span> <span class="s">&quot;cutscenes/intro&quot;</span>          <span class="c">// runs its on run event</span></pre>
 <h2 id="self">self, other, player and game</h2>
 <table><thead><tr><th>Name</th><th>Means</th></tr></thead><tbody><tr><td><code>self</code></td><td>The object running this script.</td></tr><tr><td><code>other</code></td><td>The other object in an event: what you collided with, who talked to you, who sent the action.</td></tr><tr><td><code>player</code></td><td>The player (the first object with a player controller).</td></tr><tr><td><code>game</code></td><td>The global object. As a parameter target it means the game settings.</td></tr></tbody></table>
-<footer class="pager"><a href="schemes.html">← Choosing a coding scheme</a><a href="compile-check.html">Compile and Check →</a></footer></main></div>
+<footer class="pager"><a href="schemes.html">← Choosing a coding scheme</a><a href="variables.html">Variables panel and variable types →</a></footer></main></div>
 </body></html>

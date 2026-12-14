@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game camera and acres - MUEngine Documentation</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="camera-acres.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Building your world › Game camera and acres</div><h1>Game camera and acres</h1>
+
+<h2 id="camera">Game Camera Properties</h2>
+<p><b>Game → Game Camera Properties</b> (also on the Scene tab of Properties, and in Scene Properties → Camera) sets how the game's camera behaves. The first tab is for every scene; the second gives the current scene <b>its own settings</b> instead, like a fixed camera in a shop or a closer zoom inside houses.</p>
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Camera follows</td><td>The player, nothing (a fixed position you type in), or nothing (it stays where it is until a script moves it).</td></tr><tr><td>Smoothing</td><td>Seconds the camera takes to catch up half the way. 0 = glued to the player.</td></tr><tr><td>Offset (2D)</td><td>Moves the view off the player.</td></tr><tr><td>Dead zone (2D)</td><td>A box in the middle of the screen the player can walk around in before the camera moves.</td></tr><tr><td>Look ahead (2D)</td><td>Shows more of the way the player is facing.</td></tr><tr><td>Distance, height, look at height, field of view, start angle (3D)</td><td>Where the follow camera sits and how wide it sees.</td></tr><tr><td>Zoom and mouse wheel</td><td>The starting zoom, and whether (and how far) players can zoom with the wheel.</td></tr><tr><td>Mouse turning (3D)</td><td>Whether dragging turns the camera around the player.</td></tr><tr><td>Keep inside (2D)</td><td><i>The scene</i> stops the camera at the edges of the map instead of showing empty space.</td></tr><tr><td>Pixel snap (2D)</td><td>Rounds the camera to whole pixels, for crisp pixel art.</td></tr><tr><td>Camera shake</td><td>Whether <code>camera "shake"</code> does anything (turn it off for players who don't like it).</td></tr></tbody></table>
+<p>Scripts change the camera while the game runs:</p>
+<pre class="code"><span class="f">camera</span> <span class="s">&quot;follow&quot;</span>, Boss          <span class="c">// follow another object</span>
+<span class="f">camera</span> <span class="s">&quot;zoom&quot;</span>, <span class="n">2</span>
+<span class="f">camera</span> <span class="s">&quot;shake&quot;</span>, <span class="n">8</span>, <span class="n">0.4</span>         <span class="c">// strength, seconds</span>
+<span class="f">camera</span> <span class="s">&quot;reset&quot;</span>                 <span class="c">// back to the Game Camera settings</span>
+<span class="f">camera</span> <span class="n">320</span>, <span class="n">240</span>                <span class="c">// hold still here</span></pre>
+<h2 id="acres">Acres</h2>
+<p>Acres are optional. In <b>Scene Properties → Acres</b>, tick <b>Split this scene into acres</b> and the scene is cut into equal areas, like screens. The camera stays inside the acre the player is in, and walking into the next one plays a transition, like the rooms of a classic adventure game. The editor draws the acres as dashed yellow boxes with their names.</p>
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody><tr><td>Acre size</td><td>Width × height in tiles. One screen (window size ÷ tile size) gives one-screen rooms; bigger acres scroll inside.</td></tr><tr><td>First acre starts at</td><td>Where the top-left corner of acre 0,0 is.</td></tr><tr><td>Number of acres</td><td>How many across and down (0 = no limit). The player can't walk past the last one.</td></tr><tr><td>Moving between acres</td><td><i>Automatic</i>: walking off the edge moves on (except into locked acres). <i>Only when a script says so</i>: edges stop the player and only <code>acreTransition</code> moves on. <i>Free</i>: no edges or transitions; the camera follows normally and <code>on acreEnter</code> still runs.</td></tr><tr><td>Transition</td><td><i>Slide</i> (the camera scrolls across), <i>Fade</i> (out and in, in any colour) or <i>Cut</i>, how long it takes, and whether the game pauses meanwhile. In 3D, Slide fades.</td></tr><tr><td>Camera inside an acre</td><td>Stay on the middle of the acre, or follow the player without leaving it (for acres bigger than the screen).</td></tr><tr><td>Acre names and locks</td><td>Click an acre on the little map to name it or lock it. The player can't walk into a locked acre until a script unlocks it or moves them there.</td></tr></tbody></table>
+<h3>Only when a script says so</h3>
+<p>An acre edge can open only when your script allows it, like a loading area. When the player walks into an edge they can't cross, <code>on acreEdge</code> runs; <code>acreTransition</code> takes them through (even into a locked acre):</p>
+<pre class="code"><span class="k">on</span> <span class="e">acreEdge</span> <span class="s">&quot;right&quot;</span> {
+  <span class="k">if</span> <span class="f">has</span>(<span class="s">&quot;Boat&quot;</span>) &gt; <span class="n">0</span> {
+    <span class="f">acreTransition</span> <span class="s">&quot;right&quot;</span>
+  } <span class="k">else</span> {
+    <span class="f">say</span> <span class="s">&quot;The sea is too deep to cross.&quot;</span>
+  }
+}
+
+<span class="k">on</span> <span class="e">acreEnter</span> <span class="s">&quot;Beach&quot;</span> {
+  <span class="f">playMusic</span> <span class="s">&quot;assets/waves.mp3&quot;</span>
+}</pre>
+<p>A <a href="scripts.html#triggers">Trigger</a> at a doorway with <code>acreTransition "Cave"</code> in its script makes a loading area. FlowPrint has <b>On Enter Acre</b>, <b>On Acre Edge</b>, <b>Acre Transition</b>, <b>Set Acre Mode</b>, <b>Lock Acre</b> and <b>Current Acre</b> nodes; BlockChart has the matching blocks in <b>World</b>.</p>
+<table><thead><tr><th>TypeCode</th><th>Does</th></tr></thead><tbody><tr><td><code>acreTransition "right"</code></td><td>Crosses that edge into the next acre, with the transition. Waits until it has finished.</td></tr><tr><td><code>acreTransition "Cave"</code> · <code>acreTransition 2, 1</code></td><td>Goes to an acre by name, or by column and row (the player keeps the same spot in it).</td></tr><tr><td><code>acreMode "script"</code></td><td>Changes how acres change: "auto", "script" or "free".</td></tr><tr><td><code>acreLock "Cave", false</code></td><td>Locks (true) or unlocks an acre, by name or "col,row".</td></tr><tr><td><code>acre()</code> · <code>acre("col")</code> · <code>acre("row")</code></td><td>The current acre's name (or "col,row"), column or row. Also "mode" and "locked".</td></tr><tr><td><code>on acreEnter "Beach" { }</code></td><td>Runs on arriving (and for the first acre). Locals: acre, col, row, dir, from.</td></tr><tr><td><code>on acreEdge "right" { }</code></td><td>Runs when an edge stops the player. Locals: dir, acre, col, row, next.</td></tr></tbody></table>
+<p>Locks and the acre mode changed by scripts are kept in saved games.</p>
+<footer class="pager"><a href="movement.html">← Movement and collision</a><a href="dialog.html">Dialog →</a></footer></main></div>
+</body></html>
