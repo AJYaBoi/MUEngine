@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins - MUEngine Documentation</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="plugins.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Plugins</div><h1>Plugins</h1>
+
+<p>Plugins add new commands, nodes, blocks, easings and Animated Effects to MUEngine, written in JavaScript. They are kept with the project (the <code>plugins</code> folder) and go into exported games.</p>
+<div class="note"><b>Plugins run JavaScript</b> with the same rights as MUEngine and your game. Only add plugins from people you trust. MUEngine asks before it runs a plugin for the first time, and again whenever its code changes.</div>
+<h2 id="manager">The Plugin Manager</h2>
+<p><b>Plugins → Plugin Manager</b> (or Tools → Plugin Manager) lists the project's plugins, each with a checkbox to turn it on or off. <b>Install plugin folder…</b> adds a plugin from a folder, <b>New plugin…</b> makes a starter plugin to edit, and <b>Reload plugins</b> runs them again after you change their code. The <b>library</b> keeps plugins in MUEngine itself, to add them to other projects.</p>
+<h2 id="writing">Writing a plugin</h2>
+<p>A plugin is a folder with a <code>plugin.json</code> and a JavaScript file:</p>
+<pre class="code">{
+  <span class="s">&quot;id&quot;</span>: <span class="s">&quot;sparkles&quot;</span>,
+  <span class="s">&quot;name&quot;</span>: <span class="s">&quot;Sparkles&quot;</span>,
+  <span class="s">&quot;version&quot;</span>: <span class="s">&quot;1.0.0&quot;</span>,
+  <span class="s">&quot;description&quot;</span>: <span class="s">&quot;Spins and flashes things.&quot;</span>,
+  <span class="s">&quot;main&quot;</span>: <span class="s">&quot;plugin.js&quot;</span>
+}</pre>
+<pre class="code">export default function (mu) {
+  <span class="c">// a new command: TypeCode &quot;sparkle player, 2&quot;, a FlowPrint node and a BlockChart block</span>
+  mu.command(<span class="s">'sparkle'</span>, {
+    args: <span class="s">'target:object, count?:number'</span>,
+    help: <span class="s">'Flashes an object a few times.'</span>,
+    example: <span class="s">'sparkle player, 3'</span>,
+    <span class="f">wait</span>: <span class="k">true</span>,                        <span class="c">// scripts wait until it finishes</span>
+  }, async (game, target, count = <span class="n">3</span>) =&gt; {
+    const o = game.object(target);
+    <span class="k">for</span> (let i = <span class="n">0</span>; i &lt; count; i++) {
+      o.opacity = <span class="n">0.2</span>; await game.<span class="f">wait</span>(<span class="n">0.08</span>);
+      o.opacity = <span class="n">1</span>;   await game.<span class="f">wait</span>(<span class="n">0.08</span>);
+    }
+  });
+
+  <span class="c">// a command that gives back a value (a &quot;result&quot; pin, and a reporter block)</span>
+  mu.command(<span class="s">'spin'</span>, { args: <span class="s">'target:object'</span>, <span class="f">wait</span>: <span class="k">true</span> }, async (game, target) =&gt; {
+    await game.<span class="f">tween</span>(target, <span class="s">'rot'</span>, <span class="n">360</span>, <span class="n">0.5</span>, <span class="s">'easeOutBack'</span>);   <span class="c">// waits for the tween</span>
+  });
+  mu.command(<span class="s">'double'</span>, { args: <span class="s">'n:number'</span>, returns: <span class="s">'a number'</span> }, (game, n) =&gt; n * <span class="n">2</span>);
+
+  mu.easing(<span class="s">'wobbly'</span>, t =&gt; t + Math.<span class="f">sin</span>(t * Math.PI * <span class="n">6</span>) * (<span class="n">1</span> - t) * <span class="n">0.15</span>);
+  mu.<span class="f">windowEffect</span>(<span class="s">'diamond'</span>, p =&gt; {
+    const a = p * Math.PI * <span class="n">2</span>;
+    <span class="k">return</span> { x: Math.sign(Math.<span class="f">cos</span>(a)) * Math.<span class="f">cos</span>(a) ** <span class="n">2</span>, y: Math.sign(Math.<span class="f">sin</span>(a)) * Math.<span class="f">sin</span>(a) ** <span class="n">2</span> };
+  }, <span class="s">'Diamond'</span>);
+
+  mu.onStart(game =&gt; mu.<span class="f">log</span>(<span class="s">'The game started'</span>));
+  mu.onFrame((game, dt) =&gt; {});
+  mu.onScene((game, scene) =&gt; {});
+  mu.onStop(game =&gt; {});
+  mu.menuItem(<span class="s">'Say hello'</span>, ({ alert }) =&gt; alert(<span class="s">'Hello!'</span>));   <span class="c">// editor only</span>
+}</pre>
+<table><thead><tr><th>mu.…</th><th>Adds</th></tr></thead><tbody><tr><td><code>command(name, options, run)</code></td><td>A command. <code>args</code> lists its values (<code>name:kind</code>, <code>?</code> for optional; kinds: number, text, object, bool, any). <code>wait: true</code> makes scripts wait for the promise it returns. <code>returns</code> makes it give a value. <code>help</code>, <code>example</code> and <code>title</code> show in the editor.</td></tr><tr><td><code>easing(name, fn)</code></td><td>An easing: <code>fn(t)</code> takes 0 to 1 and gives (about) 0 to 1.</td></tr><tr><td><code>windowEffect(name, path, label)</code></td><td>An Animated Effect: <code>path(p)</code> takes 0 to 1 (one time round) and gives <code>{x, y}</code> from −1 to 1.</td></tr><tr><td><code>onStart</code>, <code>onFrame</code>, <code>onScene</code>, <code>onStop</code></td><td>Code that runs when the game starts, every frame, when a scene loads, and when it stops.</td></tr><tr><td><code>menuItem(label, fn)</code></td><td>An item in the editor's Plugins menu.</td></tr><tr><td><code>log(…)</code></td><td>Writes to the Output pane.</td></tr></tbody></table>
+<p>The <code>game</code> given to commands and hooks has: <code>time</code>, <code>dt</code>, <code>scene</code> (its name), <code>objects</code>, <code>is3D</code>, <code>self</code> (the object whose script ran the command), <code>player()</code>, <code>find(name)</code>, <code>object(nameOrObject)</code>, <code>getVar(name)</code> / <code>setVar(name, value)</code>, <code>action(name)</code>, <code>say(text)</code>, <code>toast(text)</code>, <code>log(text)</code>, <code>key(name)</code> (held), <code>pressed(name)</code> (this frame), <code>wait(seconds)</code>, <code>tween(object, prop, to, seconds, ease)</code> (both promises), <code>ease(name, t)</code>, <code>openMenu(name)</code>, <code>sound(slot)</code> and <code>raw</code> (the engine itself, for anything else).</p>
+<p>Command names must be new: a plugin can't replace a built-in command, and two plugins can't use the same name. Compile and Check knows plugin commands while the plugin is on.</p>
+<footer class="pager"><a href="videos.html">← Videos and video cues</a><a href="sound.html">Sound, music and SoundFX →</a></footer></main></div>
+</body></html>

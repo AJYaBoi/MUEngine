@@ -82,7 +82,7 @@
 <p class="also">TypeCode: <a href="typecode-events.html#ev-load">on load</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-savegame">Save Game</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6f9b,#2f6f9b99)">Save Game</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>slot <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Saves the whole game to a slot.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6f9b,#2f6f9b99)">Save Game</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>slot <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>Saves the whole game to a slot.</p>
 <p class="ex"><b>Example:</b> On Interact → Save Game (1) → Toast &quot;Saved&quot;</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-savegame">saveGame</a></p>
 </div></div></div>
@@ -145,7 +145,7 @@
 <p class="also">TypeCode: <a href="typecode-events.html#ev-external">on external</a></p>
 <div class="note warn"><b>Note</b> Needs External Calls turned on in Project Settings.</div></div></div></div>
 <div class="entry node"><h3 id="node-external">External Call</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#e04f1a,#e04f1a99)">External Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>tool id or path <span class="def">myTool</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>arg</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div><div class="pin out">ok<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">extra args (comma separated): <span class="def"></span></div></div></div><div><p>Runs a program from Project Settings → External Calls and gives back what it printed. ok is false if it failed.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#e04f1a,#e04f1a99)">External Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>tool id or path <span class="def">myTool</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>arg</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div><div class="pin out">ok<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">extra args (comma separated): <span class="def"></span></div></div></div><div><p>Runs a program from Project Settings → External Calls and gives back what it printed. ok is false if it failed.</p>
 <p class="ex"><b>Example:</b> On Interact → External Call (&quot;weather&quot;) → Say (← result)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-external">external</a></p>
 <div class="note warn"><b>Note</b> Needs External Calls turned on in Project Settings.</div></div></div></div>
@@ -181,7 +181,7 @@
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-moveto">moveTo</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-glide">Glide To</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6fd1,#2f6fd199)">Glide To</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>z <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Slides an object to a position over some seconds. Continues when it arrives.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6fd1,#2f6fd199)">Glide To</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>z <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>Slides an object to a position over some seconds. Continues when it arrives.</p>
 <p class="ex"><b>Example:</b> On Interact → Glide To (self, 1 s, x 200, y 64)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-glide">glide</a></p>
 </div></div></div>
@@ -196,7 +196,7 @@
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-face">face</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-walk">Walk Steps (2D grid)</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6fd1,#2f6fd199)">Walk Steps (2D grid)</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>steps <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">direction: <span class="def">down ▾</span></div></div></div><div><p>Walks a number of tiles in a direction (up/down/left/right/random, or toward/away from the player). Continues when the walk is done.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2f6fd1,#2f6fd199)">Walk Steps (2D grid)</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>steps <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div><div class="fpf"><div class="field">direction: <span class="def">down ▾</span></div></div></div><div><p>Walks a number of tiles in a direction (up/down/left/right/random, or toward/away from the player). Continues when the walk is done.</p>
 <p class="ex"><b>Example:</b> Every N Seconds (2) → Walk Steps (random, 1)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-walk">walk</a></p>
 </div></div></div>
@@ -207,12 +207,12 @@
 </div></div></div>
 <h2 id="cat-npc"><span class="dot" style="background:#1f8f5f"></span>NPC</h2>
 <div class="entry node"><h3 id="node-pathto">Path Find To</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#1f8f5f,#1f8f5f99)">Path Find To</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>mover <span class="def">self</span></div><div class="pin in"><i style="color:#4fb0ff">●</i>to object (stops next to it) <span class="def">player</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">arrived<i style="color:#e05252">●</i></div></div></div></div><div><p>Walks next to an object, finding a way around walls and solid objects. Continues when it arrives; arrived says whether it got there.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#1f8f5f,#1f8f5f99)">Path Find To</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>mover <span class="def">self</span></div><div class="pin in"><i style="color:#4fb0ff">●</i>to object (stops next to it) <span class="def">player</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">arrived<i style="color:#e05252">●</i></div></div></div></div><div><p>Walks next to an object, finding a way around walls and solid objects. Continues when it arrives; arrived says whether it got there.</p>
 <p class="ex"><b>Example:</b> On Action &quot;come&quot; → Path Find To (player) → Say &quot;I'm here.&quot;</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-pathto">pathTo</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-pathtopoint">Path Find To Point</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#1f8f5f,#1f8f5f99)">Path Find To Point</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>mover <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">arrived<i style="color:#e05252">●</i></div></div></div></div><div><p>Walks to an x, y point, finding a way around walls. Continues when it arrives.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#1f8f5f,#1f8f5f99)">Path Find To Point</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>mover <span class="def">self</span></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">arrived<i style="color:#e05252">●</i></div></div></div></div><div><p>Walks to an x, y point, finding a way around walls. Continues when it arrives.</p>
 <p class="ex"><b>Example:</b> On Start → Path Find To Point (x 320, y 160)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-pathto">pathTo</a></p>
 </div></div></div>
@@ -258,12 +258,12 @@
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-action">action</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-objectcall">Object Call</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Object Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>function <span class="def">myFunction</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>arg1</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg2</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg3</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Runs a Function defined in another object's script and passes up to three values. result is what it returns.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Object Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>function <span class="def">myFunction</span></div><div class="pin in"><i style="color:#b8b8c8">●</i>arg1</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg2</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg3</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Runs a Function defined in another object's script and passes up to three values. result is what it returns.</p>
 <p class="ex"><b>Example:</b> On Interact → Object Call (Door, &quot;unlock&quot;)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-objectcall">objectCall</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-scriptcall">Script Call</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Script Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>script</div><div class="pin in"><i style="color:#ff7ab6">●</i>function (blank = On Script Run)</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg1</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg2</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg3</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Like Object Call, for a script file in scripts/: runs a Function in it (up to three values; result is what it returns). Leave function blank to run the file's On Script Run event instead (arg1 becomes its arg).</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#7a4bd1,#7a4bd199)">Script Call</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>script</div><div class="pin in"><i style="color:#ff7ab6">●</i>function (blank = On Script Run)</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg1</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg2</div><div class="pin in"><i style="color:#b8b8c8">●</i>arg3</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">result<i style="color:#b8b8c8">●</i></div></div></div></div><div><p>Like Object Call, for a script file in scripts/: runs a Function in it (up to three values; result is what it returns). Leave function blank to run the file's On Script Run event instead (arg1 becomes its arg).</p>
 <p class="ex"><b>Example:</b> On Interact → Script Call (shop, &quot;openShop&quot;)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-scriptcall">scriptCall</a></p>
 </div></div></div>
@@ -314,22 +314,22 @@
 </div></div></div>
 <h2 id="cat-dialog"><span class="dot" style="background:#c2577f"></span>Dialog</h2>
 <div class="entry node"><h3 id="node-say">Say</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Say</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">Hello!</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>speaker</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">show name: <span class="def">☐</span></div></div></div><div><p>Shows a dialog card and waits for a key. Use | in the text to pause on the same card. Tick show name to put this object's name on the card.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Say</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">Hello!</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>speaker</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div><div class="fpf"><div class="field">show name: <span class="def">☐</span></div></div></div><div><p>Shows a dialog card and waits for a key. Use | in the text to pause on the same card. Tick show name to put this object's name on the card.</p>
 <p class="ex"><b>Example:</b> On Interact → Say &quot;Welcome, traveller.&quot; (show name ✓)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-say">say</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-respond">Respond</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Respond</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">I'll help!</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>as (blank = player)</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>A reply in the conversation, spoken by the player (blank) or another character. Its portrait shows on the left.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Respond</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>text <span class="def">I'll help!</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>as (blank = player)</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>A reply in the conversation, spoken by the player (blank) or another character. Its portrait shows on the left.</p>
 <p class="ex"><b>Example:</b> Say &quot;Will you help?&quot; → Respond &quot;I'll help!&quot;</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-respond">respond</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-ask">Ask (Choice)</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Ask (Choice)</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>question <span class="def">Are you sure?</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>speaker</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">choice<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">choices: <span class="def">Yes, No</span></div><div class="field">show name: <span class="def">☐</span></div></div></div><div><p>Shows a question with choices (comma separated) and waits. choice is the number picked (1, 2…).</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Ask (Choice)</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>question <span class="def">Are you sure?</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>speaker</div><div class="pin in"><i style="color:#ff7ab6">●</i>portrait image (optional)</div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">choice<i style="color:#7ed957">●</i></div></div></div><div class="fpf"><div class="field">choices: <span class="def">Yes, No</span></div><div class="field">show name: <span class="def">☐</span></div></div></div><div><p>Shows a question with choices (comma separated) and waits. choice is the number picked (1, 2…).</p>
 <p class="ex"><b>Example:</b> Ask (&quot;Help?&quot;, choices Yes, No) → Branch (choice = 1)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-askas">askAs</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-conversation">Long Conversation</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Long Conversation</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">Conversation</span></div><div class="field">lines: <span class="def"></span></div></div></div><div><p>A whole conversation in one node: say and reply lines, each with its own speaker and portrait. Click Edit Conversation… (or double-click the node) to add, edit and reorder lines in a window with a preview.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c2577f,#c2577f99)">Long Conversation</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div><div class="fpf"><div class="field">name: <span class="def">Conversation</span></div><div class="field">lines: <span class="def"></span></div></div></div><div><p>A whole conversation in one node: say and reply lines, each with its own speaker and portrait. Click Edit Conversation… (or double-click the node) to add, edit and reorder lines in a window with a preview.</p>
 <p class="ex"><b>Example:</b> On Interact → Long Conversation (Elder: Hello! / Player: Hi! / Elder: Can you help?)</p>
 
 </div></div></div>
@@ -395,7 +395,7 @@
 <p class="also">TypeCode: <a href="typecode-basics.html#loops">for … in</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-wait">Wait</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b07a1c,#b07a1c99)">Wait</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Pauses for some seconds, then continues.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b07a1c,#b07a1c99)">Wait</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>Pauses for some seconds, then continues.</p>
 <p class="ex"><b>Example:</b> Say &quot;Hmm…&quot; → Wait (1) → Say &quot;Got it!&quot;</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-wait">wait</a></p>
 </div></div></div>
@@ -408,6 +408,11 @@
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b07a1c,#b07a1c99)">Stop Script</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div></div></div></div><div><p>Ends this script here.</p>
 <p class="ex"><b>Example:</b> Branch false → Stop Script</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-stop">stop</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-quitgame">Quit Game</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b07a1c,#b07a1c99)">Quit Game</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div></div></div></div><div><p>Closes the game (an exported game's window closes; a play test stops).</p>
+<p class="ex"><b>Example:</b> Message Box (yesno) → Compare (button == Yes) → Branch true → Quit Game</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-quit">quit</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-returnval">Return</h3>
 <div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b07a1c,#b07a1c99)">Return</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#b8b8c8">●</i>value</div></div><div></div></div></div><div><p>Ends a Function and gives a value back to the Object Call that ran it.</p>
@@ -713,12 +718,12 @@
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowmove">windowMove</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-windowglide">Window Glide</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Glide</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Slides the game window to a place on the screen and waits until it arrives.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Glide</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>x <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>y <span class="def">0</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>Slides the game window to a place on the screen and waits until it arrives.</p>
 <p class="ex"><b>Example:</b> On Action &quot;flee&quot; → Window Glide (0, 0, 2)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowglide">windowGlide</a></p>
 </div></div></div>
 <div class="entry node"><h3 id="node-windowshake">Window Shake</h3>
-<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Shake</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>strength <span class="def">10</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0.4</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Shakes the whole game window, then puts it back.</p>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Shake</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>strength <span class="def">10</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0.4</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div></div><div><p>Shakes the whole game window, then puts it back.</p>
 <p class="ex"><b>Example:</b> On Collide (Boulder) → Window Shake (20, 0.5)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowshake">windowShake</a></p>
 </div></div></div>
@@ -767,10 +772,98 @@
 <p class="ex"><b>Example:</b> On Start → Window Opacity (0.8)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowopacity">windowOpacity</a></p>
 </div></div></div>
+<div class="entry node"><h3 id="node-windoweffect">Animated Effect</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Animated Effect</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>size (pixels) <span class="def">120</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds (0 = until stopped) <span class="def">3</span></div><div class="pin in"><i style="color:#7ed957">●</i>speed (loops a second) <span class="def">0.5</span></div><div class="pin in"><i style="color:#7ed957">●</i>tween in (seconds) <span class="def">0.6</span></div><div class="pin in"><i style="color:#7ed957">●</i>tween out (seconds) <span class="def">0.6</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>ease <span class="def">easeInOutSine</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div></div></div><div class="fpf"><div class="field">effect: <span class="def">figure8</span></div></div></div><div><p>Animated Effect: the game window travels a path around where it is - circle, figure8, wobble (left to right while wobbling up and down), sway, bob, bounce, zigzag, square, spiral, heart (plugins add more). The path grows in over &quot;tween in&quot; seconds and shrinks over &quot;tween out&quot; with the ease (an easing or a curve from the Tweener). Waits until it ends; seconds 0 keeps going until Stop Animated Effect.</p>
+<p class="ex"><b>Example:</b> On Action &quot;dizzy&quot; → Animated Effect (figure8, 150, 4, 0.5, 0.8, 0.8, easeInOutSine)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windoweffect">windowEffect</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-messagebox">Message Box</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Message Box</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>message <span class="def">Something happened.</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>title (blank = the game)</div><div class="pin in"><i style="color:#ff7ab6">●</i>custom buttons (A|B|C) <span class="def">Fight|Run</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">button pressed<i style="color:#ff7ab6">●</i></div></div></div><div class="fpf"><div class="field">icon: <span class="def">warning ▾</span></div><div class="field">buttons: <span class="def">ok ▾</span></div></div></div><div><p>Shows a Windows message box with an icon and buttons, and waits for a button. The button output is the text of the one pressed. Pick custom to write your own buttons as A|B|C.</p>
+<p class="ex"><b>Example:</b> On Interact → Message Box (warning, &quot;Don't touch that!&quot;)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-messagebox">messageBox</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-windoweffectstop">Stop Animated Effect</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Stop Animated Effect</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>wind down (seconds) <span class="def">0.6</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Winds the Animated Effect down over some seconds and puts the window back.</p>
+<p class="ex"><b>Example:</b> On Key Pressed (Space) → Stop Animated Effect (1)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windoweffectstop">windowEffectStop</a></p>
+</div></div></div>
 <div class="entry node"><h3 id="node-windowinfo">Window Info</h3>
 <div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#3b4a63,#3b4a6399)">Window Info</div><div class="fpb"><div></div><div><div class="pin out">x<i style="color:#7ed957">●</i></div><div class="pin out">y<i style="color:#7ed957">●</i></div><div class="pin out">width<i style="color:#7ed957">●</i></div><div class="pin out">height<i style="color:#7ed957">●</i></div><div class="pin out">screenWidth<i style="color:#7ed957">●</i></div><div class="pin out">screenHeight<i style="color:#7ed957">●</i></div><div class="pin out">fullscreen<i style="color:#e05252">●</i></div></div></div></div><div><p>Where the window is and how big, and the screen size.</p>
 <p class="ex"><b>Example:</b> Window Move (← Screen Width − Window Width, 0)</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowx">windowX</a></p>
+</div></div></div>
+<h2 id="cat-tweens"><span class="dot" style="background:#c0392b"></span>Tweens</h2>
+<div class="entry node"><h3 id="node-tween">Tween</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c0392b,#c0392b99)">Tween</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>property <span class="def">y</span></div><div class="pin in"><i style="color:#7ed957">●</i>to <span class="def">100</span></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">1</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>ease <span class="def">easeInOutSine</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">loop: <span class="def">once ▾</span></div><div class="field">wait until done: <span class="def">☐</span></div></div></div><div><p>Smoothly changes a number on an object (x, y, z, rot, opacity, w, h, scale or a variable) to a value, with an easing or your own curve. Tick &quot;wait until done&quot; to wait.</p>
+<p class="ex"><b>Example:</b> On Start → Tween (self, &quot;y&quot;, 40, 0.6, easeOutBack)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-tween">tween</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-playtween">Play Tween</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c0392b,#c0392b99)">Play Tween</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>tween</div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">wait until done: <span class="def">☐</span></div></div></div><div><p>Plays a tween made in Tools → Tweener on an object.</p>
+<p class="ex"><b>Example:</b> On Interact → Play Tween (&quot;Bounce&quot;, self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playtween">playTween</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-stoptween">Stop Tween</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#c0392b,#c0392b99)">Stop Tween</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>tween (blank = all)</div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Stops an object's tweens (or the one named).</p>
+<p class="ex"><b>Example:</b> On Collide → Stop Tween (self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stoptween">stopTween</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-istweening">Is Tweening</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#c0392b,#c0392b99)">Is Tweening</div><div class="fpb"><div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out">result<i style="color:#e05252">●</i></div></div></div></div><div><p>True while a tween moves the object.</p>
+<p class="ex"><b>Example:</b> Branch on Is Tweening (self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-istweening">isTweening</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-easevalue">Ease</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#c0392b,#c0392b99)">Ease</div><div class="fpb"><div><div class="pin in"><i style="color:#ff7ab6">●</i>ease <span class="def">easeOutBounce</span></div><div class="pin in"><i style="color:#7ed957">●</i>t (0 to 1) <span class="def">0.5</span></div></div><div><div class="pin out">value<i style="color:#7ed957">●</i></div></div></div></div><div><p>An easing (or your curve) at t from 0 to 1.</p>
+<p class="ex"><b>Example:</b> Ease (easeOutBounce, 0.5) → 0.77</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-ease">ease</a></p>
+</div></div></div>
+<h2 id="cat-video"><span class="dot" style="background:#2b7a78"></span>Video</h2>
+<div class="entry node"><h3 id="node-playvideo">Play Video</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Play Video</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>file <span class="def">assets/videos/intro.mp4</span></div><div class="pin in"><i style="color:#7ed957">●</i>volume <span class="def">1</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">watched to the end<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">skippable: <span class="def">☑</span></div></div></div><div><p>Plays a video on the whole window and waits until it ends; the game pauses meanwhile. Untick skippable to make players watch it. watched is true if it played to the end. Its cues (Tools → Video Cue Editor) run as it plays.</p>
+<p class="ex"><b>Example:</b> On Start → Play Video (&quot;assets/videos/intro.mp4&quot;)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playvideo">playVideo</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-videoon">Video On Object</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Video On Object</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div><div class="pin in"><i style="color:#ff7ab6">●</i>file <span class="def">assets/videos/tv.mp4</span></div><div class="pin in"><i style="color:#7ed957">●</i>volume <span class="def">0</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">loop: <span class="def">☑</span></div></div></div><div><p>Shows a video on an object instead of its sprite (a TV, a screen, a painting). Its cues run as it plays.</p>
+<p class="ex"><b>Example:</b> On Start → Video On Object (self, &quot;assets/videos/tv.mp4&quot;)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videoon">videoOn</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-videocontrol">Video Control</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Video Control</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">do: <span class="def">pause ▾</span></div><div class="field">video on: <span class="def">object ▾</span></div></div></div><div><p>Pauses, resumes or stops a video, or waits until it ends: the one on the whole window, or an object's.</p>
+<p class="ex"><b>Example:</b> On Interact → Video Control (pause, self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-pausevideo">pauseVideo</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-seekvideo">Seek Video</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Seek Video</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>seconds <span class="def">0</span></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">video on: <span class="def">object ▾</span></div></div></div><div><p>Jumps to a time in a video. Cues in between are skipped.</p>
+<p class="ex"><b>Example:</b> On Key (R) → Seek Video (0, self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-seekvideo">seekVideo</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-videovolume">Video Volume</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Video Volume</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#7ed957">●</i>volume <span class="def">1</span></div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div><div class="fpf"><div class="field">video on: <span class="def">object ▾</span></div></div></div><div><p>Sets a video's volume, 0 to 1.</p>
+<p class="ex"><b>Example:</b> On Start → Video Volume (0.5, self)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videovolume">videoVolume</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-videoinfo">Video Info</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#2b7a78,#2b7a7899)">Video Info</div><div class="fpb"><div><div class="pin in"><i style="color:#4fb0ff">●</i>target <span class="def">self</span></div></div><div><div class="pin out">time (s)<i style="color:#7ed957">●</i></div><div class="pin out">length (s)<i style="color:#7ed957">●</i></div><div class="pin out">playing<i style="color:#e05252">●</i></div></div></div><div class="fpf"><div class="field">video on: <span class="def">object ▾</span></div></div></div><div><p>Where a video is (seconds), how long it is, and whether it is playing.</p>
+<p class="ex"><b>Example:</b> Video Info (self) → time → Compare &gt; 10</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videotime">videoTime</a></p>
+</div></div></div>
+<h2 id="cat-menus"><span class="dot" style="background:#b33771"></span>Menus</h2>
+<div class="entry node"><h3 id="node-openmenu">Open Menu</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b33771,#b3377199)">Open Menu</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div><div class="pin in"><i style="color:#ff7ab6">●</i>menu <span class="def">Main Menu</span></div></div><div><div class="pin out"><i class="x">▶</i></div><div class="pin out">now<i class="x">▶</i></div><div class="pin out">button pressed<i style="color:#ff7ab6">●</i></div></div></div></div><div><p>Opens a menu from Tools → Menu Creator and waits until it closes. &quot;button pressed&quot; is the text of the button that closed it.</p>
+<p class="ex"><b>Example:</b> On Start → Open Menu (&quot;Main Menu&quot;) → Branch on button == &quot;Quit&quot;</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-openmenu">openMenu</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-closemenu">Close Menu</h3>
+<div class="entry-row"><div class="fpn"><div class="fph" style="background:linear-gradient(90deg,#b33771,#b3377199)">Close Menu</div><div class="fpb"><div><div class="pin in"><i class="x">▶</i></div></div><div><div class="pin out"><i class="x">▶</i></div></div></div></div><div><p>Closes the menu on top, playing its exit animations.</p>
+<p class="ex"><b>Example:</b> On Action &quot;done&quot; → Close Menu</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-closemenu">closeMenu</a></p>
+</div></div></div>
+<div class="entry node"><h3 id="node-menuchoice">Menu Choice</h3>
+<div class="entry-row"><div class="fpn pure"><div class="fph" style="background:linear-gradient(90deg,#b33771,#b3377199)">Menu Choice</div><div class="fpb"><div></div><div><div class="pin out">button<i style="color:#ff7ab6">●</i></div><div class="pin out">a menu is open<i style="color:#e05252">●</i></div></div></div></div><div><p>The button that closed the last menu, and whether a menu is open now.</p>
+<p class="ex"><b>Example:</b> Menu Choice → Compare == &quot;Start&quot;</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-menuchoice">menuChoice</a></p>
 </div></div></div>
 <footer class="pager"><a href="flowprint-basics.html">← FlowPrint basics</a><a href="blockchart-basics.html">BlockChart basics →</a></footer></main></div>
 </body></html>

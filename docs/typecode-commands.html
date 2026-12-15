@@ -426,11 +426,11 @@
 </div>
 <div class="entry"><h3 id="cmd-quit">quit</h3>
 <pre class="sig"><span class="f">quit</span></pre>
-<p>Closes the game.</p>
+<p>Closes the game: an exported game's window closes (a play test stops). Nothing after it runs.</p>
 
 
-<pre class="code"><span class="f">quit</span></pre>
-
+<pre class="code"><span class="k">if</span> <span class="f">messageBox</span>(<span class="s">&quot;Really quit?&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="s">&quot;question&quot;</span>, <span class="s">&quot;yesno&quot;</span>) == <span class="s">&quot;Yes&quot;</span> { <span class="f">quit</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-quitgame">Quit Game</a> · BlockChart: <a href="blockchart-blocks.html#block-quitgame">quit the game</a></p>
 </div>
 <h2 id="cat-animation">Animation</h2>
 <div class="entry"><h3 id="cmd-play">play</h3>
@@ -663,6 +663,189 @@
 <pre class="code"><span class="f">acreLock</span> <span class="s">&quot;Cave&quot;</span>, <span class="k">false</span></pre>
 <p class="also">FlowPrint: <a href="flowprint-nodes.html#node-acrelock">Lock Acre</a> · BlockChart: <a href="blockchart-blocks.html#block-acrelockb">lock acre …</a>, <a href="blockchart-blocks.html#block-acreunlockb">unlock acre …</a></p>
 </div>
+<h2 id="cat-tweens">Tweens</h2>
+<div class="entry"><h3 id="cmd-tween">tween</h3>
+<pre class="sig"><span class="f">tween</span> target, property, <span class="k">to</span>, [seconds], [<span class="f">ease</span>], [loop]</pre>
+<p>Smoothly changes a number on an object, from what it is now to a new value: x, y, z, rot, opacity, w, h, scale (1 = normal size) or one of its variables. ease is an easing (&quot;easeOutBack&quot;, &quot;easeInOutSine&quot;, &quot;easeOutBounce&quot;…) or a curve you drew in the Tweener. loop: &quot;once&quot; (default), &quot;loop&quot; or &quot;pingpong&quot;. The script carries on at once.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>property</code></td><td>tweenProp</td></tr><tr><td><code>to</code></td><td>a number</td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>ease</code></td><td>ease <span class="muted">(optional)</span></td></tr><tr><td><code>loop</code></td><td>text <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">tween</span> <span class="k">self</span>, <span class="s">&quot;y&quot;</span>, y - <span class="n">40</span>, <span class="n">0.6</span>, <span class="s">&quot;easeOutBack&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-tween">Tween</a> · BlockChart: <a href="blockchart-blocks.html#block-tweenme">tween my … to … in … secs …</a>, <a href="blockchart-blocks.html#block-tweenof">tween … of … to … in … secs … …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-tweenwait">tweenWait</h3>
+<pre class="sig"><span class="f">tweenWait</span> target, property, <span class="k">to</span>, [seconds], [<span class="f">ease</span>], [loop]</pre>
+<p>Same as tween, but the script waits until it gets there (for a loop, one pass).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>property</code></td><td>tweenProp</td></tr><tr><td><code>to</code></td><td>a number</td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>ease</code></td><td>ease <span class="muted">(optional)</span></td></tr><tr><td><code>loop</code></td><td>text <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">tweenWait</span> <span class="k">self</span>, <span class="s">&quot;opacity&quot;</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="s">&quot;easeInQuad&quot;</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-tweenmewait">tween my … to … in … secs … and wait</a></p>
+</div>
+<div class="entry"><h3 id="cmd-playtween">playTween</h3>
+<pre class="sig"><span class="f">playTween</span> <span class="f">tween</span>, [target]</pre>
+<p>Plays a tween made in Tools → Tweener on an object (self if none). Its tracks with &quot;relative&quot; ticked add to where the object is. The script carries on at once.</p>
+<table class="args"><tbody><tr><td><code>tween</code></td><td>tween</td></tr><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">playTween</span> <span class="s">&quot;Bounce&quot;</span>, <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-playtween">Play Tween</a> · BlockChart: <a href="blockchart-blocks.html#block-playtweenb">play tween …</a>, <a href="blockchart-blocks.html#block-playtweenon">play tween … on …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-playtweenwait">playTweenWait</h3>
+<pre class="sig"><span class="f">playTweenWait</span> <span class="f">tween</span>, [target]</pre>
+<p>Plays a tween from the Tweener and waits until it ends (for a looping one, one pass).</p>
+<table class="args"><tbody><tr><td><code>tween</code></td><td>tween</td></tr><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">playTweenWait</span> <span class="s">&quot;Spin In&quot;</span>, Door</pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-playtweenwaitb">play tween … and wait</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stoptween">stopTween</h3>
+<pre class="sig"><span class="f">stopTween</span> [target], [<span class="f">tween</span>]</pre>
+<p>Stops the tweens on an object (or only the one with that name). The object stays where the tween left it.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr><tr><td><code>tween</code></td><td>tween <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">stopTween</span> <span class="k">self</span>, <span class="s">&quot;Float&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stoptween">Stop Tween</a> · BlockChart: <a href="blockchart-blocks.html#block-stoptweens">stop my tweens</a></p>
+</div>
+<div class="entry"><h3 id="cmd-istweening">isTweening</h3>
+<pre class="sig"><span class="f">isTweening</span> [target]</pre>
+<p>True while a tween is moving the object.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="k">not</span> <span class="f">isTweening</span>(<span class="k">self</span>) { <span class="f">playTween</span> <span class="s">&quot;Idle&quot;</span>, <span class="k">self</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-istweening">Is Tweening</a> · BlockChart: <a href="blockchart-blocks.html#block-tweeningb">am I tweening?</a></p>
+</div>
+<div class="entry"><h3 id="cmd-ease">ease</h3>
+<pre class="sig"><span class="f">ease</span> name, t</pre>
+<p>An easing (or your curve) at t from 0 to 1: handy for your own animation.</p>
+<table class="args"><tbody><tr><td><code>name</code></td><td>ease</td></tr><tr><td><code>t</code></td><td>a number</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number (about 0 to 1)</p>
+<pre class="code">x = <span class="n">100</span> + <span class="f">ease</span>(<span class="s">&quot;easeOutBounce&quot;</span>, t) * <span class="n">200</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-easevalue">Ease</a> · BlockChart: <a href="blockchart-blocks.html#block-easer">ease … at …</a></p>
+</div>
+<h2 id="cat-menus">Menus</h2>
+<div class="entry"><h3 id="cmd-openmenu">openMenu</h3>
+<pre class="sig"><span class="f">openMenu</span> menu</pre>
+<p>Opens a menu made in Tools → Menu Creator and waits until it closes. Gives back the text of the button that closed it (&quot;&quot; for Esc). A menu set to pause the game stops everything else until it closes.</p>
+<table class="args"><tbody><tr><td><code>menu</code></td><td>menu</td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the button's text</p>
+<pre class="code"><span class="k">var</span> <span class="f">pick</span> = <span class="f">openMenu</span>(<span class="s">&quot;Pause&quot;</span>)
+<span class="k">if</span> <span class="f">pick</span> == <span class="s">&quot;Quit&quot;</span> { <span class="f">quit</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-openmenu">Open Menu</a> · BlockChart: <a href="blockchart-blocks.html#block-openmenub">open menu … and wait</a></p>
+</div>
+<div class="entry"><h3 id="cmd-closemenu">closeMenu</h3>
+<pre class="sig"><span class="f">closeMenu</span></pre>
+<p>Closes the menu on top (it plays its exit animations).</p>
+
+
+<pre class="code"><span class="f">closeMenu</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-closemenu">Close Menu</a> · BlockChart: <a href="blockchart-blocks.html#block-closemenub">close menu</a></p>
+</div>
+<div class="entry"><h3 id="cmd-menuchoice">menuChoice</h3>
+<pre class="sig"><span class="f">menuChoice</span></pre>
+<p>The text of the button that closed the last menu.</p>
+
+<p class="returns"><b>Gives back:</b> text</p>
+<pre class="code"><span class="k">if</span> <span class="f">menuChoice</span>() == <span class="s">&quot;Start&quot;</span> { <span class="f">goto</span> <span class="s">&quot;Town&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-menuchoice">Menu Choice</a> · BlockChart: <a href="blockchart-blocks.html#block-menuchoicer">menu choice</a></p>
+</div>
+<div class="entry"><h3 id="cmd-menuopen">menuOpen</h3>
+<pre class="sig"><span class="f">menuOpen</span></pre>
+<p>True while a menu is open.</p>
+
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="k">not</span> <span class="f">menuOpen</span>() { <span class="f">openMenu</span> <span class="s">&quot;Shop&quot;</span> }</pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-menuopenb">a menu is open?</a></p>
+</div>
+<h2 id="cat-video">Video</h2>
+<div class="entry"><h3 id="cmd-playvideo">playVideo</h3>
+<pre class="sig"><span class="f">playVideo</span> file, [skippable], [volume]</pre>
+<p>Plays a video on the whole game window and waits until it ends. The game pauses meanwhile. Esc, Enter, Space or a click skip it, unless skippable is false. Volume is 0 to 1. Gives back true if it was watched to the end. Its cues (Tools → Video Cue Editor) run as it plays.</p>
+<table class="args"><tbody><tr><td><code>file</code></td><td>video</td></tr><tr><td><code>skippable</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>volume</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="f">playVideo</span> <span class="s">&quot;assets/videos/intro.mp4&quot;</span>
+<span class="k">if</span> <span class="k">not</span> <span class="f">playVideo</span>(<span class="s">&quot;assets/videos/ending.mp4&quot;</span>) { <span class="f">log</span> <span class="s">&quot;skipped&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-playvideo">Play Video</a> · BlockChart: <a href="blockchart-blocks.html#block-playvideob">play video … volume … skippable …</a>, <a href="blockchart-blocks.html#block-watchedvideor">watched video … to the end?</a></p>
+</div>
+<div class="entry"><h3 id="cmd-videoon">videoOn</h3>
+<pre class="sig"><span class="f">videoOn</span> target, file, [loop], [volume]</pre>
+<p>Shows a video on an object instead of its sprite (in 3D, on its surface). It loops unless loop is false, and is silent unless you give a volume. Its cues run as it plays (self in a cue is this object).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>an object</td></tr><tr><td><code>file</code></td><td>video</td></tr><tr><td><code>loop</code></td><td>any value <span class="muted">(optional)</span></td></tr><tr><td><code>volume</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">videoOn</span> <span class="k">self</span>, <span class="s">&quot;assets/videos/tv.mp4&quot;</span>
+<span class="f">videoOn</span> <span class="f">find</span>(<span class="s">&quot;Screen&quot;</span>), <span class="s">&quot;assets/videos/news.webm&quot;</span>, <span class="k">false</span>, <span class="n">0.8</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-videoon">Video On Object</a> · BlockChart: <a href="blockchart-blocks.html#block-videoonb">show video … on … loop … volume …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-stopvideo">stopVideo</h3>
+<pre class="sig"><span class="f">stopVideo</span> [target]</pre>
+<p>Stops a video. With no target (or &quot;screen&quot;) it stops the one on the whole window; an object goes back to its sprite.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">stopVideo</span> <span class="k">self</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-videowait">videoWait</h3>
+<pre class="sig"><span class="f">videoWait</span> [target]</pre>
+<p>Waits until a video ends or is stopped (a looping one only when stopped).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">videoOn</span> <span class="k">self</span>, <span class="s">&quot;assets/videos/cutscene.mp4&quot;</span>, <span class="k">false</span>, <span class="n">1</span>
+<span class="f">videoWait</span> <span class="k">self</span></pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-videowaitb">wait until video of … ends</a></p>
+</div>
+<div class="entry"><h3 id="cmd-pausevideo">pauseVideo</h3>
+<pre class="sig"><span class="f">pauseVideo</span> [target]</pre>
+<p>Pauses a video (no target = the one on the whole window).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">pauseVideo</span> <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-videocontrol">Video Control</a> · BlockChart: <a href="blockchart-blocks.html#block-videodob">… video of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-resumevideo">resumeVideo</h3>
+<pre class="sig"><span class="f">resumeVideo</span> [target]</pre>
+<p>Carries on playing a paused video.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">resumeVideo</span> <span class="k">self</span></pre>
+
+</div>
+<div class="entry"><h3 id="cmd-seekvideo">seekVideo</h3>
+<pre class="sig"><span class="f">seekVideo</span> seconds, [target]</pre>
+<p>Jumps to a time in a video. Cues in between are skipped.</p>
+<table class="args"><tbody><tr><td><code>seconds</code></td><td>a number</td></tr><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">seekVideo</span> <span class="n">12.5</span>, <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-seekvideo">Seek Video</a> · BlockChart: <a href="blockchart-blocks.html#block-seekvideob">set video time of … to … secs</a></p>
+</div>
+<div class="entry"><h3 id="cmd-videovolume">videoVolume</h3>
+<pre class="sig"><span class="f">videoVolume</span> volume, [target]</pre>
+<p>Sets a video's volume, 0 to 1.</p>
+<table class="args"><tbody><tr><td><code>volume</code></td><td>a number</td></tr><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">videoVolume</span> <span class="n">0.3</span>, <span class="k">self</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-videovolume">Video Volume</a> · BlockChart: <a href="blockchart-blocks.html#block-videovolumeb">set video volume of … to …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-videotime">videoTime</h3>
+<pre class="sig"><span class="f">videoTime</span> [target]</pre>
+<p>Where a video is, in seconds.</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="k">if</span> <span class="f">videoTime</span>(<span class="k">self</span>) &gt; <span class="n">10</span> { <span class="f">say</span> <span class="s">&quot;Halfway!&quot;</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-videoinfo">Video Info</a> · BlockChart: <a href="blockchart-blocks.html#block-videotimer">video time of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-videolength">videoLength</h3>
+<pre class="sig"><span class="f">videoLength</span> [target]</pre>
+<p>How long a video is, in seconds (0 until it has loaded).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> a number</p>
+<pre class="code"><span class="f">log</span> <span class="f">videoLength</span>(<span class="k">self</span>)</pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-videolengthr">video length of …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-isvideoplaying">isVideoPlaying</h3>
+<pre class="sig"><span class="f">isVideoPlaying</span> [target]</pre>
+<p>True while a video is playing (not paused or finished).</p>
+<table class="args"><tbody><tr><td><code>target</code></td><td>any value <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> true or false</p>
+<pre class="code"><span class="k">if</span> <span class="k">not</span> <span class="f">isVideoPlaying</span>(<span class="k">self</span>) { <span class="f">videoOn</span> <span class="k">self</span>, <span class="s">&quot;assets/videos/tv.mp4&quot;</span> }</pre>
+<p class="also">BlockChart: <a href="blockchart-blocks.html#block-videoplayingb">video playing on …?</a></p>
+</div>
 <h2 id="cat-window">Window</h2>
 <div class="entry"><h3 id="cmd-windowmove">windowMove</h3>
 <pre class="sig"><span class="f">windowMove</span> x, y</pre>
@@ -767,6 +950,31 @@
 
 <pre class="code"><span class="f">windowResizable</span> <span class="k">false</span></pre>
 <p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windowresizable">Window Resizable</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windoweffect">windowEffect</h3>
+<pre class="sig"><span class="f">windowEffect</span> effect, [size], [seconds], [speed], [tweenIn], [tweenOut], [<span class="f">ease</span>]</pre>
+<p>Animated Effect: the window travels a path around where it is - &quot;circle&quot;, &quot;figure8&quot;, &quot;wobble&quot; (left to right while wobbling up and down), &quot;sway&quot;, &quot;bob&quot;, &quot;bounce&quot;, &quot;zigzag&quot;, &quot;square&quot;, &quot;spiral&quot; or &quot;heart&quot; (plugins can add more). size is in pixels (default 120), speed in loops a second (0.5). The path's size tweens in over tweenIn seconds and out over tweenOut with the ease (an easing or your curve), so the window never jumps. It waits until the effect ends; seconds 0 keeps it going (the script carries on) until windowEffectStop.</p>
+<table class="args"><tbody><tr><td><code>effect</code></td><td>windowEffect</td></tr><tr><td><code>size</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>speed</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>tweenIn</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>tweenOut</code></td><td>a number <span class="muted">(optional)</span></td></tr><tr><td><code>ease</code></td><td>ease <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowEffect</span> <span class="s">&quot;figure8&quot;</span>, <span class="n">150</span>, <span class="n">4</span>, <span class="n">0.5</span>, <span class="n">0.8</span>, <span class="n">0.8</span>, <span class="s">&quot;easeInOutSine&quot;</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windoweffect">Animated Effect</a> · BlockChart: <a href="blockchart-blocks.html#block-windoweffect">Animated Effect … size … for … secs speed … tween in … out … ease …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-messagebox">messageBox</h3>
+<pre class="sig"><span class="f">messageBox</span> text, [title], [icon], [buttons]</pre>
+<p>Shows a Windows message box (like a VBScript MsgBox) and waits until a button is pressed; the game pauses meanwhile. Icon: info, warning, error, question or none. Buttons: ok, okcancel, yesno, yesnocancel, retrycancel, abortretryignore, canceltrycontinue, or your own as &quot;Fight|Run|Hide&quot; (up to 6). Gives back the text of the button pressed (Esc or the close box picks Cancel or No). A blank title uses the game's.</p>
+<table class="args"><tbody><tr><td><code>text</code></td><td>text</td></tr><tr><td><code>title</code></td><td>text <span class="muted">(optional)</span></td></tr><tr><td><code>icon</code></td><td>msgIcon <span class="muted">(optional)</span></td></tr><tr><td><code>buttons</code></td><td>msgButtons <span class="muted">(optional)</span></td></tr></tbody></table>
+<p class="returns"><b>Gives back:</b> the button's text</p>
+<pre class="code"><span class="k">var</span> a = <span class="f">messageBox</span>(<span class="s">&quot;Your save file is corrupted.&quot;</span>, <span class="s">&quot;Error&quot;</span>, <span class="s">&quot;error&quot;</span>, <span class="s">&quot;retrycancel&quot;</span>)
+<span class="k">if</span> a == <span class="s">&quot;Retry&quot;</span> { <span class="f">loadGame</span> <span class="n">1</span> }</pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-messagebox">Message Box</a> · BlockChart: <a href="blockchart-blocks.html#block-messageboxb">message box … title … icon … buttons …</a>, <a href="blockchart-blocks.html#block-messageboxr">answer to message box … title … icon … buttons …</a></p>
+</div>
+<div class="entry"><h3 id="cmd-windoweffectstop">windowEffectStop</h3>
+<pre class="sig"><span class="f">windowEffectStop</span> [seconds]</pre>
+<p>Winds the Animated Effect down (over its tween-out time, or this many seconds; 0 stops at once) and puts the window back where it was.</p>
+<table class="args"><tbody><tr><td><code>seconds</code></td><td>a number <span class="muted">(optional)</span></td></tr></tbody></table>
+
+<pre class="code"><span class="f">windowEffectStop</span> <span class="n">1</span></pre>
+<p class="also">FlowPrint: <a href="flowprint-nodes.html#node-windoweffectstop">Stop Animated Effect</a> · BlockChart: <a href="blockchart-blocks.html#block-windoweffectstop">stop Animated Effect over … secs</a></p>
 </div>
 <div class="entry"><h3 id="cmd-windowopacity">windowOpacity</h3>
 <pre class="sig"><span class="f">windowOpacity</span> amount</pre>
@@ -1268,5 +1476,7 @@
 <pre class="code"><span class="x">stopExternal</span> h</pre>
 <p class="also">FlowPrint: <a href="flowprint-nodes.html#node-stopexternal">Stop Program</a></p>
 <div class="note warn"><b>Note</b> TypeCode and FlowPrint only, and only when External Calls are turned on in Project Settings.</div></div>
+<h2 id="cat-plugins">Plugins</h2>
+
 <footer class="pager"><a href="typecode-events.html">← TypeCode events</a><a href="flowprint-basics.html">FlowPrint basics →</a></footer></main></div>
 </body></html>

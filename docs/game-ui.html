@@ -59,5 +59,31 @@
   <span class="c">// run away to the top-right corner of the screen</span>
   <span class="f">windowGlide</span> <span class="f">screenWidth</span>() - <span class="f">windowWidth</span>(), <span class="n">0</span>, <span class="n">1.5</span>
 }</pre>
-<footer class="pager"><a href="dialog.html">← Dialog</a><a href="sound.html">Sound, music and SoundFX →</a></footer></main></div>
+<h2 id="message-box">Message boxes</h2>
+<p><code>messageBox</code> pops up a real Windows message box from the game, like a VBScript <code>MsgBox</code>: the system's own window, icon and sound. The game pauses until a button is pressed, and the command gives back the text of that button. FlowPrint has a <b>Message Box</b> node (with a <i>button pressed</i> output) and BlockChart a <b>message box</b> block and an <b>answer to message box</b> reporter, all in <b>Window</b>.</p>
+<pre class="code"><span class="f">messageBox</span> <span class="s">&quot;The princess is in another castle.&quot;</span>                 <span class="c">// an OK box</span>
+<span class="f">messageBox</span> <span class="s">&quot;Don't touch that!&quot;</span>, <span class="s">&quot;Warning&quot;</span>, <span class="s">&quot;warning&quot;</span>
+<span class="k">var</span> a = <span class="f">messageBox</span>(<span class="s">&quot;Your save file is corrupted.&quot;</span>, <span class="s">&quot;Error&quot;</span>, <span class="s">&quot;error&quot;</span>, <span class="s">&quot;retrycancel&quot;</span>)
+<span class="k">if</span> a == <span class="s">&quot;Retry&quot;</span> { <span class="f">loadGame</span> <span class="n">1</span> }
+<span class="k">var</span> b = <span class="f">messageBox</span>(<span class="s">&quot;A wild slime appears!&quot;</span>, <span class="s">&quot;Battle&quot;</span>, <span class="s">&quot;question&quot;</span>, <span class="s">&quot;Fight|Run|Hide&quot;</span>)
+<span class="f">log</span> <span class="s">&quot;You chose &quot;</span> + b</pre>
+<table><thead><tr><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td>text</td><td>The message. <code>\n</code> starts a new line.</td></tr><tr><td>title</td><td>The box's title bar. Blank uses the game's title.</td></tr><tr><td>icon</td><td><code>info</code> (the default), <code>warning</code>, <code>error</code>, <code>question</code> or <code>none</code>. Windows plays the matching sound.</td></tr><tr><td>buttons</td><td><code>ok</code> (the default), <code>okcancel</code>, <code>yesno</code>, <code>yesnocancel</code>, <code>retrycancel</code>, <code>abortretryignore</code>, <code>canceltrycontinue</code>, or up to 6 of your own separated by <code>|</code>. Esc and the close box pick Cancel or No (or the last of your own buttons).</td></tr></tbody></table>
+<p>Message boxes work in exported games and in the editor's play test. The browser version of the editor draws a look-alike box instead.</p>
+<h2 id="quit">Closing the game</h2>
+<p><code>quit</code> closes the game: an exported game's window closes, and a play test stops. Nothing after it runs. FlowPrint has a <b>Quit Game</b> node and BlockChart a <b>quit the game</b> block (in <b>Flow</b> / <b>Control</b>). Ask first if you like:</p>
+<pre class="code"><span class="k">on</span> <span class="e">key</span> <span class="s">&quot;Escape&quot;</span> {
+  <span class="k">if</span> <span class="f">messageBox</span>(<span class="s">&quot;Do you really want to quit?&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="s">&quot;question&quot;</span>, <span class="s">&quot;yesno&quot;</span>) == <span class="s">&quot;Yes&quot;</span> {
+    <span class="f">quit</span>
+  }
+}</pre>
+<h2 id="animated-effect">Animated Effect</h2>
+<p>The <b>Animated Effect</b> moves the exported game's whole window along a path on the screen, then puts it back where it was. FlowPrint has an <b>Animated Effect</b> node and BlockChart an <b>Animated Effect</b> block (both in <b>Window</b>); in TypeCode it is <code>windowEffect</code>.</p>
+<pre class="code"><span class="f">windowEffect</span> <span class="s">&quot;figure8&quot;</span>                                  <span class="c">// 3 seconds, 120 pixels wide</span>
+<span class="f">windowEffect</span> <span class="s">&quot;circle&quot;</span>, <span class="n">200</span>, <span class="n">4</span>                           <span class="c">// 200 pixels, 4 seconds</span>
+<span class="f">windowEffect</span> <span class="s">&quot;wobble&quot;</span>, <span class="n">300</span>, <span class="n">6</span>, <span class="n">0.25</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="s">&quot;easeInOutBack&quot;</span>
+<span class="f">windowEffect</span> <span class="s">&quot;heart&quot;</span>, <span class="n">80</span>, <span class="n">0</span>                             <span class="c">// 0 seconds = until windowEffectStop</span>
+<span class="f">windowEffectStop</span> <span class="n">0.5</span>                                    <span class="c">// wind down over half a second</span></pre>
+<table><thead><tr><th>Value</th><th>What it does</th></tr></thead><tbody><tr><td>effect</td><td>The path: <code>circle</code>, <code>figure8</code> (figure eight), <code>wobble</code> (left to right while wobbling up and down), <code>sway</code> (side to side), <code>bob</code> (up and down), <code>bounce</code>, <code>zigzag</code>, <code>square</code>, <code>spiral</code> or <code>heart</code>. Plugins can add more.</td></tr><tr><td>size</td><td>How far it moves, in pixels (default 120).</td></tr><tr><td>seconds</td><td>How long it runs, then the window goes home (default 3). The script waits until then. 0 runs it until <code>windowEffectStop</code>, and the script carries on at once.</td></tr><tr><td>speed</td><td>Times round the path each second (default 0.5).</td></tr><tr><td>tween in, tween out</td><td>Seconds to grow from nothing to full size at the start, and shrink back at the end, so the window doesn't jump (default 0.6 each).</td></tr><tr><td>ease</td><td>How the size grows and shrinks: any easing such as <code>easeOutBack</code>, or a curve from the <a href="tweens-menus.html#tweener">Tweener</a>.</td></tr></tbody></table>
+<p>Only one effect runs at a time; a new one replaces the old. It does nothing while the window is full screen or maximised. In the editor's play test, the game view moves instead, to show what it would look like.</p>
+<footer class="pager"><a href="dialog.html">← Dialog</a><a href="tweens-menus.html">Tweens and menus →</a></footer></main></div>
 </body></html>

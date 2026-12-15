@@ -274,6 +274,10 @@
 <div class="entry-row"><div class="bcb cap" style="--c:#d99a26"><div class="row">stop this script</div></div><div><p>Ends this script. Nothing can go under it.</p>
 <p class="ex"><b>Example:</b> if &lt;(answer) = (2)&gt; then { stop this script }</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-stop">stop</a></p></div></div></div>
+<div class="entry block"><h3 id="block-quitgame">quit the game</h3>
+<div class="entry-row"><div class="bcb cap" style="--c:#d99a26"><div class="row">quit the game</div></div><div><p>Closes the game (an exported game's window closes; a play test stops). Nothing can go under it.</p>
+<p class="ex"><b>Example:</b> if &lt;(answer to message box [Quit?] … buttons [yesno]) = [Yes]&gt; then { quit the game }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-quit">quit</a></p></div></div></div>
 <h2 id="cat-sensing"><span class="dot" style="background:#3aa5c9"></span>Sensing</h2>
 <div class="entry block"><h3 id="block-keydown">key … pressed?</h3>
 <div class="entry-row"><div class="bcb boolean" style="--c:#3aa5c9"><div class="row">key <span class="slot sel">Space ▾</span> pressed?</div></div><div><p>True while a key is held.</p>
@@ -557,6 +561,101 @@
 <div class="entry-row"><div class="bcb reporter" style="--c:#5f8f2a"><div class="row">my tile y</div></div><div><p>The tile row this object stands in.</p>
 <p class="ex"><b>Example:</b> set tile at x (my tile x) y (my tile y) to [Grass]</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-celly">cellY</a></p></div></div></div>
+<h2 id="cat-tweens"><span class="dot" style="background:#c0392b"></span>Tweens</h2>
+<div class="entry block"><h3 id="block-tweenme">tween my … to … in … secs …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">tween my <span class="slot">y</span> to <span class="slot num">100</span> in <span class="slot num">1</span> secs <span class="slot">easeInOutSine</span></div></div><div><p>Smoothly changes one of my numbers (y, x, rot, opacity, scale…) to a value, with an easing or one of your curves.</p>
+<p class="ex"><b>Example:</b> when game starts → tween my [y] to (40) in (0.6) secs [easeOutBack]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-tween">tween</a></p></div></div></div>
+<div class="entry block"><h3 id="block-tweenmewait">tween my … to … in … secs … and wait</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">tween my <span class="slot">y</span> to <span class="slot num">100</span> in <span class="slot num">1</span> secs <span class="slot">easeInOutSine</span> and wait</div></div><div><p>Same as tween my, then waits until it gets there.</p>
+<p class="ex"><b>Example:</b> tween my [opacity] to (0) in (1) secs [easeInQuad] and wait → delete this clone</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-tweenwait">tweenWait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-tweenof">tween … of … to … in … secs … …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">tween <span class="slot">x</span> of <span class="slot">Player</span> to <span class="slot num">100</span> in <span class="slot num">1</span> secs <span class="slot">easeOutBack</span>  <span class="slot sel">once ▾</span></div></div><div><p>Tweens a number on another object, once, looping or there and back (pingpong).</p>
+<p class="ex"><b>Example:</b> tween [x] of [Cloud] to (400) in (8) secs [linear] [pingpong]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-tween">tween</a></p></div></div></div>
+<div class="entry block"><h3 id="block-playtweenb">play tween …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">play tween <span class="slot">My Tween</span></div></div><div><p>Plays a tween made in Tools → Tweener on me.</p>
+<p class="ex"><b>Example:</b> when player talks to me → play tween [Bounce]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playtween">playTween</a></p></div></div></div>
+<div class="entry block"><h3 id="block-playtweenwaitb">play tween … and wait</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">play tween <span class="slot">My Tween</span> and wait</div></div><div><p>Plays a tween from the Tweener on me and waits until it ends.</p>
+<p class="ex"><b>Example:</b> play tween [Spin In] and wait → say [Ta-da!]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playtweenwait">playTweenWait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-playtweenon">play tween … on …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">play tween <span class="slot">My Tween</span> on <span class="slot">Player</span></div></div><div><p>Plays a tween from the Tweener on another object.</p>
+<p class="ex"><b>Example:</b> play tween [Open] on [Door]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playtween">playTween</a></p></div></div></div>
+<div class="entry block"><h3 id="block-stoptweens">stop my tweens</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#c0392b"><div class="row">stop my tweens</div></div><div><p>Stops all my tweens where they are.</p>
+<p class="ex"><b>Example:</b> when I touch [Wall] → stop my tweens</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-stoptween">stopTween</a></p></div></div></div>
+<div class="entry block"><h3 id="block-tweeningb">am I tweening?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#c0392b"><div class="row">am I tweening?</div></div><div><p>True while a tween is moving me.</p>
+<p class="ex"><b>Example:</b> if &lt;am I tweening?&gt; …</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-istweening">isTweening</a></p></div></div></div>
+<div class="entry block"><h3 id="block-easer">ease … at …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#c0392b"><div class="row">ease <span class="slot">easeOutBounce</span> at <span class="slot num">0.5</span></div></div><div><p>An easing (or your curve) at a point from 0 to 1.</p>
+<p class="ex"><b>Example:</b> ease [easeOutBounce] at (0.5)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-ease">ease</a></p></div></div></div>
+<h2 id="cat-menus"><span class="dot" style="background:#b33771"></span>Menus</h2>
+<div class="entry block"><h3 id="block-openmenub">open menu … and wait</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b33771"><div class="row">open menu <span class="slot">Main Menu</span> and wait</div></div><div><p>Opens a menu from Tools → Menu Creator and waits until it closes. &quot;menu choice&quot; then holds the button pressed.</p>
+<p class="ex"><b>Example:</b> when game starts → open menu [Main Menu] and wait → if &lt;(menu choice) = [Quit]&gt; …</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-openmenu">openMenu</a></p></div></div></div>
+<div class="entry block"><h3 id="block-closemenub">close menu</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#b33771"><div class="row">close menu</div></div><div><p>Closes the menu on top (it plays its exit animations).</p>
+<p class="ex"><b>Example:</b> when I receive action [bought] → close menu</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-closemenu">closeMenu</a></p></div></div></div>
+<div class="entry block"><h3 id="block-menuchoicer">menu choice</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#b33771"><div class="row">menu choice</div></div><div><p>The text of the button that closed the last menu.</p>
+<p class="ex"><b>Example:</b> if &lt;(menu choice) = [Start]&gt; → go to scene [Town]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-menuchoice">menuChoice</a></p></div></div></div>
+<div class="entry block"><h3 id="block-menuopenb">a menu is open?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#b33771"><div class="row">a menu is open?</div></div><div><p>True while a menu is open.</p>
+<p class="ex"><b>Example:</b> if &lt;not &lt;a menu is open?&gt;&gt; …</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-menuopen">menuOpen</a></p></div></div></div>
+<h2 id="cat-video"><span class="dot" style="background:#2b7a78"></span>Video</h2>
+<div class="entry block"><h3 id="block-playvideob">play video … volume … skippable …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row">play video <span class="slot">assets/videos/intro.mp4</span> volume <span class="slot num">1</span> skippable <span class="slot sel">yes ▾</span></div></div><div><p>Plays a video on the whole window and waits until it ends; the game pauses meanwhile. Its cues (Tools → Video Cue Editor) run as it plays.</p>
+<p class="ex"><b>Example:</b> when game starts → play video [assets/videos/intro.mp4] volume (1) skippable [yes]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playvideo">playVideo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-watchedvideor">watched video … to the end?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#2b7a78"><div class="row">watched video <span class="slot">assets/videos/ending.mp4</span> to the end?</div></div><div><p>Plays a video on the whole window, waits, and is true if it was watched to the end (not skipped).</p>
+<p class="ex"><b>Example:</b> if &lt;watched video [assets/videos/ending.mp4] to the end?&gt; then { … }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-playvideo">playVideo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videoonb">show video … on … loop … volume …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row">show video <span class="slot">assets/videos/tv.mp4</span> on <span class="slot">self</span> loop <span class="slot sel">yes ▾</span> volume <span class="slot num">0</span></div></div><div><p>Shows a video on an object instead of its sprite. Its cues run as it plays.</p>
+<p class="ex"><b>Example:</b> when game starts → show video [assets/videos/tv.mp4] on [self] loop [yes] volume (0)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videoon">videoOn</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videodob">… video of …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row"><span class="slot sel">pause ▾</span> video of <span class="slot">self</span></div></div><div><p>Pauses, resumes or stops a video. &quot;screen&quot; is the one on the whole window.</p>
+<p class="ex"><b>Example:</b> when this object is clicked → [pause] video of [self]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-pausevideo">pauseVideo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videowaitb">wait until video of … ends</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row">wait until video of <span class="slot">self</span> ends</div></div><div><p>Waits until a video ends (or is stopped).</p>
+<p class="ex"><b>Example:</b> show video … on [self] loop [no] … → wait until video of [self] ends</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videowait">videoWait</a></p></div></div></div>
+<div class="entry block"><h3 id="block-seekvideob">set video time of … to … secs</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row">set video time of <span class="slot">self</span> to <span class="slot num">0</span> secs</div></div><div><p>Jumps to a time in a video. Cues in between are skipped.</p>
+<p class="ex"><b>Example:</b> set video time of [self] to (0) secs</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-seekvideo">seekVideo</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videovolumeb">set video volume of … to …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#2b7a78"><div class="row">set video volume of <span class="slot">self</span> to <span class="slot num">1</span></div></div><div><p>Sets a video's volume, 0 to 1.</p>
+<p class="ex"><b>Example:</b> set video volume of [self] to (0.5)</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videovolume">videoVolume</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videotimer">video time of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#2b7a78"><div class="row">video time of <span class="slot">self</span></div></div><div><p>Where a video is, in seconds.</p>
+<p class="ex"><b>Example:</b> if &lt;(video time of [self]) &gt; (10)&gt; then { … }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videotime">videoTime</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videolengthr">video length of …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#2b7a78"><div class="row">video length of <span class="slot">self</span></div></div><div><p>How long a video is, in seconds.</p>
+<p class="ex"><b>Example:</b> say (video length of [self])</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-videolength">videoLength</a></p></div></div></div>
+<div class="entry block"><h3 id="block-videoplayingb">video playing on …?</h3>
+<div class="entry-row"><div class="bcb boolean" style="--c:#2b7a78"><div class="row">video playing on <span class="slot">self</span> ?</div></div><div><p>True while a video is playing.</p>
+<p class="ex"><b>Example:</b> if &lt;not &lt;video playing on [self]?&gt;&gt; then { … }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-isvideoplaying">isVideoPlaying</a></p></div></div></div>
 <h2 id="cat-window"><span class="dot" style="background:#3b4a63"></span>Window</h2>
 <div class="entry block"><h3 id="block-windowmove">move window to x … y …</h3>
 <div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">move window to x <span class="slot num">100</span> y <span class="slot num">80</span></div></div><div><p>Moves the game window to a place on the screen (exported game).</p>
@@ -598,6 +697,22 @@
 <div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">keep window on top <span class="slot sel">on ▾</span></div></div><div><p>Keeps the window above other windows.</p>
 <p class="ex"><b>Example:</b> keep window on top [on]</p>
 <p class="also">TypeCode: <a href="typecode-commands.html#cmd-windowontop">windowOnTop</a></p></div></div></div>
+<div class="entry block"><h3 id="block-messageboxb">message box … title … icon … buttons …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">message box <span class="slot">Something happened.</span> title <span class="slot"></span> icon <span class="slot">warning</span> buttons <span class="slot">ok</span></div></div><div><p>Shows a Windows message box and waits until a button is pressed. Buttons: ok, okcancel, yesno, … or your own as A|B|C.</p>
+<p class="ex"><b>Example:</b> when this object is clicked → message box [Access denied.] title [] icon [error] buttons [ok]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-messagebox">messageBox</a></p></div></div></div>
+<div class="entry block"><h3 id="block-messageboxr">answer to message box … title … icon … buttons …</h3>
+<div class="entry-row"><div class="bcb reporter" style="--c:#3b4a63"><div class="row">answer to message box <span class="slot">Save before quitting?</span> title <span class="slot"></span> icon <span class="slot">question</span> buttons <span class="slot">yesno</span></div></div><div><p>Shows a message box, waits, and gives the text of the button pressed.</p>
+<p class="ex"><b>Example:</b> if &lt;(answer to message box [Save first?] … buttons [yesno]) = [Yes]&gt; then { save game to slot (1) }</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-messagebox">messageBox</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windoweffect">Animated Effect … size … for … secs speed … tween in … out … ease …</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">Animated Effect <span class="slot">figure8</span> size <span class="slot num">120</span> for <span class="slot num">3</span> secs speed <span class="slot num">0.5</span> tween in <span class="slot num">0.6</span> out <span class="slot num">0.6</span> ease <span class="slot">easeInOutSine</span></div></div><div><p>Animated Effect: the game window travels a path - figure8, circle, wobble (left to right while wobbling up and down), sway, bob, bounce, zigzag, square, spiral, heart. Its size tweens in and out over the &quot;tween in&quot; / &quot;out&quot; seconds with the ease (pick an easing or a curve you drew in the Tweener), so the window glides into the effect and back. Waits until it ends; 0 seconds keeps it going until &quot;stop Animated Effect&quot;.</p>
+<p class="ex"><b>Example:</b> when I receive action [dizzy] → Animated Effect [figure8] size (150) for (4) secs speed (0.5) tween in (0.8) out (0.8) ease [easeInOutSine]</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windoweffect">windowEffect</a></p></div></div></div>
+<div class="entry block"><h3 id="block-windoweffectstop">stop Animated Effect over … secs</h3>
+<div class="entry-row"><div class="bcb stack" style="--c:#3b4a63"><div class="row">stop Animated Effect over <span class="slot num">0.6</span> secs</div></div><div><p>Winds the Animated Effect down and puts the window back where it was.</p>
+<p class="ex"><b>Example:</b> when [Space] key pressed → stop Animated Effect over (1) secs</p>
+<p class="also">TypeCode: <a href="typecode-commands.html#cmd-windoweffectstop">windowEffectStop</a></p></div></div></div>
 <div class="entry block"><h3 id="block-windowinfo">…</h3>
 <div class="entry-row"><div class="bcb reporter" style="--c:#3b4a63"><div class="row"><span class="slot sel">window x ▾</span></div></div><div><p>Where the window is, its size, or the screen size.</p>
 <p class="ex"><b>Example:</b> move window to x ((screen width) - (window width)) y (0)</p>

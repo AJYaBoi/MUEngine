@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweens and menus - MUEngine Documentation</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="tweens-menus.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Tweens and menus</div><h1>Tweens and menus</h1>
+
+<h2 id="tween">Quick tweens</h2>
+<p>A tween slides a value from where it is to a new value over time, with an <b>easing</b> that shapes the motion.</p>
+<pre class="code"><span class="f">tween</span> <span class="k">self</span>, <span class="s">&quot;y&quot;</span>, <span class="n">40</span>, <span class="n">0.5</span>, <span class="s">&quot;easeOutBack&quot;</span>       <span class="c">// y to 40 over half a second</span>
+<span class="f">tween</span> <span class="k">self</span>, <span class="s">&quot;opacity&quot;</span>, <span class="n">0</span>, <span class="n">1</span>                   <span class="c">// fade out over 1 second (easeInOutSine)</span>
+<span class="f">tween</span> <span class="k">self</span>, <span class="s">&quot;scale&quot;</span>, <span class="n">2</span>, <span class="n">0.3</span>, <span class="s">&quot;easeOutElastic&quot;</span>, <span class="s">&quot;pingpong&quot;</span>   <span class="c">// grow and shrink forever</span>
+<span class="f">tweenWait</span> player, <span class="s">&quot;x&quot;</span>, <span class="n">200</span>, <span class="n">1</span>                 <span class="c">// the same, but waits until it ends</span>
+<span class="f">stopTween</span> <span class="k">self</span></pre>
+<p>Properties: <code>x</code>, <code>y</code>, <code>z</code>, <code>rot</code>, <code>scale</code>, <code>opacity</code>, <code>w</code>, <code>h</code>, or the name of any object variable. Loops: <code>once</code>, <code>loop</code>, <code>pingpong</code>. <code>isTweening(self)</code> says whether one is still running, and <code>ease("easeOutBounce", 0.5)</code> gives an easing's value for your own maths.</p>
+<p>Easings: <code>linear</code>, <code>step</code>, <code>smooth</code>, and <code>easeIn…</code>, <code>easeOut…</code>, <code>easeInOut…</code> of Sine, Quad, Cubic, Quart, Quint, Expo, Circ, Back (goes past and comes back), Elastic (springs) and Bounce.</p>
+<h2 id="tweener">The Tweener</h2>
+<p><b>Tools → Tweener</b> is a dedicated animation editor. A <b>tween</b> there has one or more <b>tracks</b> (a property each), every track has <b>keys</b> (a time and a value), and every key has the easing used to reach it.</p>
+<ul>
+  <li><b>The graph editor</b>: drag a key to change its time and value (Shift: time only). Double-click to add a key, Delete or right-click to remove one, drag in the time ruler to scrub. The other tracks show faintly behind.</li>
+  <li><b>Relative</b> tracks add to where the object already is (a hop of −40 from any height); without it the value is set exactly.</li>
+  <li><b>Plays</b>: once, loop or ping-pong, and a speed.</li>
+  <li><b>Preview</b> plays it on a box.</li>
+</ul>
+<pre class="code"><span class="f">playTween</span> <span class="s">&quot;Bounce&quot;</span>, <span class="k">self</span>          <span class="c">// play a tween from the Tweener</span>
+<span class="f">playTweenWait</span> <span class="s">&quot;Bounce&quot;</span>, <span class="f">find</span>(<span class="s">&quot;Elder&quot;</span>)</pre>
+<p>FlowPrint has <b>Tween</b>, <b>Play Tween</b>, <b>Stop Tween</b>, <b>Is Tweening</b> and <b>Ease Value</b> nodes; BlockChart has the same in <b>Tweens</b>.</p>
+<h3 id="curves">Your own easing curves</h3>
+<p>The <b>Curves</b> list in the Tweener makes easings you draw. Drag the white points and the blue handles; double-click the line to add a point; Alt-drag a handle to make a sharp corner. <b>Start from an easing…</b> copies any built-in easing so you can change it. Use a curve by its name anywhere an easing goes: <code>tween self, "y", 0, 1, "Wobbly"</code>, a key's ease, an Animated Effect or a menu animation.</p>
+<h2 id="menus">The Menu Creator</h2>
+<p><b>Tools → Menu Creator</b> designs menus: title screens, pause menus, shops. A menu has a design size (it is scaled to fit the window), a background and dim, and <b>items</b>: buttons, text, pictures and boxes. Drag items on the stage to move them (Shift for 1-pixel steps) and drag the yellow corner to resize.</p>
+<p>Each button <b>does</b> something when picked: close the menu, go to a scene, open another menu, send an action, run a script function, save, load, toggle full screen or quit. Texts can show variables like <code>{gold}</code>. Players move between buttons with the arrows or WASD and pick with Enter, Space or E; Esc closes the menu if <b>Esc closes it</b> is ticked.</p>
+<p><b>When the game starts</b> (left of the Menu Creator): <b>Start scene</b> is the scene the game begins in (the same setting as Project Settings → Start scene), and <b>Show this menu</b> makes a menu the title screen, shown over that scene. It only ever opens over that scene: when the game starts there, and again whenever the game comes back to it (play testing from another scene shows no menu). In the editor, while the start scene is on screen, its menu is drawn over the scene the way the game shows it; the bar at the bottom hides it (to work on the scene) or opens the Menu Creator.</p>
+<h3 id="menu-animator">Animating menus</h3>
+<p>Every item has four animations, edited with the same graph editor as the Tweener:</p>
+<table><thead><tr><th>Animation</th><th>Plays</th></tr></thead><tbody><tr><td>Enter</td><td>When the menu opens, after the item's delay (stagger the delays so buttons arrive one after another).</td></tr><tr><td>Idle (loops)</td><td>Over and over while the menu is open, like a gentle bob or pulse.</td></tr><tr><td>Hover</td><td>Forward when the button is picked (keys or mouse), backward when it is left.</td></tr><tr><td>Exit</td><td>When the menu closes.</td></tr></tbody></table>
+<p>Pick a <b>Preset</b> (slide in, pop, fade, bob, pulse, grow…) to start, then change it. <b>▶ Open</b> and <b>▶ Close</b> play the whole menu.</p>
+<pre class="code"><span class="k">var</span> <span class="f">pick</span> = <span class="f">openMenu</span>(<span class="s">&quot;Main Menu&quot;</span>)   <span class="c">// waits, and gives the text of the button that closed it</span>
+<span class="k">if</span> <span class="f">pick</span> == <span class="s">&quot;Quit&quot;</span> { <span class="f">quit</span> }
+<span class="k">on</span> <span class="e">key</span> <span class="s">&quot;Escape&quot;</span> { <span class="f">openMenu</span> <span class="s">&quot;Pause&quot;</span> }
+<span class="f">closeMenu</span>                          <span class="c">// closes the top menu from a script</span>
+<span class="f">log</span> <span class="f">menuChoice</span>(), <span class="f">menuOpen</span>()       <span class="c">// the last button picked, and true while a menu is open</span></pre>
+<p>FlowPrint has <b>Open Menu</b> (with a <i>button</i> output), <b>Close Menu</b> and <b>Menu Choice</b>; BlockChart has the same in <b>Menus</b>.</p>
+<footer class="pager"><a href="game-ui.html">← Game UI and window</a><a href="videos.html">Videos and video cues →</a></footer></main></div>
+</body></html>

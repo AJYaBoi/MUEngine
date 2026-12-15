@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos and video cues - MUEngine Documentation</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="docs.css"><script src="nav.js"></script><script src="docs.js" defer></script></head>
+<body data-page="videos.html">
+<header class="top"><a class="brand" href="index.html"><span class="logo"><img src="logo.png" alt="MUEngine"></span> <small>Documentation</small></a>
+<div class="search"><input id="q" type="search" placeholder="Search the docs…   Ctrl+K" autocomplete="off"><div id="results" class="hidden"></div></div></header>
+<div class="layout"><nav id="side" aria-label="Contents"></nav>
+<main><div class="crumbs">Game features › Videos and video cues</div><h1>Videos and video cues</h1>
+
+<h2 id="import">Importing videos</h2>
+<p>Import videos with the <b>Asset Manager</b> (the <i>Videos</i> tab) or the Files pane. They go to <code>assets/videos</code>. Use <b>.mp4</b> (H.264 video, AAC sound) or <b>.webm</b>; <code>.m4v</code>, <code>.mov</code> (H.264 inside) and <code>.ogv</code> work too. Click a video in the Files pane to preview it.</p>
+<p>Exported games keep videos in their own pack file (<code>video.MUEvideo</code>), streamed as they play, so even long videos start at once and can jump to any time.</p>
+<h2 id="window">On the whole window</h2>
+<pre class="code"><span class="f">playVideo</span> <span class="s">&quot;assets/videos/intro.mp4&quot;</span>                  <span class="c">// waits until it ends</span>
+<span class="f">playVideo</span> <span class="s">&quot;assets/videos/credits.mp4&quot;</span>, <span class="k">false</span>, <span class="n">0.8</span>   <span class="c">// can't be skipped, volume 0.8</span>
+<span class="k">if</span> <span class="k">not</span> <span class="f">playVideo</span>(<span class="s">&quot;assets/videos/ending.mp4&quot;</span>) {
+  <span class="f">log</span> <span class="s">&quot;The player skipped the ending&quot;</span>
+}</pre>
+<p>The video covers the game window and the game pauses until it ends. Players skip it with <kbd>Esc</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>, <kbd>E</kbd> or a click, unless skippable is <code>false</code>. <code>playVideo</code> gives back <code>true</code> if it was watched to the end.</p>
+<h2 id="sprite">On an object</h2>
+<pre class="code"><span class="f">videoOn</span> <span class="k">self</span>, <span class="s">&quot;assets/videos/tv.mp4&quot;</span>                    <span class="c">// loops, silent</span>
+<span class="f">videoOn</span> <span class="f">find</span>(<span class="s">&quot;Cinema&quot;</span>), <span class="s">&quot;assets/videos/film.webm&quot;</span>, <span class="k">false</span>, <span class="n">1</span>   <span class="c">// once, with sound</span>
+<span class="f">videoWait</span> <span class="f">find</span>(<span class="s">&quot;Cinema&quot;</span>)                               <span class="c">// wait until it ends</span>
+<span class="f">stopVideo</span> <span class="k">self</span>                                         <span class="c">// back to the sprite</span></pre>
+<p>The video takes the place of the object's sprite, at the object's size (a TV, a screen, a painting that moves). In 3D it is drawn on the object's surface. The last frame stays when a video that doesn't loop ends, until <code>stopVideo</code>.</p>
+<table><thead><tr><th>TypeCode</th><th>Does</th></tr></thead><tbody><tr><td><code>playVideo file, skippable?, volume?</code></td><td>Plays on the whole window and waits. Gives true if watched to the end.</td></tr><tr><td><code>videoOn target, file, loop?, volume?</code></td><td>Shows a video on an object. It loops and is silent unless you say otherwise.</td></tr><tr><td><code>stopVideo target?</code></td><td>Stops a video (the object goes back to its sprite).</td></tr><tr><td><code>videoWait target?</code></td><td>Waits until a video ends or is stopped.</td></tr><tr><td><code>pauseVideo target?</code> · <code>resumeVideo target?</code></td><td>Pauses and carries on.</td></tr><tr><td><code>seekVideo seconds, target?</code></td><td>Jumps to a time. Cues in between are skipped.</td></tr><tr><td><code>videoVolume volume, target?</code></td><td>Volume, 0 to 1.</td></tr><tr><td><code>videoTime(target?)</code> · <code>videoLength(target?)</code> · <code>isVideoPlaying(target?)</code></td><td>Where it is, how long it is (seconds), and whether it is playing.</td></tr></tbody></table>
+<p>With no target (or <code>"screen"</code>) these mean the video on the whole window. FlowPrint has <b>Play Video</b>, <b>Video On Object</b>, <b>Video Control</b>, <b>Seek Video</b>, <b>Video Volume</b> and <b>Video Info</b> nodes; BlockChart has the same in <b>Video</b> (type <code>screen</code> as the target for the whole-window video). Videos pause with the pause menu.</p>
+<h2 id="cues">The Video Cue Editor</h2>
+<p><b>Tools → Video Cue Editor</b> (or double-click a video in the Files pane) places <b>cues</b> at times in a video. As the video plays in the game, each cue runs when the video reaches its time, in either kind of video.</p>
+<table><thead><tr><th>A cue can</th><th>What to fill in</th></tr></thead><tbody><tr><td>Call a function</td><td>An object (its name; <code>self</code> = the object showing the video, or the one whose script ran playVideo; <code>game</code> = the game script), a function it has, and values for it like <code>3, "hello", true</code>.</td></tr><tr><td>Send an action</td><td>The action's name. Every <code>on action</code> for it runs (the first value is its <code>arg</code>).</td></tr><tr><td>Run a script file</td><td>A file from <code>scripts/</code>, and a function in it (blank runs its <code>on run</code>).</td></tr></tbody></table>
+<ul>
+  <li>Play the video with <b>▶ Play</b> or <kbd>Space</kbd>; step a frame with <kbd>←</kbd> / <kbd>→</kbd> (Shift: a second); slow it down to place cues exactly.</li>
+  <li><b>+ Add cue at playhead</b> or <kbd>M</kbd> adds a cue where the video is; double-click the timeline to add one there.</li>
+  <li>Drag a flag on the timeline to move its cue (it snaps to 0.05 s; Shift: 0.5 s; Alt: free). Click the timeline to seek.</li>
+  <li>With <i>Show cues as they pass</i>, each cue lights up in the list as the preview passes it.</li>
+</ul>
+<pre class="code"><span class="c">// The TV's script: the cue at 0:04.50 calls flicker(3) on it.</span>
+<span class="k">func</span> flicker(times) {
+  <span class="k">repeat</span> times {
+    opacity = <span class="n">0.3</span>
+    <span class="f">wait</span> <span class="n">0.05</span>
+    opacity = <span class="n">1</span>
+    <span class="f">wait</span> <span class="n">0.05</span>
+  }
+}</pre>
+<p>Compile and Check looks at the cues too: an object, function, action or script file that doesn't exist is pointed out, and clicking the problem opens the cue editor.</p>
+<footer class="pager"><a href="tweens-menus.html">← Tweens and menus</a><a href="plugins.html">Plugins →</a></footer></main></div>
+</body></html>
